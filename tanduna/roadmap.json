@@ -1,38 +1,38 @@
 {
-  "vision": "Any group of friends can crew a starship together from one browser link: no download, no account, no port-forwarding. Each of the four seats (Pilot, Engineer, Field Explorer, Quartermaster) makes real choices, and a dropped player comes back to exactly the ship they left. Anyone who can write a JSON file, or drag rooms around in a browser studio, can build a new ship or mission and play it with friends the same evening. Any community can host its own sector with one command, with moderation that everyone can read, and fly the same scarred ship onward to a neighbouring community's server. Every run can be replayed tick by tick and shared as a link. Underneath sits an open, deterministic engine that indie teams, researchers and AI-agent builders fork for their own cooperative vehicle games: submarines, airships, rescue rigs. Drift Concord is the open reference for how cooperative simulation games are built, shared and hosted.",
+  "vision": "Any group of friends can crew a starship together from one browser link: no download, no account, no port-forwarding. Each of the four seats (Pilot, Engineer, Field Explorer, Quartermaster) makes real choices, and a dropped player comes back to exactly the ship they left. Anyone who can write a JSON file, or drag rooms around in a browser studio, can build a new ship or mission and play it with friends the same evening. Any community can host its own sector with one command, with moderation that everyone can read, and fly the same scarred ship onward to a neighbouring community's server. Every run can be replayed moment by moment and shared as a link. Underneath sits an open, deterministic engine that indie teams, researchers and AI-agent builders fork for their own cooperative vehicle games: submarines, airships, rescue rigs. Drift Concord is the open reference for how cooperative simulation games are built, shared and hosted.",
   "horizons": [
-    {
-      "label": "5 years",
-      "summary": "Cooperative vehicle simulation is an open commons rather than a set of closed engines. Drift Concord's simulation core and expedition format are the reference others build on: dozens of community sectors federate ships between them, a library of player-made ships and missions is playable from a link, and several independent games run on the same engine. Researchers and AI-agent builders use it as a standard benchmark for teamwork under pressure, because every run replays exactly.",
-      "goals": [
-        "At least five independent games or forks ship on @drift-concord/sim without changing its core.",
-        "A federated network of 50+ community-hosted sectors where a crew can fly one ship across servers without losing anything.",
-        "A public library of 1,000+ player-made ships and expeditions, each playable from one link and validated before it can run.",
-        "A published benchmark where bots and AI agents crew alongside humans, with replays anyone can re-run bit for bit.",
-        "A maintainer community with contributors from several organisations and a documented, stable 2.x format."
-      ]
-    },
-    {
-      "label": "3 years",
-      "summary": "Drift Concord is the obvious choice for a game night and the obvious starting point for a co-op vehicle game. The 1.x engine and expedition format are stable; the browser studio lets non-programmers publish missions; community servers link into a small federation; and the first derivative games built on the engine have shipped.",
-      "goals": [
-        "Stable 1.x protocol and simulation APIs with a migration path for every expedition file ever published.",
-        "Ten or more community sectors running publicly, linked by crash-safe ship handoff.",
-        "200+ community-made expeditions, most built in the browser studio by people who never touched TypeScript.",
-        "Two shipped games built on the engine in genres other than space (for example a submarine and an airship).",
-        "Agent-crew API used in at least one published study of human and AI teamwork."
-      ]
-    },
     {
       "label": "12 months",
       "summary": "By the end of November 2027, four to six friends can play a full salvage run from a link, build their own ship and mission in the browser, host their own server in one command, watch any run again in Replay Theater, fill empty seats with bots or AI agents, and move a ship between two independently run servers. Version 1.0 freezes the engine and format.",
       "goals": [
         "v0.1 (Feb 2027): a 15–20 minute four-role salvage run in the browser, with reconnect, debrief and exact replay.",
         "v0.2 (May 2027): ships and crews persist between sessions, and a browser studio builds and test-flies new ships and missions.",
-        "v0.3 (Aug 2027): one-command community hosting with readable moderation logs, Replay Theater links, and a bot/agent crew API.",
+        "v0.3 (Aug 2027): one-command community hosting with readable moderation logs, Replay Theater links, and a bot and AI-agent crew API.",
         "v1.0 (Nov 2027): stable engine and format, two-server ship handoff, two ships in one sector, and a non-space template.",
         "Accessibility baseline in every release: keyboard-only play, colour-blind-safe palettes and a written alert feed.",
         "At least 20 outside contributors have merged a quest."
+      ]
+    },
+    {
+      "label": "3 years",
+      "summary": "Drift Concord is the obvious choice for a game night and the obvious starting point for a co-op vehicle game. The 1.x engine and expedition format are stable; the browser studio lets non-programmers publish missions; community servers link into a small network; and the first derivative games built on the engine have shipped.",
+      "goals": [
+        "A stable 1.x engine and file format, with an upgrade path for every expedition file ever published.",
+        "Ten or more community servers running publicly, linked so ships can move between them without loss.",
+        "200+ community-made expeditions, most built in the browser studio by people who never touched TypeScript.",
+        "Two shipped games built on the engine in genres other than space (for example a submarine and an airship).",
+        "The AI-agent crew API used in at least one published study of how humans and AI agents work as a team."
+      ]
+    },
+    {
+      "label": "5 years",
+      "summary": "Cooperative vehicle simulation is an open commons rather than a set of closed engines. Drift Concord's simulation core and expedition format are the reference others build on: dozens of community servers pass ships between them, a library of player-made ships and missions is playable from a link, and several independent games run on the same engine. Researchers and AI-agent builders use it as a standard benchmark for teamwork under pressure, because every run replays exactly.",
+      "goals": [
+        "At least five independent games or forks ship on the Drift Concord engine without changing its core.",
+        "A network of 50+ community-hosted servers where a crew can fly one ship from server to server without losing anything.",
+        "A public library of 1,000+ player-made ships and expeditions, each playable from one link and validated before it can run.",
+        "A published benchmark where bots and AI agents crew alongside humans, with replays anyone can re-run bit for bit.",
+        "A maintainer community with contributors from several organisations and a documented, stable 2.x format."
       ]
     }
   ],
@@ -44,11 +44,11 @@
       "summary": "Six two-week waves take Drift Concord from ship systems that work in tests to a game friends can play from a link. The simulator learns where everyone and everything is, a whole expedition runs and replays from the command line, each of the four roles gets decisions that change the run and bots can fill any empty seat, up to six people join one ship over the network and can drop and return without losing cargo, and the browser client shows each station. The quarter ends with onboarding, keyboard-only play, readable alerts, one-command hosting and a playtest kit for the first crew night.",
       "goals": [
         "Walk the ship: rooms, stations and cargo in the simulator, and broken ship layouts caught before play (Wave 1).",
-        "One full salvage run from the command line that replays to the same fingerprint every time (Wave 2).",
+        "One full salvage run from the command line that can be replayed to exactly the same result every time (Wave 2).",
         "Every seat has a job: Pilot, Engineer, Field Explorer and Quartermaster each change the outcome; bots fill empty seats (Wave 3).",
         "Crew up online: join by code, drop out and come back with nothing lost or duplicated (Wave 4).",
         "Play in the browser: join screen, four station screens and a replay viewer (Wave 5).",
-        "Ready for strangers: two-minute role tutorials, keyboard-only play, `npm run play` hosting, and a playtest kit (Wave 6)."
+        "Ready for strangers: two-minute role tutorials, keyboard-only play, one-command hosting for game nights, and a playtest kit (Wave 6)."
       ]
     },
     {
@@ -58,7 +58,7 @@
       "summary": "Players stop being limited to the ships and missions we write. Ships keep their damage, cargo and logbook between sessions. A browser Expedition & Ship Studio lets anyone lay out rooms, wire power and airlocks, place salvage and crises, see validation errors as they edit, and test-fly the result with friends or bots in minutes. Two new reference missions prove the format works without touching the engine.",
       "goals": [
         "Persistent ships and an expedition logbook that survive server restarts, with versioned save migrations.",
-        "A `drift-concord` command-line tool that scaffolds, validates and packs new expeditions.",
+        "A drift-concord command-line tool that creates, checks and packages new expeditions.",
         "A browser studio for rooms, wiring, salvage and crises, with live validation and one-click test flights.",
         "Two new missions (a deep-space rescue and a reactor meltdown) built only from JSON.",
         "First community-made expedition merged into the repository."
@@ -68,12 +68,12 @@
       "label": "Q3 · Jun–Aug 2027",
       "status": "later",
       "theme": "v0.3: any community hosts its own sector and shares its runs",
-      "summary": "Hosting moves from a laptop on game night to a community's own always-on server. One command starts a moderated sector with role permissions and an audit log that players can read. Replay Theater turns any finished run into a link anyone can scrub through. A documented bot and agent crew API lets AI agents take seats and lets CI run thousands of balance runs.",
+      "summary": "Hosting moves from a laptop on game night to a community's own always-on server. One command starts a moderated sector with role permissions and an audit log that players can read. Replay Theater turns any finished run into a link anyone can scrub through. A documented bot and agent crew API lets AI agents take seats and lets automated tests play thousands of runs to check balance.",
       "goals": [
         "One-command hosting (Docker Compose or npx) with a recovery runbook, verified by a second independent operator.",
         "Transparent moderation: permissions, kicks and bans recorded in a log players can read; no hidden admin powers.",
         "Replay Theater: play, pause and scrub any run in the browser and share a moment by link.",
-        "A stable bot and AI-agent crew API, with 1,000-run balance sweeps in CI.",
+        "A stable bot and AI-agent crew API, with 1,000-run balance checks on every change.",
         "Five community sectors running publicly."
       ]
     },
@@ -83,10 +83,10 @@
       "theme": "v1.0: the open reference for cooperative vehicle simulation",
       "summary": "The engine and expedition format freeze at 1.0 so others can build on them. A crew can fly the same ship from one community's server to another's, and an interrupted transfer never loses or duplicates it. Two ships can work together in one sector. Published benchmarks say how many crews a small server holds, and a non-space template proves the engine is not just for starships.",
       "goals": [
-        "Frozen 1.0 protocol and simulation APIs with a written compatibility promise.",
-        "Two-phase sector handoff between independent servers, proven safe against crashes at every step.",
+        "A frozen 1.0 engine and file format, with a written compatibility promise.",
+        "Safe ship handoff between independent servers, proven against a crash at every step of the transfer.",
         "Two cooperating ships in one sector (escort and rescue missions).",
-        "Published benchmarks, targeting 50+ four-player crews on one 4-vCPU server.",
+        "Published benchmarks, targeting 50+ four-player crews on one small (4-core) server.",
         "A deep-sea submarine template running on the unchanged engine."
       ]
     }
