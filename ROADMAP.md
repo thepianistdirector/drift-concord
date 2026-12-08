@@ -34,18 +34,18 @@ Version 1.0 freezes the engine and the format.
 
 Drift Concord is the obvious choice for a game night and the obvious starting point for a co-op vehicle game. The 1.x engine and expedition format are stable. The browser studio lets non-programmers publish missions, community servers link into a small network, and the first games built on the engine have shipped.
 
-- A stable 1.x engine and file format, with an upgrade path for every expedition file ever published.
-- Ten or more community servers running publicly, linked so ships can move between them without loss.
+- A stable 1.x engine, file format and network protocol, so mods, clients and every expedition file ever published keep working.
+- Ten or more community sectors (servers) running publicly, linked by crash-safe ship handoff.
 - 200+ community-made expeditions, most built in the browser studio by people who never touched TypeScript.
 - Two shipped games built on the engine in genres other than space, for example a submarine and an airship.
 - The AI-agent crew API used in at least one published study of how humans and AI agents work as a team.
 
 ### In 5 years
 
-Cooperative vehicle simulation is an open commons rather than a set of closed engines. Drift Concord's simulation core and expedition format are what others build on. Dozens of community servers pass ships between them, a library of player-made ships and missions plays from a link, and several independent games run on the same engine. Researchers and AI-agent builders use it as a standard benchmark for teamwork under pressure, because every run replays exactly.
+Cooperative vehicle simulation is an open commons rather than a set of closed engines. Drift Concord's simulation core and expedition format are what others build on. Dozens of community sectors pass ships between them, a library of player-made ships and missions plays from a link, and several independent games run on the same engine. Researchers and AI-agent builders use it as a standard benchmark for teamwork under pressure, because every run replays exactly.
 
 - At least five independent games or forks ship on the Drift Concord engine without changing its core.
-- A network of 50+ community-hosted servers where a crew can fly one ship from server to server without losing anything.
+- A network of 50+ community-hosted sectors (servers) where a crew can fly one ship from server to server without losing anything.
 - A public library of 1,000+ player-made ships and expeditions, each playable from one link and validated before it can run.
 - A published benchmark where bots and AI agents crew alongside humans, with replays anyone can re-run bit for bit.
 - A maintainer community with contributors from several organisations, and a documented, stable 2.x format.
@@ -57,14 +57,14 @@ Cooperative vehicle simulation is an open commons rather than a set of closed en
 Six two-week waves take Drift Concord from ship systems that work in tests to a game friends can play from a link. Every wave has a plain outcome, and every quest in it is a task on [Tanduna](https://tanduna.com/projects/drift-concord/roadmap) and an entry in [`tanduna/quests.json`](tanduna/quests.json). The wave grouping is in [`tanduna/quarter-plan.json`](tanduna/quarter-plan.json).
 
 - **Wave 1 · Dec 8–21, "Walk the ship":** the simulator knows where every crew member and crate is, and a broken ship layout is caught before anyone plays it.
-- **Wave 2 · Dec 22–Jan 4, "One full salvage run":** a whole expedition runs from departure to debrief on one command line and can be replayed to exactly the same result every time.
+- **Wave 2 · Dec 22–Jan 4, "One full salvage run":** a whole expedition runs from departure to debrief on one command line and replays to exactly the same simulation state every time.
 - **Wave 3 · Jan 5–18, "Every seat has a job":** the Pilot, Engineer, Field Explorer and Quartermaster each make decisions that change the run, and simple bots can fill any empty seat.
 - **Wave 4 · Jan 19–Feb 1, "Crew up online":** up to six people join one ship with a short code, and can drop out and come back with nothing lost or duplicated.
 - **Wave 5 · Feb 2–15, "Play in the browser":** a player opens a link, joins a crew by code, works their own station and can watch a finished run again.
 - **Wave 6 · Feb 16–Mar 1, "Ready for strangers":**
   - a newcomer learns their role in two minutes;
   - the whole game plays with the keyboard alone, and every alert can be read;
-  - a host starts a game night with one command;
+  - a host starts a game night with one command, npm run play;
   - a playtest kit prepares the first crew night;
   - v0.1 gets its release checklist.
 
@@ -85,17 +85,17 @@ Hosting moves from a laptop on game night to a community's own always-on server.
 - One-command hosting (Docker Compose or `npx`) with a recovery runbook, verified by a second independent operator.
 - Transparent moderation: permissions, kicks and bans are recorded in a log players can read, and admins have no hidden powers.
 - Replay Theater: play, pause and scrub any run in the browser, and share a moment by link.
-- A stable bot and AI-agent crew API, with 1,000-run balance checks on every change.
+- A stable bot and AI-agent crew API, with 1,000-run balance checks in automated tests.
 - Five community sectors running publicly.
 
 ### Q4 · Sep–Nov 2027 (later): v1.0, the open reference for cooperative vehicle simulation
 
 The engine and expedition format freeze at 1.0 so others can build on them. A crew can fly the same ship from one community's server to another's, and an interrupted transfer never loses or duplicates it. Two ships can work together in one sector. Published benchmarks say how many crews a small server holds, and a non-space template proves the engine is not just for starships.
 
-- A frozen 1.0 engine and file format, with a written compatibility promise.
-- Safe ship handoff between independent servers, proven against a crash at every step of the transfer.
+- A frozen 1.0 engine, file format and network protocol, with a written compatibility promise for clients and mods.
+- Two-step ship handoff between independent servers that never loses or duplicates a ship, proven against a crash at every step.
 - Two cooperating ships in one sector, for escort and rescue missions.
-- Published benchmarks, targeting 50+ four-player crews on one small (4-core) server.
+- Published benchmarks, targeting 50+ four-player crews on one server with four virtual CPUs.
 - A deep-sea submarine template running on the unchanged engine.
 
 ## What must stay true
