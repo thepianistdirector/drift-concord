@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.0",
+  "id": "derelict-01",
+  "title": "MV Ariadne's Wake",
+  "sector": "Drift Sector 4",
+  "targetDurationMinutes": {
+    "min": 15,
+    "max": 20
+  },
+  "crewRange": {
+    "min": 3,
+    "recommended": 4,
+    "max": 6
+  },
+  "ship": {
+    "name": "RV Concord-01",
+    "reactorCapacity": 10,
+    "degradedReactorCapacity": 6,
+    "oxygenReserve": 100,
+    "cargoMassLimitKg": 80,
+    "rooms": [
+      {
+        "id": "bridge",
+        "name": "Bridge",
+        "zone": "ship",
+        "initialOxygen": 100,
+        "stations": ["helm"],
+        "neighbors": ["spine"]
+      },
+      {
+        "id": "spine",
+        "name": "Engineering Spine",
+        "zone": "ship",
+        "initialOxygen": 100,
+        "stations": ["comms"],
+        "neighbors": ["bridge", "reactor", "life-support", "cargo-hold"]
+      },
+      {
+        "id": "reactor",
+        "name": "Reactor Bay",
+        "zone": "ship",
+        "initialOxygen": 100,
+        "stations": ["power-grid"],
+        "neighbors": ["spine"]
+      },
+      {
+        "id": "life-support",
+        "name": "Life Support",
+        "zone": "ship",
+        "initialOxygen": 100,
+        "stations": ["o2-scrubber"],
+        "neighbors": ["spine"]
+      },
+      {
+        "id": "cargo-hold",
+        "name": "Cargo Hold",
+        "zone": "ship",
+        "initialOxygen": 100,
+        "stations": ["cargo-clamp"],
+        "neighbors": ["spine", "airlock"]
+      },
+      {
+        "id": "airlock",
+        "name": "Docking Airlock",
+        "zone": "ship",
+        "initialOxygen": 100,
+        "stations": ["airlock-console"],
+        "neighbors": ["cargo-hold", "derelict-airlock"]
+      },
+      {
+        "id": "derelict-airlock",
+        "name": "Ariadne Docking Collar",
+        "zone": "derelict",
+        "initialOxygen": 40,
+        "stations": ["eva-scanner"],
+        "neighbors": ["airlock", "wreck-corridor"]
+      },
+      {
+        "id": "wreck-corridor",
+        "name": "Wreck Corridor",
+        "zone": "derelict",
+        "initialOxygen": 15,
+        "stations": ["bulkhead-shunt"],
+        "neighbors": ["derelict-airlock", "stern-vault"]
+      },
+      {
+        "id": "stern-vault",
+        "name": "Stern Vault",
+        "zone": "derelict",
+        "initialOxygen": 0,
+        "stations": ["vault-release"],
+        "neighbors": ["wreck-corridor"]
+      }
+    ]
+  },
+  "salvageItems": [
+    {
+      "id": "black-box",
+      "name": "Flight Recorder",
+      "roomId": "wreck-corridor",
+      "massKg": 15,
+      "value": 200,
+      "required": true
+    },
+    {
+      "id": "cryo-alpha",
+      "name": "Cryo-Capacitor Alpha",
+      "roomId": "stern-vault",
+      "massKg": 45,
+      "value": 350,
+      "required": false
+    },
+    {
+      "id": "nav-core",
+      "name": "Navigation Core",
+      "roomId": "stern-vault",
+      "massKg": 30,
+      "value": 260,
+      "required": false
+    }
+  ],
+  "crisis": {
+    "id": "coolant-junction-blowout",
+    "name": "Coolant Surge & Junction Blowout",
+    "trigger": "on_heavy_salvage_extract",
+    "affectedSubsystems": ["reactor", "life-support"],
+    "recoverable": true,
+    "recoverySummary": "Shed non-critical loads to <= 6 MW, seal hull breach in Life Support or isolate bulkhead, and apply bounded reactor junction repair."
+  },
+  "roleDecisions": [
+    {
+      "role": "pilot",
+      "phase": "transit",
+      "prompt": "Choose wide safe orbit or fast debris shear-band approach and soft vs. hard dock.",
+      "consequence": "Hard docking damages the Airlock seal and narrows the crisis evacuation window."
+    },
+    {
+      "role": "engineer",
+      "phase": "crisis",
+      "prompt": "Rebalance reduced 6 MW output across Propulsion, Life Support, Airlock, and Cargo Clamp while repairing the blown junction.",
+      "consequence": "Exceeding reactor limits stalls critical subsystems until loads are shed and breakers reset."
+    },
+    {
+      "role": "field-explorer",
+      "phase": "salvage",
+      "prompt": "Power-shunt the pressurized corridor or cross the depressurized breach shortcut to unlock the Stern Vault.",
+      "consequence": "Skipping the pressure check vents oxygen from the docking collar during haul-out."
+    },
+    {
+      "role": "quartermaster",
+      "phase": "return",
+      "prompt": "Prioritize Flight Recorder vs. heavy Cryo-Capacitor and decide whether to jettison excess mass under degraded thrust.",
+      "consequence": "Exceeding mass capacity prevents clearing the debris window on degraded propulsion."
+    }
+  ],
+  "disconnectFallbacks": [
+    {
+      "disconnectedRole": "pilot",
+      "coveredBy": ["engineer", "quartermaster"],
+      "route": "Auto-station-keeping holds course at 50% efficiency until another crew member walks to the Bridge helm to complete docking and return burn."
+    },
+    {
+      "disconnectedRole": "engineer",
+      "coveredBy": ["pilot", "quartermaster"],
+      "route": "Last valid breaker allocation holds; any crew member can reset the Reactor Bay breaker and apply a standard sealant patch (caps output at 8 MW, sufficient for return)."
+    },
+    {
+      "disconnectedRole": "field-explorer",
+      "coveredBy": ["quartermaster", "pilot"],
+      "route": "Carried items drop safely in-room; another crew member uses the spare EVA tether at Airlock to retrieve the Flight Recorder and skip deep vault cores."
+    },
+    {
+      "disconnectedRole": "quartermaster",
+      "coveredBy": ["field-explorer", "engineer"],
+      "route": "Carried cargo drops cleanly without duplication; Field Explorer hauls the 15 kg Flight Recorder solo and leaves heavy optional cores behind."
+    }
+  ]
+}
