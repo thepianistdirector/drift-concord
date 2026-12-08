@@ -88,6 +88,11 @@ export interface ExpeditionManifest {
   readonly disconnectFallbacks: readonly DisconnectFallbackSpec[];
 }
 
+export interface ValidationError {
+  readonly path: string;
+  readonly message: string;
+}
+
 export type ManifestValidationResult =
   | { readonly ok: true; readonly manifest: ExpeditionManifest }
-  | { readonly ok: false; readonly errors: readonly string[] };
+  | { readonly ok: false; readonly errors: readonly ValidationError[] };

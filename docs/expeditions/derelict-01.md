@@ -28,7 +28,7 @@ The crew departs Haven Port aboard the salvage tug **RV *Concord-01*** (6 interc
 |---|---|---|
 | **Pilot** | Choose safe wide vector vs. fast shear-band vector, and match derelict spin for soft dock vs. hard clamp. | Hard clamp damages Airlock seal and cuts evacuation margin during crisis. |
 | **Engineer** | Allocate 10 MW (6 MW during crisis) across Propulsion, Life Support, Sensors/Airlock, and Cargo Clamp; choose emergency repair vs. load-shedding. | Overdrawing reactor stalls Life Support or Propulsion until manually shed and reset. |
-| **Field Explorer** | Route through pressurized corridor (requires power shunt) vs. depressurized breach shortcut (faster, drains suit O2); trigger manual bulkhead release. | Unscanned bulkhead vents Cargo Airlock oxygen into the wreck. |
+| **Field Explorer** | Route through pressurized corridor (requires power shunt) vs. depressurized breach shortcut (faster, drains suit O2); trigger manual bulkhead release. | Unscanned bulkhead vents oxygen from the docking collar (`derelict-airlock`) during haul-out. |
 | **Quartermaster / Cargo** | Prioritize salvage order (`black-box`, `cryo-alpha`, `nav-core`), operate cargo clamp, and decide whether to jettison heavy cargo if thrust-to-mass ratio drops during crisis. | Unclamped cargo blocks Airlock corridor or slows escape thrust below debris window. |
 
 ## Single-Disconnect Completion Routes
