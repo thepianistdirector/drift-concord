@@ -6,6 +6,10 @@ on:
   issue_comment:
     types: [created, edited, deleted]
 
+concurrency:
+  group: review-bound-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
   issues: read
@@ -40,14 +44,6 @@ jobs:
 
             const headSha = pr.head.sha;
             const baseSha = pr.base.sha;
-            const BOOTSTRAP_BASE_SHA = '9c33d1f588ae2d30f0554158858ed72321f81073';
-            const BOOTSTRAP_ALLOWLIST = {
-              'claude-opus-5-5': 'anthropic',
-              'gpt-6.2-astra': 'openai',
-              'gemini-4-neon': 'google',
-              'gemini-4-neon-high': 'google',
-              'gemini-4-neon-medium': 'google',
-            };
 
             async function setStatus(state, description) {
               await github.rest.repos.createCommitStatus({
@@ -74,15 +70,10 @@ jobs:
               }
               allowlist = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
             } catch (err) {
-              if (err && err.status === 404 && baseSha === BOOTSTRAP_BASE_SHA) {
-                allowlist = BOOTSTRAP_ALLOWLIST;
-                core.notice('Using pinned bootstrap allowlist for initial review-bound PR.');
-              } else {
-                const msg = `Failed to load base .github/review-models.json: ${err?.message || err}`;
-                await setStatus('failure', msg);
-                core.warning(msg);
-                return;
-              }
+              const msg = `Failed to load base .github/review-models.json: ${err?.message || err}`;
+              await setStatus('failure', msg);
+              core.warning(msg);
+              return;
             }
 
             const builtByMatch = (pr.body || '').match(/^Built-by:\s*(\S+)/m);

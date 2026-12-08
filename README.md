@@ -1,17 +1,19 @@
 # Drift Concord
 
-**Drift Concord** is an open-source reference for cooperative starship simulation: a deterministic TypeScript simulation engine, an inspectable expedition format, and a zero-install 2D top-down web slice where 4–6 friends operate a physical starship together—piloting, routing power, exploring a derelict wreck, hauling salvage, surviving recoverable failures, and returning home for a crew debrief.
+**Drift Concord** turns cooperative starship simulation into an open, forkable web primitive: a deterministic TypeScript simulation engine, an inspectable JSON expedition format, a browser modding studio, and a zero-install 2D top-down playable web slice where 4–6 friends click one link, walk a physical starship together, survive power brownouts and hull breaches, scrub shareable deterministic replays, and fly persistent ships across community-hosted sectors.
 
 ![Drift Concord: aspirational concept, not a screenshot](assets/vision-concept.png)
 
-> **Status:** Early foundation (M0). Repository governance, roadmap, AGPL-3.0 licensing, CI validation, and contributor quests are live; the TypeScript monorepo and v0.1 playable web slice are actively being built in small PRs (see [PROGRESS.md](PROGRESS.md)). The image above is an AI-generated vision concept, not a build screenshot.
+> **Status:** Early foundation (Q1 / M0). Governance, 12-month quarterly roadmap, AGPL-3.0 licensing, CI validation, and 12 laddered contributor quests are live; the TypeScript workspace (`@drift-concord/protocol`, `@drift-concord/sim`) and v0.1 playable slice are actively landing in small PRs (see [PROGRESS.md](PROGRESS.md)). The image above is an AI-generated vision concept, not a build screenshot.
 
-## What v0.1 Proves
+## Why Drift Concord Exists
 
-- **One walkable ship & one derelict** rendered in a zero-install 2D top-down browser client.
-- **Four consequential roles** (Pilot, Engineer, Field Explorer, Quartermaster/Cargo) designed so nobody sits idle, with documented completion paths if a crew member disconnects.
-- **Deterministic authoritative simulation** (`packages/sim` + `packages/server`): identical seeds and command logs replay to identical state hashes, and reconnects never duplicate cargo or silently restore lost resources.
-- **Inspectable modding from day one**: expeditions are declarative JSON packages validated strictly before touching ship state.
+Cooperative multi-crew ship games are trapped inside closed, $30–$40 binaries that desync on reconnect and require months of engine code to mod. Drift Concord is building the **open-source reference engine for cooperative starship simulation**:
+
+- **Zero-install co-op in 15 seconds (Q1 v0.1):** One browser link, 4–6 friends, 1 walkable ship, 1 derelict, 4 consequential roles (Pilot, Engineer, Field Explorer, Quartermaster), reconnect recovery without cargo loss, and a shareable deterministic replay log.
+- **Browser Visual Expedition & Ship Studio (Q2 v0.2):** Author custom ship layouts, power topologies, hazards, and crises as validated JSON—zero core-engine code edits—plus persistent ship journals.
+- **One-Command Sovereign Hosting & Federated Sectors (Q3 v0.3):** Spin up a community server in one command with transparent moderation, Replay Theater, pluggable bot/agent crewmates, and crash-safe ship handoff between independent community servers.
+- **Forkable Reference Standard (Q4 v1.0):** Stable `@drift-concord/sim` 1.0 APIs, multi-ship sectors, published 50-crew/node benchmarks, and cross-genre vehicle templates.
 
 ## Quick Start & Verification
 
@@ -31,20 +33,20 @@ npm test
 
 ## How to Contribute
 
-You can contribute via **[Tanduna](https://tanduna.com/projects/drift-concord)** or directly through a **GitHub Pull Request**:
+Contribute via **[Tanduna](https://tanduna.com/projects/drift-concord)** or directly through a **GitHub Pull Request**:
 
-1. Browse open quests in [`tanduna/quests.json`](tanduna/quests.json) or GitHub issues labeled [`quest`](https://github.com/thepianistdirector/drift-concord/labels/quest) (look for [`good first issue`](https://github.com/thepianistdirector/drift-concord/labels/good%20first%20issue) for starter tasks).
-2. Read [AGENTS.md](AGENTS.md) for architecture invariants and [CONTRIBUTING.md](CONTRIBUTING.md) for the PR and verification flow.
+1. Pick a scoped quest from [`tanduna/quests.json`](tanduna/quests.json) or GitHub issues labeled [`quest`](https://github.com/thepianistdirector/drift-concord/labels/quest) (start with [`good first issue`](https://github.com/thepianistdirector/drift-concord/labels/good%20first%20issue) for M0 starter tasks).
+2. Read [AGENTS.md](AGENTS.md) for simulation purity and review invariants and [CONTRIBUTING.md](CONTRIBUTING.md) for the PR workflow.
 3. Work on one focused branch/PR, write a failing test first, run the quest's `testCommand`, and include reproducible evidence in your PR description.
 
 ## Project Navigation
 
-- [ROADMAP.md](ROADMAP.md) — 12-month north star, v0.1 proof bar, non-goals, and milestones (`M0`–`M5`).
-- [tanduna/quests.json](tanduna/quests.json) — Machine-readable contributor quests with scope paths, acceptance criteria, and test commands.
+- [ROADMAP.md](ROADMAP.md) — 12-month vision, quarterly outcomes (`Q1`–`Q4` / `M0`–`M5`), what must be true, and explicit non-goals.
+- [tanduna/quests.json](tanduna/quests.json) — 12 scoped contributor quests laddering into Q1–Q4 milestones.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Contributor workflow for humans and coding agents.
-- [AGENTS.md](AGENTS.md) — Working contract, simulation invariants, and review gates.
-- [PROGRESS.md](PROGRESS.md) — Current build state and recently merged PRs.
-- [BLOCKERS.md](BLOCKERS.md) — Open decisions or blockers requiring owner input.
+- [AGENTS.md](AGENTS.md) — Working contract, determinism/authority invariants, and review gates.
+- [PROGRESS.md](PROGRESS.md) — Current build state and merged PRs.
+- [BLOCKERS.md](BLOCKERS.md) — Open owner-only decisions or blockers.
 
 ## Related References
 
