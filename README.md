@@ -4,7 +4,7 @@
 
 ![Drift Concord: aspirational concept, not a screenshot](assets/vision-concept.png)
 
-> **Status:** Early foundation (Q1 / M0). Governance, 12-month quarterly roadmap, AGPL-3.0 licensing, CI validation, and 12 laddered contributor quests are live; the TypeScript workspace (`@drift-concord/protocol`, `@drift-concord/sim`) and v0.1 playable slice are actively landing in small PRs (see [PROGRESS.md](PROGRESS.md)). The image above is an AI-generated vision concept, not a build screenshot.
+> **Status:** Q1 / M1. M0 (foundation) and DC-Q04 (deterministic ship systems) are merged: TypeScript workspace (`@drift-concord/protocol`, `@drift-concord/sim`), seeded PRNG, deterministic replay hashing, expedition validator, `derelict-01`, and power/oxygen/door/repair simulation. Quests DC-Q05 to DC-Q12 are open for contributors as GitHub issues and are drafted as tasks on [Tanduna](https://tanduna.com/projects/drift-concord), pending repository connection and publication review; see [PROGRESS.md](PROGRESS.md). The image above is an AI-generated vision concept, not a build screenshot.
 
 ## Why Drift Concord Exists
 
