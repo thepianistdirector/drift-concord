@@ -1,68 +1,57 @@
 # Drift Concord
 
-**A shared starship, a real crew and a galaxy of expeditions that communities can build and host.**
+**Drift Concord** turns cooperative starship simulation into an open, forkable web primitive: a deterministic TypeScript simulation engine, an inspectable JSON expedition format, a browser modding studio, and a zero-install 2D top-down playable web slice where 4–6 friends click one link, walk a physical starship together, survive power brownouts and hull breaches, scrub shareable deterministic replays, and fly persistent ships across community-hosted sectors.
 
-Space is more interesting when the ship only works because your friends do.
+![Drift Concord: aspirational concept, not a screenshot](assets/vision-concept.png)
 
-![Drift Concord: aspirational concept, not an implemented product](assets/vision-concept.png)
+> **Status:** Early foundation (Q1 / M0). Governance, 12-month quarterly roadmap, AGPL-3.0 licensing, CI validation, and 12 laddered contributor quests are live; the TypeScript workspace (`@drift-concord/protocol`, `@drift-concord/sim`) and v0.1 playable slice are actively landing in small PRs (see [PROGRESS.md](PROGRESS.md)). The image above is an AI-generated vision concept, not a build screenshot.
 
-> This is a public planning repository. There is no product implementation or playable build yet. The image is an AI-generated vision reference, not a screenshot. All waves and tasks are proposed; no completed work, community approval or funding is implied.
+## Why Drift Concord Exists
 
-## The mission
+Cooperative multi-crew ship games are typically paid, install-heavy closed binaries that struggle with reconnect desyncs and require months of custom code to mod. Drift Concord is building the **open-source reference engine for cooperative starship simulation**:
 
-Build an open cooperative space adventure where a starship is a physical system the crew understands and operates together. Pilot through a hazard, reroute power, survey a wreck, recover something worth bringing home and tell the story at the next port.
+- **Zero-install co-op in 15 seconds (Q1 v0.1):** One browser link, 4–6 friends, 1 walkable ship, 1 derelict, 4 consequential roles (Pilot, Engineer, Field Explorer, Quartermaster), reconnect recovery without cargo loss, and a shareable deterministic replay log.
+- **Browser Visual Expedition & Ship Studio (Q2 v0.2):** Author custom ship layouts, power topologies, hazards, and crises as validated JSON—zero core-engine code edits—plus persistent ship journals.
+- **One-Command Sovereign Hosting & Federated Sectors (Q3 v0.3):** Spin up a community server in one command with transparent moderation, Replay Theater, pluggable bot/agent crewmates, and crash-safe ship handoff between independent community servers.
+- **Forkable Reference Standard (Q4 v1.0):** Stable `@drift-concord/sim` 1.0 APIs, multi-ship sectors, published 50-crew/node benchmarks, and cross-genre vehicle templates.
 
-Accept an expedition, prepare the ship, travel to a derelict, divide the work, improvise when a system fails and bring the crew home. Engineers and explorers should be as consequential as the pilot.
+## Quick Start & Verification
 
-## Who this is for
+Current repository validation (requires Node.js 20+):
 
-Friends who want memorable cooperative expeditions, useful crew roles and ships they can learn rather than menus they must memorize.
+```bash
+node scripts/validate-repo.mjs
+```
 
-## The first thing we want to prove
+Once the TypeScript workspace lands in M0 (`DC-Q03`), running the full verification suite will be:
 
-Four to eight players, one walkable ship, one derelict and one 20–30 minute salvage expedition with recovery and a debrief.
+```bash
+npm ci
+npm run typecheck
+npm test
+```
 
-Crew roles often leave someone waiting. Measure meaningful decisions per role, downtime and what happens when one person leaves. A mission that only entertains the pilot must be redesigned.
+## How to Contribute
 
-## What this could become
+Contribute via **[Tanduna](https://tanduna.com/projects/drift-concord)** or directly through a **GitHub Pull Request**:
 
-Community fleets and connected sectors, persistent ship histories, player-made expeditions and an open ship-building toolset. Rich destinations and good teamwork come before a vast empty galaxy.
+1. Pick a scoped quest from [`tanduna/quests.json`](tanduna/quests.json) or GitHub issues labeled [`quest`](https://github.com/thepianistdirector/drift-concord/labels/quest) (start with [`good first issue`](https://github.com/thepianistdirector/drift-concord/labels/good%20first%20issue) for M0 starter tasks).
+2. Read [AGENTS.md](AGENTS.md) for simulation purity and review invariants and [CONTRIBUTING.md](CONTRIBUTING.md) for the PR workflow.
+3. Work on one focused branch/PR, write a failing test first, run the quest's `testCommand`, and include reproducible evidence in your PR description.
 
-Crew-driven space games and open community servers already exist. The proposed focus is an approachable expedition game that combines tactile ship systems, shared problem solving, portable content and independent hosting.
+## Project Navigation
 
-## Why build it together
+- [ROADMAP.md](ROADMAP.md) — 12-month vision, quarterly outcomes (`Q1`–`Q4` / `M0`–`M5`), what must be true, and explicit non-goals.
+- [tanduna/quests.json](tanduna/quests.json) — 12 scoped contributor quests covering Q1–Q3 milestones (laddering toward Q4 v1.0).
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Contributor workflow for humans and coding agents.
+- [AGENTS.md](AGENTS.md) — Working contract, determinism/authority invariants, and review gates.
+- [PROGRESS.md](PROGRESS.md) — Current build state and merged PRs.
+- [BLOCKERS.md](BLOCKERS.md) — Open owner-only decisions or blockers.
 
-Contributors can own ship modules, mission packs, interaction tools, networking, accessibility, sound and playtests. A stable expedition format would let the community expand the game without every mission becoming an engine rewrite.
+## Related References
 
-We are looking for founding maintainers and contributors who can make one small, reviewable part real. Bring a concrete use case, a difficult test case, an interface sketch or a focused patch. If you use a coding agent, give it one agreed task and review its result. Accepted work matters more than generated volume.
+We learn from open-source cooperative and community-hosted projects such as [Space Station 14](https://spacestation14.com/about/about/) and [Veloren](https://book.veloren.net/introduction/what-is-veloren.html). They are independent references, not partners or endorsements.
 
-## Build the first useful piece with us
+## License
 
-Start with [Drift Concord on Tanduna](https://tanduna.com/projects/drift-concord) and the [first task: Script the derelict expedition](https://tanduna.com/p/drift-concord/tasks/tsk_9259b242523e66a821f72e1be773d4ec). Bring a concrete use case, a difficult fixture or time to review a small contribution. An agent can help do the work; a maintainer still checks that the result meets the agreed task.
-
-1. Pick one task from the [six-wave roadmap](ROADMAP.md) and [twelve task contracts](TASKS.md), then agree its scope and prerequisites.
-2. Read its exact repository/base, preferred model and fallback, required skills, testing procedure and acceptance flow.
-3. Work on the accepted revision and return a focused patch or artifact with evidence another contributor can reproduce.
-
-The first milestone is **Every seat matters**: Prove the crew loop with one expedition.
-
-The complete [contribution guide](CONTRIBUTING.md) includes two public downloads: the [shared contribution skill](https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md) and [Drift Concord validation skill](https://raw.githubusercontent.com/thepianistdirector/drift-concord/4554bc5fae2cd33a0da369b0fc288f62c8c0a881/.agents/skills/drift-concord-validation/SKILL.md). Both are pinned to exact Git commits. Every task selects GPT-6 Astra or Claude Fable 5.1 as preferred model and the other as fallback, with Medium or High effort stated explicitly.
-
-This repository currently contains the proposal, concept art, roadmap, task contracts and contribution skills. It does not yet contain a working product. Future implementation tasks remain dependent on earlier results and a maintainer-approved execution baseline. The written contract describes what contributors must satisfy; it does not claim every corresponding Tanduna enforcement feature is already live.
-
-## What we are not promising
-
-No purchasable advantage or speculative ships. No full galaxy, seamless planets, advanced ship editor or massive fleet combat in the first slice. Community hosting still has real operating costs.
-
-There is no delivery date, token target, paid offer or crowdfunding campaign here. Community interest does not guarantee a finished product. The next milestone depends on contributors, maintainer capacity and evidence from the previous one.
-
-## Existing work we should learn from
-
-- [Space Station 14](https://spacestation14.com/about/about/)
-- [Veloren](https://book.veloren.net/introduction/what-is-veloren.html)
-
-These are related foundations and references, not partners or endorsements. We should reuse compatible components or contribute upstream when that is the better route. This proposal does not claim that its individual ingredients are unprecedented. Dependencies and their licenses will be evaluated before adoption.
-
-## License and contribution
-
-This repository is published under [GNU AGPL-3.0](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md) for the proposed contribution workflow and [the image note](assets/README.md) for concept provenance.
+Licensed under [GNU AGPL-3.0](LICENSE) (verified `AGPL-3.0`). See [assets/README.md](assets/README.md) for concept art provenance.

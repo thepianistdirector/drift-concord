@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "1.0",
+  "project": "drift-concord",
+  "name": "Drift Concord",
+  "repository": "https://github.com/thepianistdirector/drift-concord",
+  "license": "AGPL-3.0",
+  "quests": [
+    {
+      "id": "DC-Q01",
+      "title": "Script the canonical derelict salvage expedition (derelict-01)",
+      "objective": "Author the first 15-20 minute cooperative salvage expedition (MV Ariadne's Wake) covering embarkation, discovery, salvage tradeoffs, one recoverable crisis, return home, and crew debrief (Q1 / M0).",
+      "milestone": "M0",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "acceptanceCriteria": [
+        "Defines consequential decisions for all four roles: Pilot, Engineer, Field Explorer, and Quartermaster/Cargo.",
+        "Documents a concrete completion path when any one crew member disconnects mid-expedition.",
+        "Provides both a human-readable script (docs/expeditions/derelict-01.md) and a structured JSON manifest (content/expeditions/derelict-01.json)."
+      ],
+      "scopePaths": [
+        "docs/expeditions/derelict-01.md",
+        "content/expeditions/derelict-01.json"
+      ],
+      "testCommand": "node -e \"const fs=require('node:fs'); if(!fs.existsSync('docs/expeditions/derelict-01.md')) process.exit(1); JSON.parse(fs.readFileSync('content/expeditions/derelict-01.json','utf8'));\" && node scripts/validate-repo.mjs",
+      "expectedDeliverable": "Reviewed expedition specification markdown and matching JSON manifest validated against repository checks.",
+      "dependsOn": []
+    },
+    {
+      "id": "DC-Q02",
+      "title": "Build expedition package JSON schema and malformed-pack tests",
+      "objective": "Create a strict runtime validator for declarative expedition JSON packages in packages/protocol so malformed or hostile mission packs fail before mutating ship state (Q1 / M0).",
+      "milestone": "M0",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "acceptanceCriteria": [
+        "Exports a typed validator for expedition packages covering rooms, adjacency, hazards, salvage items, role decisions, and disconnect fallback routes.",
+        "Accepts content/expeditions/derelict-01.json and rejects malformed fixtures (missing rooms, invalid power/oxygen budgets, broken references, negative capacities) with structured errors.",
+        "Zero runtime side effects on validation failure."
+      ],
+      "scopePaths": [
+        "packages/protocol/**",
+        "content/expeditions/**"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Typed expedition validator module plus unit tests covering valid and malformed mission fixtures.",
+      "dependsOn": [
+        "DC-Q01",
+        "DC-Q03"
+      ]
+    },
+    {
+      "id": "DC-Q03",
+      "title": "Scaffold TypeScript workspace, deterministic seeded PRNG and fixed-tick clock",
+      "objective": "Initialize the root TypeScript npm workspaces monorepo (@drift-concord/protocol, @drift-concord/sim) and establish the pure, browser-and-Node deterministic tick foundation with zero Math.random or wall-clock dependencies (Q1 / M0).",
+      "milestone": "M0",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "acceptanceCriteria": [
+        "Root package.json, tsconfig.base.json, tsconfig.json, and vitest.config.ts configure strict npm workspaces so `npm run typecheck && npm test` runs cleanly.",
+        "Seeded PRNG produces identical sequences across runs and Node.js processes.",
+        "Fixed-tick step runner applies ordered timestamped commands and computes a stable 64-bit deterministic state hash.",
+        "Unit tests prove two independent replays of the same seed and command log produce byte-identical hashes."
+      ],
+      "scopePaths": [
+        "package.json",
+        "tsconfig.base.json",
+        "tsconfig.json",
+        "vitest.config.ts",
+        "packages/sim/**",
+        "packages/protocol/**"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "TypeScript workspace scaffold, pure PRNG, fixed-tick loop, state-hash utility, and determinism unit tests.",
+      "dependsOn": []
+    },
+    {
+      "id": "DC-Q04",
+      "title": "Implement ship power grid, propulsion, oxygen, doors and bounded repair",
+      "objective": "Model core physical ship subsystems in packages/sim with explicit capacities, brownout/breach consequences, machine-readable failure diagnostics, and bounded repair paths (Q1 / M1).",
+      "milestone": "M1",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "acceptanceCriteria": [
+        "Power routing enforces reactor capacity limits; overloading sheds or stalls subsystems predictably.",
+        "Hull damage and open airlocks drain room oxygen accurately without silently restoring lost resources.",
+        "Every damaged or stalled subsystem exposes a machine-readable diagnosis and a bounded repair action (time + parts/power).",
+        "Recorded multi-step input logs replay to identical final state hashes."
+      ],
+      "scopePaths": [
+        "packages/sim/**",
+        "packages/protocol/**"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Ship subsystem simulation modules and unit tests covering brownout, oxygen loss, stalled repair, and replay equivalence.",
+      "dependsOn": [
+        "DC-Q03"
+      ]
+    },
+    {
+      "id": "DC-Q05",
+      "title": "Implement walkable ship rooms, stations and conflict-safe portable cargo",
+      "objective": "Synchronize crew movement across connected ship and derelict rooms, exclusive station occupancy, and conflict/disconnect-safe portable salvage cargo ownership in packages/sim (Q1 / M1).",
+      "milestone": "M1",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "acceptanceCriteria": [
+        "Crew members move across rooms subject to door/airlock state and occupy stations exclusively.",
+        "Concurrent pickup attempts by two players resolve deterministically with single ownership and zero cargo duplication.",
+        "Disconnecting a crew member drops carried cargo cleanly in-room without losing mission items."
+      ],
+      "scopePaths": [
+        "packages/sim/**",
+        "packages/protocol/**"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Spatial room/station/cargo state transitions and invariant tests for concurrent grabs and disconnects.",
+      "dependsOn": [
+        "DC-Q04"
+      ]
+    },
+    {
+      "id": "DC-Q06",
+      "title": "Implement expedition lifecycle, role-decision debrief and replay log export",
+      "objective": "Drive the full derelict expedition lifecycle (prep -> transit -> docking -> salvage -> crisis -> return -> debrief), compute per-role decision and idle-time metrics, and export a PGN-style deterministic replay log (Q1 / M2).",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "acceptanceCriteria": [
+        "Transitions cleanly from embarkation through derelict salvage, a recoverable crisis, and return to port.",
+        "Debrief summary records meaningful decisions taken per role, idle ticks per role, recovered salvage value, and unresolved failures.",
+        "Exports a compact JSON replay log (seed + manifest id + ordered commands + final state hash) that replays identically.",
+        "Automated scenario tests complete derelict-01 with both a 4-player crew and a 3-player crew after one disconnect."
+      ],
+      "scopePaths": [
+        "packages/sim/**",
+        "packages/protocol/**",
+        "content/expeditions/**"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Expedition phase controller, debrief metrics calculator, replay log codec, and full-run scenario tests.",
+      "dependsOn": [
+        "DC-Q02",
+        "DC-Q05"
+      ]
+    },
+    {
+      "id": "DC-Q07",
+      "title": "Build authoritative WebSocket server with reconnect rehydration",
+      "objective": "Run packages/sim inside an authoritative fixed-tick Node.js WebSocket server that handles 4-6 crew clients, ordered inputs, simulated packet jitter/drops, and clean state rehydration (Q1 / M2).",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "acceptanceCriteria": [
+        "Accepts 4-6 crew clients over WebSocket (playable down to 3 after a disconnect) and broadcasts authoritative state snapshots/deltas.",
+        "Reconnecting a dropped client restores exact authoritative ship, crew, and cargo state without duplication.",
+        "Rejects malformed expedition packages at startup or load time before affecting active ship state.",
+        "Real localhost WebSocket integration tests (including drop/reconnect) pass in CI."
+      ],
+      "scopePaths": [
+        "packages/server/**",
+        "packages/protocol/**"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Runnable authoritative WebSocket server and end-to-end localhost reconnect/validation integration tests.",
+      "dependsOn": [
+        "DC-Q06"
+      ]
+    },
+    {
+      "id": "DC-Q08",
+      "title": "Build zero-install 2D top-down canvas client with remappable controls",
+      "objective": "Deliver a browser-playable 2D top-down client in packages/web showing the walkable ship, derelict, station prompts, subsystem failure alerts, reconnect status, and debrief with replay export (Q1 / M2).",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "acceptanceCriteria": [
+        "Renders ship rooms, doors, crew positions, portable cargo, and subsystem status clearly on an HTML5 Canvas.",
+        "Supports remappable keyboard controls persisted in local storage with visible in-HUD prompts.",
+        "Displays live subsystem failure diagnostics, reconnect banner, and end-of-expedition role debrief with replay download."
+      ],
+      "scopePaths": [
+        "packages/web/**"
+      ],
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "Zero-install browser client connected to the authoritative server with unit tests for input mapping and view-state projection.",
+      "dependsOn": [
+        "DC-Q07"
+      ]
+    },
+    {
+      "id": "DC-Q09",
+      "title": "Build ship journal persistence, authoring CLI and second expedition pack",
+      "objective": "Persist ship configuration, hull scars, cargo, and expedition journals across server restarts with versioned migrations, and ship an authoring CLI plus a second distinct expedition pack (Q2 / M3).",
+      "milestone": "M3",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "acceptanceCriteria": [
+        "Server persists and restores ship state and expedition journals across restarts, rejecting incompatible versions cleanly and exporting privacy-safe JSON.",
+        "Authoring CLI scaffolds a starter expedition pack and validates any JSON file with field-level diagnostics.",
+        "Adds a second distinct expedition (deep-space rescue or reactor meltdown) in content/expeditions/ that completes end-to-end without editing packages/sim."
+      ],
+      "scopePaths": [
+        "packages/protocol/**",
+        "packages/server/**",
+        "content/expeditions/**",
+        "scripts/**"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Versioned persistence/migration module, expedition CLI, second mission pack, and end-to-end tests.",
+      "dependsOn": [
+        "DC-Q07"
+      ]
+    },
+    {
+      "id": "DC-Q10",
+      "title": "Build browser Visual Expedition & Ship Studio with live validation",
+      "objective": "Let modders author custom ship room graphs, power/airlock wiring, salvage items, and crises directly in the browser with live @drift-concord/protocol validation and instant test launch (Q2 / M3).",
+      "milestone": "M3",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "acceptanceCriteria": [
+        "Browser studio edits rooms, neighbors, stations, salvage, and crisis definitions and exports valid ExpeditionManifest JSON.",
+        "Runs live schema validation on every edit and highlights broken room links, capacity errors, or missing disconnect fallbacks inline.",
+        "Launches a local deterministic test run of the authored manifest directly from the studio."
+      ],
+      "scopePaths": [
+        "packages/web/**",
+        "packages/protocol/**"
+      ],
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "Browser Visual Expedition & Ship Studio module plus unit tests for graph editing and round-trip JSON export.",
+      "dependsOn": [
+        "DC-Q08",
+        "DC-Q09"
+      ]
+    },
+    {
+      "id": "DC-Q11",
+      "title": "Package one-command community host, moderation logs and Replay Theater",
+      "objective": "Make independent community hosting effortless with a single-command bundle, transparent moderation audit logs, and a browser Replay Theater that scrubs exported deterministic expedition logs (Q3 / M4).",
+      "milestone": "M4",
+      "difficulty": "advanced",
+      "goodFirstIssue": false,
+      "acceptanceCriteria": [
+        "Provides a reproducible Docker Compose / single-command launcher with documented environment config and crash-recovery runbook.",
+        "Implements host kick/ban/room-lock and structured audit logs without granting moderators hidden gameplay advantage.",
+        "Browser Replay Theater loads an exported JSON command log, scrubs any tick deterministically, and displays live power/oxygen telemetry."
+      ],
+      "scopePaths": [
+        "packages/server/**",
+        "packages/web/**",
+        "deploy/**",
+        "docs/hosting.md"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Community host bundle, moderation/restart tests, operator guide, and browser Replay Theater.",
+      "dependsOn": [
+        "DC-Q08",
+        "DC-Q09"
+      ]
+    },
+    {
+      "id": "DC-Q12",
+      "title": "Prototype crash-safe federated sector handoff and pluggable bot crew API",
+      "objective": "Enable two independent community servers to transfer a persistent ship safely across sectors and expose a deterministic bot/agent crew interface for empty-seat fill-in and 1,000-run balance sweeps (Q3 / M4).",
+      "milestone": "M4",
+      "difficulty": "advanced",
+      "goodFirstIssue": false,
+      "acceptanceCriteria": [
+        "Two-phase sector handoff protocol proves via interrupted departure/receipt/ack tests that ship and cargo stay owned in exactly one recoverable location.",
+        "Players receive explicit connection and trust-boundary prompts before cross-server transfer.",
+        "Pluggable BotCrew controller interface runs deterministically inside packages/sim and completes derelict-01 in a headless batch test."
+      ],
+      "scopePaths": [
+        "packages/sim/**",
+        "packages/protocol/**",
+        "packages/server/**",
+        "packages/web/**"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Two-phase sector handoff protocol with failure-injection tests plus deterministic BotCrew API and headless sweep test.",
+      "dependsOn": [
+        "DC-Q09",
+        "DC-Q11"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 {
   "name": "Drift Concord",
   "slug": "drift-concord",
-  "stage": "Planning; task contracts prepared, execution and product implementation not approved or completed",
+  "status": "SUPERSEDED",
+  "supersededBy": "tanduna/quests.json",
+  "stage": "Superseded pre-launch planning archive; see ROADMAP.md and tanduna/quests.json for active milestones and contributor quests.",
   "waves": [
     {
       "id": "W1",
