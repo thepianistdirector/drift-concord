@@ -2,7 +2,7 @@
 
 ## What Drift Concord Changes for Players, Modders, and Communities
 
-Today, if 4–6 friends want to crew a real physical starship together, they pay $30–$40 per seat, install gigabytes, fight port-forwarding, lose cargo to non-deterministic desyncs, and live inside a closed engine where building a new ship or mission takes months of custom code. And if an indie team, community operator, or AI researcher wants an open, deterministic, forkable engine for multi-crew vehicles, **no reference implementation exists**.
+Today, when 4–6 friends want to crew a real physical starship together, they typically face paid desktop installs, manual port-forwarding, fragile reconnect behavior, and closed engines where building a new ship or mission requires months of custom code. And if an indie team, community operator, or AI researcher wants an open, deterministic, forkable engine for multi-crew vehicles, **no reference implementation exists**.
 
 **Drift Concord changes that by turning cooperative starship simulation into an open, forkable web primitive.**
 

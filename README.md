@@ -8,7 +8,7 @@
 
 ## Why Drift Concord Exists
 
-Cooperative multi-crew ship games are trapped inside closed, $30–$40 binaries that desync on reconnect and require months of engine code to mod. Drift Concord is building the **open-source reference engine for cooperative starship simulation**:
+Cooperative multi-crew ship games are typically paid, install-heavy closed binaries that struggle with reconnect desyncs and require months of custom code to mod. Drift Concord is building the **open-source reference engine for cooperative starship simulation**:
 
 - **Zero-install co-op in 15 seconds (Q1 v0.1):** One browser link, 4–6 friends, 1 walkable ship, 1 derelict, 4 consequential roles (Pilot, Engineer, Field Explorer, Quartermaster), reconnect recovery without cargo loss, and a shareable deterministic replay log.
 - **Browser Visual Expedition & Ship Studio (Q2 v0.2):** Author custom ship layouts, power topologies, hazards, and crises as validated JSON—zero core-engine code edits—plus persistent ship journals.
@@ -42,7 +42,7 @@ Contribute via **[Tanduna](https://tanduna.com/projects/drift-concord)** or dire
 ## Project Navigation
 
 - [ROADMAP.md](ROADMAP.md) — 12-month vision, quarterly outcomes (`Q1`–`Q4` / `M0`–`M5`), what must be true, and explicit non-goals.
-- [tanduna/quests.json](tanduna/quests.json) — 12 scoped contributor quests laddering into Q1–Q4 milestones.
+- [tanduna/quests.json](tanduna/quests.json) — 12 scoped contributor quests covering Q1–Q3 milestones (laddering toward Q4 v1.0).
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Contributor workflow for humans and coding agents.
 - [AGENTS.md](AGENTS.md) — Working contract, determinism/authority invariants, and review gates.
 - [PROGRESS.md](PROGRESS.md) — Current build state and merged PRs.

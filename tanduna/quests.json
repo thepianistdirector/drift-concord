@@ -274,7 +274,8 @@
       "scopePaths": [
         "packages/sim/**",
         "packages/protocol/**",
-        "packages/server/**"
+        "packages/server/**",
+        "packages/web/**"
       ],
       "testCommand": "npm run typecheck && npm test",
       "expectedDeliverable": "Two-phase sector handoff protocol with failure-injection tests plus deterministic BotCrew API and headless sweep test.",

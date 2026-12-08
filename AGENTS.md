@@ -33,5 +33,5 @@ Domain invariants (see `.agents/skills/drift-concord-validation/SKILL.md`):
 - **Checks:**
   - Repo & quest manifest validation: `node scripts/validate-repo.mjs`
   - Workspace checks (once scaffolded in M0): `npm run typecheck && npm test`
-- **Cross-family PR review:** Every PR carries `Built-by: <executed-model-id>` (or `Built-by: human` / omitted for human-authored PRs) and is reviewed by two independent model families listed in `.github/review-models.json`. Merge only when CI is green on the PR head and both cross-family `<!-- review-bound v1 -->` `APPROVE` comments match the current head SHA.
+- **Cross-family PR review:** Every PR carries `Built-by: <executed-model-id>` (or `Built-by: human` / omitted for human-authored PRs) and is reviewed by two independent model families listed in `.github/review-models.json`. Merge only when CI and the `review-bound` commit status are green on the PR head and both cross-family `<!-- review-bound v1 -->` `APPROVE` comments match the current head SHA; a gate that did not run blocks merge unless explicitly waived by the repository owner.
 - **Language & License:** Code, docs, issues, and commit messages are in English. All contributions are licensed under GNU AGPL-3.0 (`LICENSE`). Never commit secrets, credentials, or private data.
