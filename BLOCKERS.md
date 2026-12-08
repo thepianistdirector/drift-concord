@@ -2,9 +2,9 @@
 
 Items requiring an owner decision, credentials, spend, or external access are listed here, newest first.
 
-## 2026-12-08 — Tanduna publication blocked
+## 2026-12-08 — Tanduna tasks need the GitHub repository connected
 
-During the 2026-12-08 sync, the `tanduna.projects.search` and `tanduna.projects.get` MCP calls returned Cloudflare error 1102 ("Worker exceeded resource limits", marked not retryable, owner action required on tanduna.com). This publish pass did not complete, and whether a Drift Concord page already exists on Tanduna is unverified. `tanduna/quests.json` is ready to load as is; `DC-Q01`–`DC-Q04` should be loaded as done. Needs: the Tanduna worker fixed, then one check-and-publish pass.
+Tanduna recovered at about 14:55Z. The project page now carries the roadmap story, links, and DC-Q05 to DC-Q12 as tasks with acceptance criteria, scope, commands, model rules and planning requirements. Every task still reports one completeness gap: no repository is connected (`tanduna.repositories.candidates` returns none). Needs: the owner authorizes GitHub for `thepianistdirector/drift-concord` at tanduna.com `/app/projects/new` and links it to the project; then the tasks get `repository`, `baseBranch: main` and a base commit, and go through Tanduna's web publication review.
 
 ## 2026-12-08 — PR #16 merged with one reviewer family
 
