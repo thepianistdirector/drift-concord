@@ -2,9 +2,9 @@
 
 Items requiring an owner decision, credentials, spend, or external access are listed here, newest first.
 
-## 2026-12-08 — Tanduna API unavailable; project page not published
+## 2026-12-08 — Tanduna publication blocked
 
-`tanduna.projects.search` and `tanduna.projects.get` return Cloudflare error 1102 ("Worker exceeded resource limits", marked not retryable, owner action required on tanduna.com). The project, roadmap and quests could not be checked or published on Tanduna. `tanduna/quests.json` is ready to load as is; `DC-Q01`–`DC-Q04` should be loaded as done. Needs: the Tanduna worker fixed, then one publish pass.
+During the 2026-12-08 sync, the `tanduna.projects.search` and `tanduna.projects.get` MCP calls returned Cloudflare error 1102 ("Worker exceeded resource limits", marked not retryable, owner action required on tanduna.com). This publish pass did not complete, and whether a Drift Concord page already exists on Tanduna is unverified. `tanduna/quests.json` is ready to load as is; `DC-Q01`–`DC-Q04` should be loaded as done. Needs: the Tanduna worker fixed, then one check-and-publish pass.
 
 ## 2026-12-08 — PR #16 merged with one reviewer family
 
