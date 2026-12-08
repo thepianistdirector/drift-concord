@@ -182,9 +182,10 @@ describe("deterministic ship systems simulation", () => {
     }
     expect(hashState(manual)).toBe(runA.hash);
 
-    // A single changed input changes the hash, so the hash covers the commands.
+    // A single changed input whose effect persists changes the hash.
+    // (Life-support power is never set again, unlike propulsion, which tick 3 overwrites.)
     const mutated = log.map((e, i) =>
-      i === 0 ? { tick: 1, command: { kind: "set_power", subsystem: "propulsion", megawatts: 5 } as const } : e,
+      i === 1 ? { tick: 1, command: { kind: "set_power", subsystem: "life-support", megawatts: 2 } as const } : e,
     );
     expect(replay(opts, mutated, 6).hash).not.toBe(runA.hash);
   });
