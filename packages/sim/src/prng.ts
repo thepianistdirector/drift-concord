@@ -29,6 +29,9 @@ export function createRng(seed: number): DeterministicRng {
         throw new RangeError(`Invalid integer range [${min}, ${max}]`);
       }
       const span = max - min + 1;
+      if (span > 0x100000000) {
+        throw new RangeError(`Integer range span ${span} exceeds 32-bit PRNG width`);
+      }
       return min + (nextUint32() % span);
     },
     getState(): number {

@@ -10,7 +10,7 @@
   "scripts": {
     "validate": "node scripts/validate-repo.mjs",
     "typecheck": "tsc -b",
-    "test": "vitest run",
+    "test": "tsc -b && vitest run",
     "build": "tsc -b"
   },
   "devDependencies": {

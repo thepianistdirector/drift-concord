@@ -142,16 +142,48 @@ export function validateExpeditionManifest(input: unknown): ManifestValidationRe
       if (!hasShipRoom) errors.push("ship.rooms must include at least one ship room");
       if (!hasDerelictRoom) errors.push("ship.rooms must include at least one derelict room");
 
+      const neighborSets = new Map<string, Set<string>>();
       for (const room of roomsList) {
         if (!isNonEmptyString(room.id) || !Array.isArray(room.neighbors)) continue;
+        const set = new Set<string>();
         for (const neighbor of room.neighbors) {
           if (typeof neighbor === "string") {
             if (!roomIds.has(neighbor)) {
               errors.push(`Room "${room.id}" references unknown neighbor "${neighbor}"`);
-            }
-            if (neighbor === room.id) {
+            } else if (neighbor === room.id) {
               errors.push(`Room "${room.id}" cannot list itself as a neighbor`);
+            } else {
+              set.add(neighbor);
             }
+          }
+        }
+        neighborSets.set(room.id, set);
+      }
+
+      for (const [roomId, neighbors] of neighborSets.entries()) {
+        for (const neighbor of neighbors) {
+          if (!neighborSets.get(neighbor)?.has(roomId)) {
+            errors.push(`Room "${roomId}" links to "${neighbor}", but "${neighbor}" does not link back`);
+          }
+        }
+      }
+
+      if (neighborSets.size > 0) {
+        const startId = neighborSets.keys().next().value as string;
+        const visited = new Set<string>([startId]);
+        const queue = [startId];
+        while (queue.length > 0) {
+          const current = queue.shift()!;
+          for (const next of neighborSets.get(current) ?? []) {
+            if (!visited.has(next)) {
+              visited.add(next);
+              queue.push(next);
+            }
+          }
+        }
+        for (const roomId of neighborSets.keys()) {
+          if (!visited.has(roomId)) {
+            errors.push(`Room "${roomId}" is unreachable from "${startId}"`);
           }
         }
       }

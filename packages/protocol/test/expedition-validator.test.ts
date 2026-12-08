@@ -48,4 +48,19 @@ describe("validateExpeditionManifest", () => {
       expect(joined).toMatch(/engineer/);
     }
   });
+
+  it("rejects asymmetric door links and disconnected rooms", () => {
+    const valid = JSON.parse(readFileSync(derelictPath, "utf8")) as {
+      ship: { rooms: Array<{ id: string; neighbors: string[] }> };
+    };
+    const disconnected = structuredClone(valid);
+    const vault = disconnected.ship.rooms.find((r) => r.id === "stern-vault")!;
+    vault.neighbors = [];
+
+    const result = validateExpeditionManifest(disconnected);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errors.join("\n")).toMatch(/does not link back/);
+    }
+  });
 });
