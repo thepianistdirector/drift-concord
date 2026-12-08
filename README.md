@@ -17,16 +17,11 @@ Cooperative multi-crew ship games are typically paid, install-heavy closed binar
 
 ## Quick Start & Verification
 
-Current repository validation (requires Node.js 20+):
+Requires Node.js 20+:
 
 ```bash
-node scripts/validate-repo.mjs
-```
-
-Once the TypeScript workspace lands in M0 (`DC-Q03`), running the full verification suite will be:
-
-```bash
-npm ci
+npm install
+npm run validate
 npm run typecheck
 npm test
 ```

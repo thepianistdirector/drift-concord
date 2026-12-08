@@ -1,0 +1,21 @@
+{
+  "name": "drift-concord",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate-repo.mjs",
+    "typecheck": "tsc -b",
+    "test": "tsc -b && vitest run",
+    "build": "tsc -b"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
