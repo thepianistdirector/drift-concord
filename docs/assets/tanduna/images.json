@@ -1,0 +1,30 @@
+[
+  {
+    "file": "cover.jpg",
+    "altText": "Painted illustration of a small patched copper salvage tug docked against a huge derelict in violet space; a cutaway shows four crew at work: a pilot at the bow console, an engineer at a glowing reactor, a cargo handler with crates, and a suited explorer stepping into the wreck.",
+    "caption": "Concept art (AI-generated, not a game screenshot): four seats, one ship, one derelict.",
+    "cover": true,
+    "tandunaImageId": "pmed_af643a80fc8421a8952a7e4055fe8bb8"
+  },
+  {
+    "file": "topdown-ship.jpg",
+    "altText": "Top-down painted cutaway of the whole salvage tug with its roof removed: cockpit, engine room, corridor, cargo hold and airlock linked by doors, with one crew member at each station, one door glowing red and a blue oxygen haze in one room.",
+    "caption": "Concept art: the walkable 2D top-down ship the v0.1 slice is built around.",
+    "cover": false,
+    "tandunaImageId": "pmed_e9da1aa0fe382b298b912a7b6487a677"
+  },
+  {
+    "file": "derelict-salvage.jpg",
+    "altText": "Painted view inside a tilted, frosty derelict corridor: a suited explorer leans into a tow strap hauling a heavy glowing salvage crate on a sled, while a tether leads back to an open hatch where a crewmate waits in the warm light of the salvage tug.",
+    "caption": "Concept art: hauling salvage out of the wreck, the heart of the first expedition.",
+    "cover": false,
+    "tandunaImageId": "pmed_de1ae340dd631c7cf68b1f7ec0dadfca"
+  },
+  {
+    "file": "sectors-network.jpg",
+    "altText": "Painted panorama of several distinct community space stations (a terraced foundry, a wheel habitat, docked barges and a greenhouse spindle) across a violet star field, linked by glowing travel routes with small ships underway.",
+    "caption": "Concept art: community-hosted sectors linked so a crew can fly one ship between servers.",
+    "cover": false,
+    "tandunaImageId": null
+  }
+]

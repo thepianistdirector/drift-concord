@@ -1,91 +1,112 @@
 # Drift Concord Roadmap
 
-## What Drift Concord Changes for Players, Modders, and Communities
+This file is the prose version of [`tanduna/roadmap.json`](tanduna/roadmap.json). Keep the two in sync: when one changes, change the other in the same pull request.
 
-Today, when 4–6 friends want to crew a real physical starship together, they typically face paid desktop installs, manual port-forwarding, fragile reconnect behavior, and closed engines where building a new ship or mission requires months of custom code. And if an indie team, community operator, or AI researcher wants an open, deterministic, forkable engine for multi-crew vehicles, **no reference implementation exists**.
+## Vision
 
-**Drift Concord changes that by turning cooperative starship simulation into an open, forkable web primitive.**
+Any group of friends can crew a starship together from one browser link: no download, no account, no port-forwarding. Each of the four seats (Pilot, Engineer, Field Explorer, Quartermaster) makes real choices, and a dropped player comes back to exactly the ship they left. Anyone who can write a JSON file, or drag rooms around in a browser studio, can build a new ship or mission and play it with friends the same evening. Any community can host its own sector with one command, with moderation that everyone can read, and fly the same scarred ship onward to a neighbouring community's server. Every run can be replayed tick by tick and shared as a link.
 
-## 12-Month Vision (December 2026 – December 2027)
+Underneath sits an open, deterministic engine that indie teams, researchers and AI-agent builders fork for their own cooperative vehicle games: submarines, airships, rescue rigs. Drift Concord is the open reference for how cooperative simulation games are built, shared and hosted.
 
-By December 2027, Drift Concord is **the open-source reference for cooperative starship simulation**:
+## Where this goes
 
-- **Zero-install co-op in 15 seconds:** Any group of 4–6 friends clicks one browser link—no download, no paywall, no account gate—and immediately walks inside a physical starship where power grids brown out, bulkheads breach, oxygen drains room-by-room, cargo has real mass and single-owner authority, and every seat (Pilot, Engineer, Field Explorer, Quartermaster) makes consequential decisions every minute. Reconnects restore exact state down to the watt and kilogram, and every expedition ends with a shareable **PGN-style deterministic replay link** you can scrub frame-by-frame.
-- **Browser-native Visual Expedition & Ship Studio:** Any modder or player designs a new ship deck, subsystem wiring graph, hazard, or branching crisis inside a browser editor—live-validated as declarative JSON with zero core-engine edits—and launches a playable test session with bot or human crewmates in under 15 minutes.
-- **Sovereign, Federated Community Fleets:** Any community launches its own sector server in **one command** (`docker compose up` or `npx`), runs persistent ship fleets with verifiable expedition journals and transparent moderation logs (zero hidden admin god-modes), and links sectors with neighbors via **crash-safe two-phase Sector Handoff**—so a crew can fly the *same* scarred ship from one independent community server into another without losing a single bolt or log entry.
-- **A Forkable Reference Engine (`@drift-concord/sim`):** Bit-identical deterministic simulation across Node.js and browsers, pluggable bot/agent crewmates for solo fill-in or 1,000-run automated balance sweeps, and starter templates proving the exact same core powers derivative co-op vehicle games (submarines, airships, orbital stations).
+### In 5 years
 
-### What Must Be True to Hit This Bar
+Cooperative vehicle simulation is an open commons rather than a set of closed engines. Drift Concord's simulation core and expedition format are what others build on. Dozens of community sectors pass ships between them, a library of player-made ships and missions plays from a link, and several independent games run on the same engine. Researchers and AI-agent builders use it as a standard benchmark for teamwork under pressure, because every run replays exactly.
 
-1. **Uncompromising simulation purity (`@drift-concord/sim`):** Zero `Math.random()`, wall-clock time, DOM, or network I/O inside simulation ticks so browser prediction, server authority, headless CI sweeps, and replay cinema execute identical logic.
-2. **Expressive, sandbox-safe declarative packs (`@drift-concord/protocol`):** Custom ships, wiring topologies, hazards, salvage, and crises run strictly as schema-validated JSON—never untrusted host code execution.
-3. **Sub-100ms browser feel under real packet loss:** Client prediction paired with authoritative server reconciliation and automated impairment tests (jitter, drops, concurrent grabs, mid-crisis disconnects).
-4. **One-command operator ergonomics + open federation:** Self-hosting requires zero proprietary infrastructure, and two-phase server handoffs guarantee single ownership even if either server crashes mid-transfer.
+- At least five independent games or forks ship on `@drift-concord/sim` without changing its core.
+- A federated network of 50+ community-hosted sectors where a crew can fly one ship across servers without losing anything.
+- A public library of 1,000+ player-made ships and expeditions, each playable from one link and validated before it can run.
+- A published benchmark where bots and AI agents crew alongside humans, with replays anyone can re-run bit for bit.
+- A maintainer community with contributors from several organisations, and a documented, stable 2.x format.
 
-## Explicit Non-Goals (Next 6–12 Months)
+### In 3 years
 
-- No monetization, paid advantages, or token mechanics.
-- No massive procedural galaxy or seamless planetary landings.
-- No complex 3D art pipeline (crisp 2D top-down readability and simulation depth come first).
-- **Explicitly in near-term scope:** Visual expedition/ship authoring studio (Q2) and single-command federated community hosting (Q3).
+Drift Concord is the obvious choice for a game night and the obvious starting point for a co-op vehicle game. The 1.x engine and expedition format are stable. The browser studio lets non-programmers publish missions, community servers link into a small federation, and the first games built on the engine have shipped.
 
----
+- Stable 1.x protocol and simulation APIs, with a migration path for every expedition file ever published.
+- Ten or more community sectors running publicly, linked by crash-safe ship handoff.
+- 200+ community-made expeditions, most built in the browser studio by people who never touched TypeScript.
+- Two shipped games built on the engine in genres other than space, for example a submarine and an airship.
+- The agent-crew API used in at least one published study of human and AI teamwork.
 
-## Full-Year Quarterly Roadmap
+### In 12 months
 
-Each milestone advances only when its observable outcomes are proven with reproducible tests, benchmarks, or live playtest artifacts. Milestones `M0`–`M5` preserve continuity with the original wave plan (`W1`–`W6`).
+By the end of November 2027, four to six friends can do all of this:
 
-### Q1 (Dec 2026 – Mar 2027) — v0.1 "Every Seat Matters" (`M0` + `M1` + `M2`)
+- play a full salvage run from a link;
+- build their own ship and mission in the browser;
+- host their own server with one command;
+- watch any run again in Replay Theater;
+- fill empty seats with bots or AI agents;
+- move a ship between two independently run servers.
 
-**What a user can do at the end of Q1:** Four to six friends click one link in any browser, board *RV Concord-01*, navigate a debris shear band to *MV Ariadne's Wake*, route power, haul salvage, survive a recoverable coolant/breach crisis, reconnect mid-run without losing cargo, dock home for a role-decision debrief, and export a deterministic replay log of the entire run.
+Version 1.0 freezes the engine and the format.
 
-#### M0 — Foundation & Expedition Contract (`W1`)
-- Canonical `derelict-01` expedition (`docs/expeditions/derelict-01.md` + `content/expeditions/derelict-01.json`) defines embarkation, discovery, salvage tradeoffs, recoverable crisis, return, 4-role consequential decisions, and 1-disconnect fallback routes.
-- TypeScript npm workspaces monorepo (`@drift-concord/protocol`, `@drift-concord/sim`) compiles cleanly in CI with strict typing, pure Mulberry32 PRNG, fixed-tick runner, and 64-bit deterministic state hashing.
-- Strict runtime manifest validator accepts `derelict-01` and rejects malformed/hostile packs with structured field diagnostics and zero side effects.
+- **v0.1 (Feb 2027):** a 15–20 minute four-role salvage run in the browser, with reconnect, debrief and exact replay.
+- **v0.2 (May 2027):** ships and crews persist between sessions, and a browser studio builds and test-flies new ships and missions.
+- **v0.3 (Aug 2027):** one-command community hosting with readable moderation logs, Replay Theater links, and a bot and agent crew API.
+- **v1.0 (Nov 2027):** stable engine and format, two-server ship handoff, two ships in one sector, and a non-space template.
+- An accessibility baseline in every release: keyboard-only play, colour-blind-safe palettes and a written alert feed.
+- At least 20 outside contributors have merged a quest.
 
-#### M1 — Deterministic Physical Starship (`W2`)
-- Ship power grid, propulsion, oxygen, airlocks/doors, hull damage, machine-readable failure diagnoses, and bounded repairs run deterministically; recorded command logs replay to byte-identical state hashes.
-- Walkable multi-room ship + derelict grid, exclusive station occupancy, and conflict/disconnect-safe portable cargo ownership prove zero duplication or silent resource restoration under concurrent grabs and drops.
+## Quarter by quarter
 
-#### M2 — Zero-Install Playable Slice (`W3`, v0.1 Release)
-- Full expedition lifecycle state machine (`prep -> transit -> docking -> salvage -> crisis -> return -> debrief`) tracks meaningful decisions and idle ticks per role and exports a PGN-style deterministic command log.
-- Authoritative WebSocket server (`@drift-concord/server`) supports 4–6 players (completable down to 3 after disconnect), rehydrates reconnecting clients cleanly, rejects bad mission packs, and passes real localhost + simulated-jitter integration tests in CI.
-- Zero-install 2D top-down browser client (`@drift-concord/web`) renders ship/derelict rooms, stations, alerts, reconnect state, remappable keyboard controls, and debrief metrics.
-- First-crew playtest report (4–6 human players) records real session length, role downtime, onboarding friction, and prioritized fixes.
+### Q1 · Dec 2026–Feb 2027 (now): v0.1, a crew of friends plays a full salvage run in the browser
 
----
+Six two-week waves take Drift Concord from ship systems that work in tests to a game friends can play from a link. Every wave has a plain outcome, and every quest in it is a task on [Tanduna](https://tanduna.com/projects/drift-concord/roadmap) and an entry in [`tanduna/quests.json`](tanduna/quests.json). The wave grouping is in [`tanduna/quarter-plan.json`](tanduna/quarter-plan.json).
 
-### Q2 (Apr – Jun 2027) — v0.2 "The Open Modding Studio" (`M3` / `W4`)
+- **Wave 1 · Dec 8–21, "Walk the ship":** the simulator knows where every crew member and crate is, and a broken ship layout is caught before anyone plays it.
+- **Wave 2 · Dec 22–Jan 4, "One full salvage run":** a whole expedition runs from departure to debrief on one command line and replays to the same fingerprint every time.
+- **Wave 3 · Jan 5–18, "Every seat has a job":** the Pilot, Engineer, Field Explorer and Quartermaster each make decisions that change the run, and simple bots can fill any empty seat.
+- **Wave 4 · Jan 19–Feb 1, "Crew up online":** up to six people join one ship with a short code, and can drop out and come back with nothing lost or duplicated.
+- **Wave 5 · Feb 2–15, "Play in the browser":** a player opens a link, joins a crew by code, works their own station and can watch a finished run again.
+- **Wave 6 · Feb 16–Mar 1, "Ready for strangers":**
+  - a newcomer learns their role in two minutes;
+  - the whole game plays with the keyboard alone, and every alert can be read;
+  - a host starts a game night with `npm run play`;
+  - a playtest kit prepares the first crew night;
+  - v0.1 gets its release checklist.
 
-**What a user can do at the end of Q2:** A player who has never edited TypeScript opens the browser Expedition & Ship Studio, wires a custom ship layout and multi-stage crisis, live-validates it, test-flies it immediately, exports the JSON pack, and flies persistent ships whose scars, patches, cargo, and expedition journals survive across sessions.
+### Q2 · Mar–May 2027 (next): v0.2, build your own ship and mission in the browser
 
-- **Persistent Ship & Expedition Journal:** Save hull damage, loadout, cargo, and signed/verifiable expedition journals across server restarts with versioned schema migrations and privacy-safe JSON export.
-- **Expedition Authoring CLI & 3-Mission Reference Pack:** `drift-concord` CLI scaffolds and validates custom packs; adds a Deep-Space Rescue mission and an Engineering Reactor-Meltdown mission without changing `@drift-concord/sim`.
-- **Browser Visual Expedition & Ship Studio:** Drag-and-drop room topology, power/airlock wiring, salvage/crisis placement, live `@drift-concord/protocol` validation, and one-click local test launch.
+Players are no longer limited to the ships and missions we write. Ships keep their damage, cargo and logbook between sessions. A browser Expedition & Ship Studio lets anyone lay out rooms, wire power and airlocks, place salvage and crises, see validation errors while they edit, and test-fly the result with friends or bots in minutes. Two new reference missions prove the format works without touching the engine.
 
----
+- Persistent ships and an expedition logbook that survive server restarts, with versioned save migrations.
+- A `drift-concord` command-line tool that scaffolds, validates and packs new expeditions.
+- A browser studio for rooms, wiring, salvage and crises, with live validation and one-click test flights.
+- Two new missions, a deep-space rescue and a reactor meltdown, built only from JSON.
+- The first community-made expedition merged into the repository.
 
-### Q3 (Jul – Sep 2027) — v0.3 "Sovereign Community Fleets & Replay Cinema" (`M4` / `W5`)
+### Q3 · Jun–Aug 2027 (later): v0.3, any community hosts its own sector and shares its runs
 
-**What a user can do at the end of Q3:** Any community spins up a moderated sector server in one command, shares a link to scrub any past run in Replay Theater, fills an empty crew seat with a transparent bot/agent crewmate, and sends crews safely across two independently operated community servers via crash-safe Sector Handoff.
+Hosting moves from a laptop on game night to a community's own always-on server. One command starts a moderated sector with role permissions and an audit log that players can read. Replay Theater turns any finished run into a link anyone can scrub through. A documented bot and agent crew API lets AI agents take seats and lets CI run thousands of balance runs.
 
-- **One-Command Community Hosting & Transparent Moderation:** Reproducible Docker Compose / `npx` launcher with role permissions, room locks, kick/ban, structured audit logs, recovery runbook, and zero hidden moderator gameplay advantage—verified by a second independent operator.
-- **Replay Theater:** Load any exported deterministic command log in the browser to play, pause, scrub ticks, inspect power/oxygen graphs, and share highlights by link.
-- **Pluggable Bot & Agent Crew API:** Standard command-stream interface for deterministic bots or AI agents to fill vacant roles or run 1,000-expedition automated balance and stress sweeps in CI.
-- **Federated Two-Phase Sector Handoff:** Explicit ship ownership transfer protocol between two independent sector servers, proving that interrupting departure, receipt, or acknowledgement leaves ship and cargo owned in exactly one recoverable location with clear player trust-boundary prompts.
+- One-command hosting (Docker Compose or `npx`) with a recovery runbook, verified by a second independent operator.
+- Transparent moderation: permissions, kicks and bans are recorded in a log players can read, and admins have no hidden powers.
+- Replay Theater: play, pause and scrub any run in the browser, and share a moment by link.
+- A stable bot and AI-agent crew API, with 1,000-run balance sweeps in CI.
+- Five community sectors running publicly.
 
----
+### Q4 · Sep–Nov 2027 (later): v1.0, the open reference for cooperative vehicle simulation
 
-### Q4 (Oct – Dec 2027) — v1.0 "The Cooperative Simulation Reference" (`M5` / `W6`)
+The engine and expedition format freeze at 1.0 so others can build on them. A crew can fly the same ship from one community's server to another's, and an interrupted transfer never loses or duplicates it. Two ships can work together in one sector. Published benchmarks say how many crews a small server holds, and a non-space template proves the engine is not just for starships.
 
-**What a user can do at the end of Q4:** Indie teams fork `@drift-concord/sim` as their stable 1.0 foundation for multi-crew vehicle games; communities host multi-ship escort/rescue sectors with accessible controls and documented capacity ceilings; and the reference pack ships a non-space cooperative vehicle template proving engine generality.
+- Frozen 1.0 protocol and simulation APIs with a written compatibility promise.
+- Two-phase sector handoff between independent servers, proven safe against a crash at every step.
+- Two cooperating ships in one sector, for escort and rescue missions.
+- Published benchmarks, targeting 50+ four-player crews on one 4-vCPU server.
+- A deep-sea submarine template running on the unchanged engine.
 
-- **Stable v1.0 Core & Multi-Ship Sectors:** Frozen `@drift-concord/protocol` and `@drift-concord/sim` 1.0 APIs supporting two cooperating ships docked or escorting inside one sector.
-- **Accessibility & Onboarding Bar:** Full control remapping, colorblind-safe telemetry palettes, structured text-alert feed, and screen-reader-friendly debrief tables verified by accessibility audit.
-- **Published Performance & Operations Benchmarks:** Reproducible benchmark harness measuring tick CPU, memory, client FPS, supported concurrent crews per host node (target: 50+ concurrent 4-player crews per 4-vCPU box), reconnect latency under packet loss, and operator moderation effort.
-- **Cross-Genre Reference Proof:** A minimal open-source deep-sea submarine expedition template running purely on `@drift-concord/sim` + `@drift-concord/protocol` with zero engine forks.
+## What must stay true
 
----
+1. **A pure simulation.** `@drift-concord/sim` never uses `Math.random()`, the wall clock, the DOM or the network. Browser prediction, the authoritative server, CI sweeps and replays all run the same logic and reach byte-identical state hashes.
+2. **Safe mods.** Custom ships, wiring, hazards, salvage and crises are schema-validated JSON. They never execute host code, and a bad file fails validation before it can touch a running or saved ship.
+3. **The server owns the truth.** Power, oxygen, damage and cargo live on the authoritative simulation. Reconnects, simultaneous grabs and server handoffs never silently restore or duplicate anything.
+4. **Every seat matters.** Each expedition gives all four roles consequential decisions and can still be completed if any one player drops.
 
-See [`tanduna/quests.json`](tanduna/quests.json) and GitHub issues labeled [`quest`](https://github.com/thepianistdirector/drift-concord/labels/quest) for 12 small, well-scoped tasks laddering directly into this roadmap.
+## Not in scope for the next 12 months
+
+- Monetization, paid advantages or tokens.
+- A huge procedural galaxy or seamless planet landings.
+- A complex 3D art pipeline. Clear 2D top-down readability and simulation depth come first.
