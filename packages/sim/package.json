@@ -9,5 +9,8 @@
       "default": "./dist/index.js"
     }
   },
+  "dependencies": {
+    "@drift-concord/protocol": "*"
+  },
   "files": ["dist"]
 }

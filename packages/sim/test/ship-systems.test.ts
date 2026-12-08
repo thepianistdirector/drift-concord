@@ -5,7 +5,7 @@ import {
   validateExpeditionManifest,
   type ShipSystemCommand,
 } from "@drift-concord/protocol";
-import { createTickRunner } from "../src/clock.js";
+import { hashState, replay, type TimestampedCommand } from "../src/clock.js";
 import {
   canonicalDoorId,
   createShipSystemsState,
@@ -17,7 +17,9 @@ function loadDerelictManifest() {
   const raw = JSON.parse(readFileSync(path, "utf8")) as unknown;
   const parsed = validateExpeditionManifest(raw);
   if (!parsed.ok) {
-    throw new Error(`Unexpected manifest failure: ${parsed.errors.join(", ")}`);
+    throw new Error(
+      `Unexpected manifest failure: ${parsed.errors.map((e) => `${e.path}: ${e.message}`).join(", ")}`,
+    );
   }
   return parsed.manifest;
 }
@@ -58,12 +60,12 @@ describe("deterministic ship systems simulation", () => {
     expect(state.propulsionThrust).toBeGreaterThan(0);
   });
 
-  it("drains room oxygen on hull breach and open airlock without silently regenerating reserves", () => {
+  it("drains room oxygen on breach/open airlock and consumes finite oxygenReserve only when life-support runs", () => {
     const manifest = loadDerelictManifest();
     let state = createShipSystemsState(manifest);
     const initialReserve = state.oxygenReserve;
 
-    // Cut life-support power and open airlock to derelict (40% O2) + breach life-support room
+    // Cut life-support power, open airlock to derelict (40% O2), breach life-support room
     state = stepShipSystems(state, [
       { kind: "set_power", subsystem: "life-support", megawatts: 0 },
       { kind: "toggle_door", roomA: "airlock", roomB: "derelict-airlock", open: true },
@@ -81,9 +83,23 @@ describe("deterministic ship systems simulation", () => {
     const o2AfterFirstTick = state.rooms["life-support"]!.oxygen;
     state = stepShipSystems(state, []);
     expect(state.rooms["life-support"]!.oxygen).toBeLessThan(o2AfterFirstTick);
+
+    // Close airlock, seal breach, repair life-support, restore power -> replenishes from reserve
+    state = stepShipSystems(state, [
+      { kind: "toggle_door", roomA: "airlock", roomB: "derelict-airlock", open: false },
+      { kind: "seal_breach", roomId: "life-support" },
+      { kind: "set_power", subsystem: "life-support", megawatts: 2 },
+      { kind: "repair_subsystem", subsystem: "life-support" },
+    ]);
+    state = stepShipSystems(state, [{ kind: "repair_subsystem", subsystem: "life-support" }]);
+    const o2BeforeRestore = state.rooms["life-support"]!.oxygen;
+    state = stepShipSystems(state, [{ kind: "repair_subsystem", subsystem: "life-support" }]);
+    expect(state.rooms["life-support"]!.breachLevel).toBe(0);
+    expect(state.rooms["life-support"]!.oxygen).toBeGreaterThan(o2BeforeRestore);
+    expect(state.oxygenReserve).toBeLessThan(initialReserve);
   });
 
-  it("enforces bounded repair using finite parts and exposes diagnosis when parts are exhausted", () => {
+  it("enforces bounded repair using finite parts and refuses breach seals or repairs when parts are exhausted", () => {
     const manifest = loadDerelictManifest();
     let state = createShipSystemsState(manifest, { initialRepairParts: 1 });
 
@@ -106,51 +122,87 @@ describe("deterministic ship systems simulation", () => {
     expect(state.effectiveReactorOutputMw).toBe(manifest.ship.reactorCapacity);
     expect(state.repairParts).toBe(0);
 
-    // Next damage cannot be repaired with 0 parts left
+    // Next damage & breach cannot be repaired with 0 parts left
     state = stepShipSystems(state, [
-      { kind: "apply_damage", subsystem: "propulsion", amount: 60 },
+      { kind: "apply_damage", subsystem: "propulsion", amount: 60, roomId: "bridge", breachAmount: 1 },
       { kind: "repair_subsystem", subsystem: "propulsion" },
+      { kind: "seal_breach", roomId: "bridge" },
     ]);
     expect(state.subsystems.propulsion.status).toBe("damaged");
     expect(state.subsystems.propulsion.diagnosis?.code).toBe("REPAIR_PARTS_EXHAUSTED");
+    expect(state.rooms.bridge!.breachLevel).toBe(1);
     expect(state.repairParts).toBe(0);
   });
 
-  it("replays multi-tick ship system command logs to byte-identical state hashes", () => {
+  it("replays multi-tick ship system command logs to identical state hashes", () => {
     const manifest = loadDerelictManifest();
-    const script: Array<readonly ShipSystemCommand[]> = [
-      [
-        { kind: "set_power", subsystem: "propulsion", megawatts: 4 },
-        { kind: "set_power", subsystem: "life-support", megawatts: 3 },
-      ],
-      [
-        { kind: "apply_damage", subsystem: "reactor", amount: 50, roomId: "life-support", breachAmount: 1 },
-      ],
-      [
-        { kind: "set_power", subsystem: "propulsion", megawatts: 2 },
-        { kind: "reset_breakers" },
-        { kind: "seal_breach", roomId: "life-support" },
-      ],
-      [{ kind: "repair_subsystem", subsystem: "reactor" }],
-      [{ kind: "repair_subsystem", subsystem: "reactor" }],
-      [{ kind: "repair_subsystem", subsystem: "reactor" }],
+    const log: readonly TimestampedCommand<ShipSystemCommand>[] = [
+      { tick: 1, command: { kind: "set_power", subsystem: "propulsion", megawatts: 4 } },
+      { tick: 1, command: { kind: "set_power", subsystem: "life-support", megawatts: 3 } },
+      {
+        tick: 2,
+        command: {
+          kind: "apply_damage",
+          subsystem: "reactor",
+          amount: 50,
+          roomId: "life-support",
+          breachAmount: 1,
+        },
+      },
+      { tick: 3, command: { kind: "set_power", subsystem: "propulsion", megawatts: 2 } },
+      { tick: 3, command: { kind: "reset_breakers" } },
+      { tick: 3, command: { kind: "seal_breach", roomId: "life-support" } },
+      { tick: 4, command: { kind: "repair_subsystem", subsystem: "reactor" } },
+      { tick: 5, command: { kind: "repair_subsystem", subsystem: "reactor" } },
+      { tick: 6, command: { kind: "repair_subsystem", subsystem: "reactor" } },
     ];
 
-    const runScenario = () => {
-      const runner = createTickRunner({
-        seed: 424242,
-        initialState: createShipSystemsState(manifest),
-        step: (state, cmds) => stepShipSystems(state, cmds),
-      });
-      for (const tickCmds of script) {
-        runner.advanceTick(tickCmds);
-      }
-      return { state: runner.getState(), hash: runner.getStateHash() };
+    const opts = {
+      seed: 424242,
+      initialState: createShipSystemsState(manifest),
+      step: (state: ReturnType<typeof createShipSystemsState>, cmds: readonly ShipSystemCommand[]) =>
+        stepShipSystems(state, cmds),
     };
 
-    const runA = runScenario();
-    const runB = runScenario();
+    const runA = replay(opts, log, 6);
+    const runB = replay(opts, log, 6);
     expect(runA.hash).toBe(runB.hash);
     expect(runA.state).toEqual(runB.state);
+    expect(runA.state.subsystems.reactor.status).toBe("nominal");
+    expect(runA.state.rooms["life-support"]!.breachLevel).toBe(0);
+    expect(runA.state.repairParts).toBe(2);
+
+    // Stepping tick by tick reaches the same hash as replay().
+    let manual = opts.initialState;
+    for (let t = 1; t <= 6; t++) {
+      manual = stepShipSystems(
+        manual,
+        log.filter((e) => e.tick === t).map((e) => e.command),
+      );
+    }
+    expect(hashState(manual)).toBe(runA.hash);
+
+    // A single changed input changes the hash, so the hash covers the commands.
+    const mutated = log.map((e, i) =>
+      i === 0 ? { tick: 1, command: { kind: "set_power", subsystem: "propulsion", megawatts: 5 } as const } : e,
+    );
+    expect(replay(opts, mutated, 6).hash).not.toBe(runA.hash);
+  });
+
+  it("conserves total oxygen through open doors when nothing drains or replenishes it", () => {
+    const manifest = loadDerelictManifest();
+    let state = createShipSystemsState(manifest);
+    state = stepShipSystems(state, [
+      { kind: "set_power", subsystem: "life-support", megawatts: 0 },
+      { kind: "toggle_door", roomA: "airlock", roomB: "derelict-airlock", open: true },
+    ]);
+    const total = (s: typeof state) =>
+      Object.values(s.rooms).reduce((sum, room) => sum + room.oxygen, 0);
+    const before = total(state);
+    for (let i = 0; i < 20; i++) {
+      state = stepShipSystems(state, []);
+      expect(total(state)).toBe(before);
+    }
+    expect(state.oxygenReserve).toBe(createShipSystemsState(manifest).oxygenReserve);
   });
 });

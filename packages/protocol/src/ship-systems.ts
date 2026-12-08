@@ -28,7 +28,6 @@ export type SubsystemStatus = "nominal" | "stalled" | "damaged" | "offline";
 
 export type FailureCode =
   | "BROWNOUT_OVERLOAD"
-  | "HULL_BREACH"
   | "SUBSYSTEM_DAMAGED"
   | "NO_POWER"
   | "REPAIR_PARTS_EXHAUSTED";

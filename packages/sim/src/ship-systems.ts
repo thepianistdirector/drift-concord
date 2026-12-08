@@ -73,13 +73,17 @@ export function createShipSystemsState(
     "cargo-clamp": 1,
   };
 
+  const rawParts = options.initialRepairParts ?? 4;
+  const repairParts =
+    Number.isFinite(rawParts) ? Math.max(0, Math.floor(rawParts)) : 4;
+
   const state: ShipSystemsState = {
     tick: 0,
     nominalReactorOutputMw: manifest.ship.reactorCapacity,
     degradedReactorOutputMw: manifest.ship.degradedReactorCapacity,
     effectiveReactorOutputMw: manifest.ship.reactorCapacity,
     breakerTripped: false,
-    repairParts: options.initialRepairParts ?? 4,
+    repairParts,
     oxygenReserve: Math.round(manifest.ship.oxygenReserve),
     propulsionThrust: 0,
     powerAllocationMw,
@@ -241,6 +245,7 @@ export function stepShipSystems(
   for (const cmd of commands) {
     switch (cmd.kind) {
       case "set_power": {
+        if (!Number.isFinite(cmd.megawatts)) break;
         const clamped = Math.max(0, Math.min(state.nominalReactorOutputMw, Math.floor(cmd.megawatts)));
         powerAllocationMw[cmd.subsystem] = clamped;
         break;
@@ -254,6 +259,7 @@ export function stepShipSystems(
         break;
       }
       case "apply_damage": {
+        if (!Number.isFinite(cmd.amount)) break;
         const sub = subsystems[cmd.subsystem];
         const dmg = Math.max(0, Math.floor(cmd.amount));
         subsystems[cmd.subsystem] = {
@@ -261,7 +267,13 @@ export function stepShipSystems(
           integrity: Math.max(0, sub.integrity - dmg),
           repairProgressTicks: 0,
         };
-        if (cmd.roomId && rooms[cmd.roomId] && cmd.breachAmount && cmd.breachAmount > 0) {
+        if (
+          cmd.roomId &&
+          rooms[cmd.roomId] &&
+          cmd.breachAmount !== undefined &&
+          Number.isFinite(cmd.breachAmount) &&
+          cmd.breachAmount > 0
+        ) {
           const room = rooms[cmd.roomId]!;
           rooms[cmd.roomId] = {
             ...room,
@@ -306,9 +318,11 @@ export function stepShipSystems(
             diagnosis: null,
           };
         } else {
+          // Parts are available again, so drop any stale REPAIR_PARTS_EXHAUSTED diagnosis.
           subsystems[cmd.subsystem] = {
             ...sub,
             repairProgressTicks: nextProgress,
+            diagnosis: null,
           };
         }
         break;
