@@ -1,0 +1,106 @@
+{
+  "note": "Target 6-wave grouping for Q1 (Dec 8, 2026 - Mar 1, 2027). DC-Q05 to DC-Q08 are published in Tanduna plan tpub_9c1a3973e278b3a251cbfee1c40e4599; the other 51 quests are published in tpub_96200d5d12ad2a0e2609751c8876681d. Apply this grouping with Tanduna's re-plan when it ships.",
+  "publishedPlans": [
+    "tpub_9c1a3973e278b3a251cbfee1c40e4599",
+    "tpub_96200d5d12ad2a0e2609751c8876681d"
+  ],
+  "waves": [
+    {
+      "name": "Wave 1 · Dec 8–21: Walk the ship",
+      "dates": "Dec 8 – Dec 21, 2026",
+      "outcome": "The simulator knows where every crew member and crate is, and a broken ship layout is caught before anyone plays it.",
+      "quests": [
+        "DC-Q05",
+        "DC-Q13",
+        "DC-Q14",
+        "DC-Q15",
+        "DC-Q16",
+        "DC-Q17",
+        "DC-Q18",
+        "DC-Q09",
+        "DC-Q56"
+      ]
+    },
+    {
+      "name": "Wave 2 · Dec 22–Jan 4: One full salvage run",
+      "dates": "Dec 22, 2026 – Jan 4, 2027",
+      "outcome": "A complete expedition runs from departure to debrief on one command line and replays to exactly the same result.",
+      "quests": [
+        "DC-Q06",
+        "DC-Q19",
+        "DC-Q20",
+        "DC-Q21",
+        "DC-Q22",
+        "DC-Q23",
+        "DC-Q24",
+        "DC-Q25",
+        "DC-Q57"
+      ]
+    },
+    {
+      "name": "Wave 3 · Jan 5–18: Every seat has a job",
+      "dates": "Jan 5 – Jan 18, 2027",
+      "outcome": "Pilot, Engineer, Field Explorer and Quartermaster each make decisions that change the run, and simple bots can fill any empty seat.",
+      "quests": [
+        "DC-Q26",
+        "DC-Q27",
+        "DC-Q28",
+        "DC-Q29",
+        "DC-Q30",
+        "DC-Q31",
+        "DC-Q32",
+        "DC-Q10"
+      ]
+    },
+    {
+      "name": "Wave 4 · Jan 19–Feb 1: Crew up online",
+      "dates": "Jan 19 – Feb 1, 2027",
+      "outcome": "Up to six people join one ship with a short code, drop out and come back without anything lost or duplicated.",
+      "quests": [
+        "DC-Q07",
+        "DC-Q33",
+        "DC-Q34",
+        "DC-Q35",
+        "DC-Q36",
+        "DC-Q37",
+        "DC-Q38",
+        "DC-Q11",
+        "DC-Q58"
+      ]
+    },
+    {
+      "name": "Wave 5 · Feb 2–15: Play in the browser",
+      "dates": "Feb 2 – Feb 15, 2027",
+      "outcome": "A player opens a link, joins a crew by code, works their own station and can watch a finished run again.",
+      "quests": [
+        "DC-Q08",
+        "DC-Q39",
+        "DC-Q40",
+        "DC-Q41",
+        "DC-Q42",
+        "DC-Q43",
+        "DC-Q44",
+        "DC-Q12",
+        "DC-Q59"
+      ]
+    },
+    {
+      "name": "Wave 6 · Feb 16–Mar 1: Ready for strangers",
+      "dates": "Feb 16 – Mar 1, 2027",
+      "outcome": "A newcomer learns their role in two minutes and plays by keyboard alone; four to six friends play a full run on one hosted link, and v0.1 is ready to tag.",
+      "quests": [
+        "DC-Q45",
+        "DC-Q46",
+        "DC-Q47",
+        "DC-Q48",
+        "DC-Q49",
+        "DC-Q50",
+        "DC-Q51",
+        "DC-Q52",
+        "DC-Q53",
+        "DC-Q54",
+        "DC-Q55"
+      ]
+    }
+  ]
+}

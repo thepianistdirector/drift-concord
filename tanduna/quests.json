@@ -4,6 +4,178 @@
   "name": "Drift Concord",
   "repository": "https://github.com/thepianistdirector/drift-concord",
   "license": "AGPL-3.0",
+  "tandunaPlans": [
+    {
+      "publicationId": "tpub_9c1a3973e278b3a251cbfee1c40e4599",
+      "quests": [
+        "DC-Q05",
+        "DC-Q06",
+        "DC-Q07",
+        "DC-Q08"
+      ]
+    },
+    {
+      "publicationId": "tpub_96200d5d12ad2a0e2609751c8876681d",
+      "quests": [
+        "DC-Q13",
+        "DC-Q14",
+        "DC-Q15",
+        "DC-Q16",
+        "DC-Q17",
+        "DC-Q18",
+        "DC-Q19",
+        "DC-Q20",
+        "DC-Q21",
+        "DC-Q22",
+        "DC-Q23",
+        "DC-Q24",
+        "DC-Q25",
+        "DC-Q26",
+        "DC-Q27",
+        "DC-Q28",
+        "DC-Q29",
+        "DC-Q30",
+        "DC-Q31",
+        "DC-Q32",
+        "DC-Q33",
+        "DC-Q34",
+        "DC-Q35",
+        "DC-Q36",
+        "DC-Q37",
+        "DC-Q38",
+        "DC-Q39",
+        "DC-Q40",
+        "DC-Q41",
+        "DC-Q42",
+        "DC-Q43",
+        "DC-Q44",
+        "DC-Q45",
+        "DC-Q46",
+        "DC-Q47",
+        "DC-Q48",
+        "DC-Q49",
+        "DC-Q50",
+        "DC-Q51",
+        "DC-Q52",
+        "DC-Q53",
+        "DC-Q54",
+        "DC-Q55",
+        "DC-Q09",
+        "DC-Q10",
+        "DC-Q11",
+        "DC-Q12",
+        "DC-Q56",
+        "DC-Q57",
+        "DC-Q58",
+        "DC-Q59"
+      ]
+    }
+  ],
+  "waves": [
+    {
+      "id": "W1",
+      "name": "Wave 1 · Dec 8–21: Walk the ship",
+      "dates": "Dec 8 – Dec 21, 2026",
+      "outcome": "The simulator knows where every crew member and crate is, and a broken ship layout is caught before anyone plays it.",
+      "quests": [
+        "DC-Q05",
+        "DC-Q13",
+        "DC-Q14",
+        "DC-Q15",
+        "DC-Q16",
+        "DC-Q17",
+        "DC-Q18",
+        "DC-Q09",
+        "DC-Q56"
+      ]
+    },
+    {
+      "id": "W2",
+      "name": "Wave 2 · Dec 22–Jan 4: One full salvage run",
+      "dates": "Dec 22, 2026 – Jan 4, 2027",
+      "outcome": "A complete expedition runs from departure to debrief on one command line and replays to exactly the same result.",
+      "quests": [
+        "DC-Q06",
+        "DC-Q19",
+        "DC-Q20",
+        "DC-Q21",
+        "DC-Q22",
+        "DC-Q23",
+        "DC-Q24",
+        "DC-Q25",
+        "DC-Q57"
+      ]
+    },
+    {
+      "id": "W3",
+      "name": "Wave 3 · Jan 5–18: Every seat has a job",
+      "dates": "Jan 5 – Jan 18, 2027",
+      "outcome": "Pilot, Engineer, Field Explorer and Quartermaster each make decisions that change the run, and simple bots can fill any empty seat.",
+      "quests": [
+        "DC-Q26",
+        "DC-Q27",
+        "DC-Q28",
+        "DC-Q29",
+        "DC-Q30",
+        "DC-Q31",
+        "DC-Q32",
+        "DC-Q10"
+      ]
+    },
+    {
+      "id": "W4",
+      "name": "Wave 4 · Jan 19–Feb 1: Crew up online",
+      "dates": "Jan 19 – Feb 1, 2027",
+      "outcome": "Up to six people join one ship with a short code, drop out and come back without anything lost or duplicated.",
+      "quests": [
+        "DC-Q07",
+        "DC-Q33",
+        "DC-Q34",
+        "DC-Q35",
+        "DC-Q36",
+        "DC-Q37",
+        "DC-Q38",
+        "DC-Q11",
+        "DC-Q58"
+      ]
+    },
+    {
+      "id": "W5",
+      "name": "Wave 5 · Feb 2–15: Play in the browser",
+      "dates": "Feb 2 – Feb 15, 2027",
+      "outcome": "A player opens a link, joins a crew by code, works their own station and can watch a finished run again.",
+      "quests": [
+        "DC-Q08",
+        "DC-Q39",
+        "DC-Q40",
+        "DC-Q41",
+        "DC-Q42",
+        "DC-Q43",
+        "DC-Q44",
+        "DC-Q12",
+        "DC-Q59"
+      ]
+    },
+    {
+      "id": "W6",
+      "name": "Wave 6 · Feb 16–Mar 1: Ready for strangers",
+      "dates": "Feb 16 – Mar 1, 2027",
+      "outcome": "A newcomer learns their role in two minutes and plays by keyboard alone; four to six friends play a full run on one hosted link, and v0.1 is ready to tag.",
+      "quests": [
+        "DC-Q45",
+        "DC-Q46",
+        "DC-Q47",
+        "DC-Q48",
+        "DC-Q49",
+        "DC-Q50",
+        "DC-Q51",
+        "DC-Q52",
+        "DC-Q53",
+        "DC-Q54",
+        "DC-Q55"
+      ]
+    }
+  ],
   "quests": [
     {
       "id": "DC-Q01",
@@ -116,7 +288,8 @@
       "expectedDeliverable": "Spatial room/station/cargo state transitions and invariant tests for concurrent grabs and disconnects.",
       "dependsOn": [
         "DC-Q04"
-      ]
+      ],
+      "wave": "W1"
     },
     {
       "id": "DC-Q06",
@@ -141,7 +314,8 @@
       "dependsOn": [
         "DC-Q02",
         "DC-Q05"
-      ]
+      ],
+      "wave": "W2"
     },
     {
       "id": "DC-Q07",
@@ -164,7 +338,8 @@
       "expectedDeliverable": "Runnable authoritative WebSocket server and end-to-end localhost reconnect/validation integration tests.",
       "dependsOn": [
         "DC-Q06"
-      ]
+      ],
+      "wave": "W4"
     },
     {
       "id": "DC-Q08",
@@ -185,104 +360,1273 @@
       "expectedDeliverable": "Zero-install browser client connected to the authoritative server with unit tests for input mapping and view-state projection.",
       "dependsOn": [
         "DC-Q07"
-      ]
+      ],
+      "wave": "W5"
     },
     {
       "id": "DC-Q09",
-      "title": "Build ship journal persistence, authoring CLI and second expedition pack",
-      "objective": "Persist ship configuration, hull scars, cargo, and expedition journals across server restarts with versioned migrations, and ship an authoring CLI plus a second distinct expedition pack (Q2 / M3).",
-      "milestone": "M3",
-      "difficulty": "standard",
-      "goodFirstIssue": false,
+      "title": "Check an expedition file from the command line",
+      "objective": "Modders can check their mission file with one command and see every mistake with its exact location, before sharing it. This adds a pack checker command on top of the existing validator.",
+      "milestone": "M1",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W1",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "A pack checker command with tests.",
       "acceptanceCriteria": [
-        "Server persists and restores ship state and expedition journals across restarts, rejecting incompatible versions cleanly and exporting privacy-safe JSON.",
-        "Authoring CLI scaffolds a starter expedition pack and validates any JSON file with field-level diagnostics.",
-        "Adds a second distinct expedition (deep-space rescue or reactor meltdown) in content/expeditions/ that completes end-to-end without editing packages/sim."
+        "`npm run pack:check -- content/expeditions/derelict-01.json` exits 0 (output in the PR).",
+        "A broken pack exits 1 and prints one line per validation error with its path (test).",
+        "A missing or non-JSON file exits 2 with a plain message (test)."
       ],
       "scopePaths": [
         "packages/protocol/**",
-        "packages/server/**",
-        "content/expeditions/**",
-        "scripts/**"
+        "package.json"
       ],
-      "testCommand": "npm run typecheck && npm test",
-      "expectedDeliverable": "Versioned persistence/migration module, expedition CLI, second mission pack, and end-to-end tests.",
-      "dependsOn": [
-        "DC-Q07"
-      ]
+      "dependsOn": [],
+      "tandunaTaskId": "tsk_3e23233f10c9624762c2179018a91f67"
     },
     {
       "id": "DC-Q10",
-      "title": "Build browser Visual Expedition & Ship Studio with live validation",
-      "objective": "Let modders author custom ship room graphs, power/airlock wiring, salvage items, and crises directly in the browser with live @drift-concord/protocol validation and instant test launch (Q2 / M3).",
-      "milestone": "M3",
-      "difficulty": "standard",
-      "goodFirstIssue": false,
+      "title": "Write the expedition file reference for modders",
+      "objective": "Modders can write a new mission from a single page that explains every field of the expedition file, with examples. This is the reference the spring mission editor will build on.",
+      "milestone": "M2",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W3",
+      "testCommand": "node scripts/validate-repo.mjs",
+      "expectedDeliverable": "docs/modding/expedition-format.md with a worked mini mission.",
       "acceptanceCriteria": [
-        "Browser studio edits rooms, neighbors, stations, salvage, and crisis definitions and exports valid ExpeditionManifest JSON.",
-        "Runs live schema validation on every edit and highlights broken room links, capacity errors, or missing disconnect fallbacks inline.",
-        "Launches a local deterministic test run of the authored manifest directly from the studio."
+        "Every field of ExpeditionManifest in packages/protocol/src/types.ts appears in the reference (listed side by side in the PR).",
+        "content/expeditions/tutorial-mini.json exists and passes node scripts/validate-repo.mjs.",
+        "README.md and CONTRIBUTING.md link to the reference."
       ],
       "scopePaths": [
-        "packages/web/**",
-        "packages/protocol/**"
+        "docs/**",
+        "content/expeditions/**",
+        "README.md",
+        "CONTRIBUTING.md"
       ],
-      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
-      "expectedDeliverable": "Browser Visual Expedition & Ship Studio module plus unit tests for graph editing and round-trip JSON export.",
       "dependsOn": [
-        "DC-Q08",
-        "DC-Q09"
-      ]
+        "DC-Q22"
+      ],
+      "tandunaTaskId": "tsk_c9d1a525fd334519629a3ed59fda267a"
     },
     {
       "id": "DC-Q11",
-      "title": "Package one-command community host, moderation logs and Replay Theater",
-      "objective": "Make independent community hosting effortless with a single-command bundle, transparent moderation audit logs, and a browser Replay Theater that scrubs exported deterministic expedition logs (Q3 / M4).",
-      "milestone": "M4",
-      "difficulty": "advanced",
+      "title": "Tell players clearly when their game version is out of date",
+      "objective": "A player with an old browser tab gets a plain 'please reload' message instead of a confusing desync. The server checks the protocol version on connect and refuses mismatches politely.",
+      "milestone": "M2",
+      "difficulty": "standard",
       "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W4",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "A protocol version check on connect with integration tests.",
       "acceptanceCriteria": [
-        "Provides a reproducible Docker Compose / single-command launcher with documented environment config and crash-recovery runbook.",
-        "Implements host kick/ban/room-lock and structured audit logs without granting moderators hidden gameplay advantage.",
-        "Browser Replay Theater loads an exported JSON command log, scrubs any tick deterministically, and displays live power/oxygen telemetry."
+        "An older or newer protocolVersion gets a VERSION_MISMATCH error with a plain-language message and the connection closes (tests).",
+        "A matching version joins normally (test).",
+        "No simulation state changes when a mismatched client connects (same hash before and after)."
       ],
       "scopePaths": [
         "packages/server/**",
-        "packages/web/**",
-        "deploy/**",
-        "docs/hosting.md"
+        "packages/protocol/**"
       ],
-      "testCommand": "npm run typecheck && npm test",
-      "expectedDeliverable": "Community host bundle, moderation/restart tests, operator guide, and browser Replay Theater.",
       "dependsOn": [
-        "DC-Q08",
-        "DC-Q09"
-      ]
+        "DC-Q07",
+        "DC-Q25"
+      ],
+      "tandunaTaskId": "tsk_80365c892dee08b613922b161ca721aa"
     },
     {
       "id": "DC-Q12",
-      "title": "Prototype crash-safe federated sector handoff and pluggable bot crew API",
-      "objective": "Enable two independent community servers to transfer a persistent ship safely across sectors and expose a deterministic bot/agent crew interface for empty-seat fill-in and 1,000-run balance sweeps (Q3 / M4).",
-      "milestone": "M4",
-      "difficulty": "advanced",
+      "title": "Watch a finished run again in the browser",
+      "objective": "After a run, players can open the replay file and watch the whole expedition again, pausing and scrubbing to the moment things went wrong. This is the first step towards the shareable Replay Theater.",
+      "milestone": "M2",
+      "difficulty": "standard",
       "goodFirstIssue": false,
+      "size": "M",
+      "wave": "W5",
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "A browser replay viewer with tests and a screenshot.",
       "acceptanceCriteria": [
-        "Two-phase sector handoff protocol proves via interrupted departure/receipt/ack tests that ship and cargo stay owned in exactly one recoverable location.",
-        "Players receive explicit connection and trust-boundary prompts before cross-server transfer.",
-        "Pluggable BotCrew controller interface runs deterministically inside packages/sim and completes derelict-01 in a headless batch test."
+        "Scrubbing to tick N shows the same state hash as replaying N ticks directly (test).",
+        "A damaged replay file shows a plain-language error and never crashes (test).",
+        "PR screenshot of the viewer paused mid-crisis."
+      ],
+      "scopePaths": [
+        "packages/web/**"
+      ],
+      "dependsOn": [
+        "DC-Q08",
+        "DC-Q21"
+      ],
+      "tandunaTaskId": "tsk_508142df775fce9c877c0612fdf9e801"
+    },
+    {
+      "id": "DC-Q13",
+      "title": "Catch broken ship layouts before play",
+      "objective": "Modders get a clear message pointing at the exact mistake when a ship layout is broken, instead of a ship that silently breaks mid-run. The expedition checker learns to reject missing rooms, one-way doors, duplicate ids and unreachable rooms.",
+      "milestone": "M1",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W1",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Layout checks in the expedition validator with one failing-input test per rule.",
+      "acceptanceCriteria": [
+        "Each of the five layout rules has a test with a broken manifest that fails validation with an error path naming the offending field.",
+        "content/expeditions/derelict-01.json still validates with zero errors.",
+        "The validator never throws on any of the new broken inputs; it returns errors."
+      ],
+      "scopePaths": [
+        "packages/protocol/**"
+      ],
+      "dependsOn": [],
+      "tandunaTaskId": "tsk_f0367142b8cebe3c446e69e88baadf30"
+    },
+    {
+      "id": "DC-Q14",
+      "title": "Pin the simulator's results with golden fingerprints",
+      "objective": "Players can trust that a replay or a reconnect shows exactly what happened, because any change that alters the game's results fails a test at once. Golden fingerprints of five fixed scenarios guard the simulator.",
+      "milestone": "M1",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W1",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Golden fingerprint fixtures, the comparison test and a documented update path.",
+      "acceptanceCriteria": [
+        "Five golden scenarios replay to their stored hashes in npm test.",
+        "Changing any single number in a scenario's commands makes its golden test fail (shown in the PR description by a temporary edit and its output).",
+        "Without UPDATE_GOLDEN=1 the test never writes files."
+      ],
+      "scopePaths": [
+        "packages/sim/**"
+      ],
+      "dependsOn": [],
+      "tandunaTaskId": "tsk_5e3ab7dacc11edc3b71ab00d794b9da5"
+    },
+    {
+      "id": "DC-Q15",
+      "title": "Shake the ship systems with thousands of random commands",
+      "objective": "Players and bots can send odd or broken commands without ever breaking the ship's rules. A seeded stress test of thousands of random commands proves power, oxygen and repairs stay within their limits.",
+      "milestone": "M1",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "M",
+      "wave": "W1",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "A seeded stress test for ship systems plus regression tests for anything it finds.",
+      "acceptanceCriteria": [
+        "200 seeds x 2,000 commands run in npm test and every invariant holds after every tick.",
+        "Re-running the test with the same seeds yields the same final hashes (determinism checked inside the test).",
+        "Any rule fixed along the way has its own minimal regression test."
       ],
       "scopePaths": [
         "packages/sim/**",
+        "packages/protocol/**"
+      ],
+      "dependsOn": [],
+      "tandunaTaskId": "tsk_299606f5108932ca157aa0e896245f7d"
+    },
+    {
+      "id": "DC-Q16",
+      "title": "Write the newcomer's guide to how the game engine works",
+      "objective": "New contributors understand how the game engine works in ten minutes, without reading every file. A plain-language guide explains how a command becomes a new ship state and why results must be identical everywhere.",
+      "milestone": "M1",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W1",
+      "testCommand": "node scripts/validate-repo.mjs",
+      "expectedDeliverable": "docs/architecture.md linked from CONTRIBUTING.md.",
+      "acceptanceCriteria": [
+        "docs/architecture.md exists and every file or function it names exists on main (listed in the PR description).",
+        "CONTRIBUTING.md links to it.",
+        "node scripts/validate-repo.mjs passes."
+      ],
+      "scopePaths": [
+        "docs/**",
+        "CONTRIBUTING.md"
+      ],
+      "dependsOn": [],
+      "tandunaTaskId": "tsk_5baeef2e64204f345071c1b6308814fc"
+    },
+    {
+      "id": "DC-Q17",
+      "title": "Automatically keep randomness and clocks out of the simulator",
+      "objective": "Replays and reconnects keep working for everyone, because randomness and clocks can never sneak into the simulator. An automatic check scans the simulator's source in every pull request.",
+      "milestone": "M1",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W1",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "A purity test that guards packages/sim/src against randomness, clocks, timers, network and DOM access.",
+      "acceptanceCriteria": [
+        "The purity test passes on main's current simulator source.",
+        "Adding Math.random() to any file in packages/sim/src makes it fail with that file and line (shown in the PR description).",
+        "The escape comment is documented in the test file header."
+      ],
+      "scopePaths": [
+        "packages/sim/**"
+      ],
+      "dependsOn": [],
+      "tandunaTaskId": "tsk_be1601422b98b9d8b30e43bbf0fb13c8"
+    },
+    {
+      "id": "DC-Q18",
+      "title": "Lay out the full ship and wreck for the first expedition",
+      "objective": "The first mission gets a complete map to walk: which doors seal, where each role's station sits and where the salvage lies on the wreck. The expedition file gains its full ship and derelict layout.",
+      "milestone": "M1",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "M",
+      "wave": "W1",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "A complete ship and wreck layout for derelict-01 with doors, role stations and salvage placements.",
+      "acceptanceCriteria": [
+        "derelict-01.json validates and every room, door, station and salvage item it lists is used by a test that loads it into the simulator.",
+        "Every crew role has at least one station mapped to it on the ship.",
+        "The text map in docs/expeditions/derelict-01.md lists the same rooms and doors as the JSON (checked by a test or listed side by side in the PR)."
+      ],
+      "scopePaths": [
+        "content/expeditions/**",
+        "docs/expeditions/**",
         "packages/protocol/**",
+        "packages/sim/test/**"
+      ],
+      "dependsOn": [
+        "DC-Q05"
+      ],
+      "tandunaTaskId": "tsk_cfe54c62c7b4d81ff22b637907450fd8"
+    },
+    {
+      "id": "DC-Q19",
+      "title": "Run a whole expedition from the command line",
+      "objective": "Designers, testers and bots can play a whole mission without a browser or server, and anyone can reproduce a bug from one command. A command-line runner prints the debrief and fingerprint of a recorded run.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W2",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "A command-line expedition runner with tests.",
+      "acceptanceCriteria": [
+        "`npm run sim -- --pack content/expeditions/derelict-01.json --seed 42 --commands <fixture>` prints a debrief and a final hash (output pasted in the PR).",
+        "An invalid pack exits with code 2 and prints its validation errors.",
+        "Running the same command twice prints identical output."
+      ],
+      "scopePaths": [
+        "packages/sim/**",
+        "package.json"
+      ],
+      "dependsOn": [
+        "DC-Q06"
+      ],
+      "tandunaTaskId": "tsk_758b11599ed092282d7dd7fe57bf5f93"
+    },
+    {
+      "id": "DC-Q20",
+      "title": "Keep three recorded reference runs as regression tests",
+      "objective": "Changes that alter how a run ends are caught immediately. A good run, a run where someone drops out and a failed run are recorded as regression tests.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W2",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Three recorded reference runs with expected results, checked in npm test.",
+      "acceptanceCriteria": [
+        "All three reference runs replay to their stored hash and debrief numbers in npm test.",
+        "The failed run ends with a failure outcome naming oxygen as the cause.",
+        "The disconnect run completes with three crew."
+      ],
+      "scopePaths": [
+        "packages/sim/**"
+      ],
+      "dependsOn": [
+        "DC-Q19"
+      ],
+      "tandunaTaskId": "tsk_57ff8ab182474f1c974d2132f61434b6"
+    },
+    {
+      "id": "DC-Q21",
+      "title": "Load replay files safely and reject bad ones",
+      "objective": "Players can share replay files safely: a damaged or hostile file gives a clear error instead of a crash or a wrong replay. Replays get a version number and a strict loader.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W2",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "A versioned replay format and a strict loader with tests.",
+      "acceptanceCriteria": [
+        "Each rule has a test with a bad replay that is rejected with a specific error.",
+        "A replay exported by the simulator loads and replays to the same final hash.",
+        "No input in the tests makes the loader throw."
+      ],
+      "scopePaths": [
+        "packages/sim/**",
+        "packages/protocol/**"
+      ],
+      "dependsOn": [
+        "DC-Q06"
+      ],
+      "tandunaTaskId": "tsk_2dc71b58599c4bfafeca2b92a3921cca"
+    },
+    {
+      "id": "DC-Q22",
+      "title": "Let mission files declare their own events",
+      "objective": "Mission makers can write 'when the crew opens the vault, the reactor starts leaking' in the mission file instead of in engine code. Declarative events are the first step to the browser mission editor.",
+      "milestone": "M2",
+      "difficulty": "advanced",
+      "goodFirstIssue": false,
+      "size": "M",
+      "wave": "W2",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Declarative mission events in the expedition format, executed by the simulator, with derelict-01 migrated.",
+      "acceptanceCriteria": [
+        "derelict-01's crisis is declared as events in the JSON, and every recorded run or golden fixture on main when the quest starts still passes (or is updated with an explanation in the PR).",
+        "Each trigger kind and each effect kind has a test.",
+        "A pack with an unknown trigger or effect fails validation before the simulator starts."
+      ],
+      "scopePaths": [
+        "packages/protocol/**",
+        "packages/sim/**",
+        "content/expeditions/**"
+      ],
+      "dependsOn": [
+        "DC-Q06",
+        "DC-Q18"
+      ],
+      "tandunaTaskId": "tsk_1c7cb98a4d87ebf57f0c2cea97784c49"
+    },
+    {
+      "id": "DC-Q23",
+      "title": "Give suits a limited air supply on the wreck",
+      "objective": "Going onto the wreck feels tense: the Field Explorer has limited suit air and must come back to refill. Suit oxygen, warnings and a forced retreat make every trip deeper a real decision.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "M",
+      "wave": "W2",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Suit oxygen, warnings and exhaustion in the simulator with tests.",
+      "acceptanceCriteria": [
+        "Suit oxygen drains only in unbreathable rooms and refills at the airlock station (tests).",
+        "Reaching zero puts the crew member in the exhausted state and their cargo is dropped in the room, never lost or duplicated (tests).",
+        "Replaying a run with suit use gives the same final hash."
+      ],
+      "scopePaths": [
+        "packages/sim/**",
+        "packages/protocol/**"
+      ],
+      "dependsOn": [
+        "DC-Q05"
+      ],
+      "tandunaTaskId": "tsk_d46761bce4f6c17adbe736c443775d04"
+    },
+    {
+      "id": "DC-Q24",
+      "title": "Write down what each crew role decides, phase by phase",
+      "objective": "Everyone building roles, bots and hints works from one shared answer to 'what does each seat decide, and when'. A design note lists each role's decisions phase by phase.",
+      "milestone": "M2",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W2",
+      "testCommand": "node scripts/validate-repo.mjs",
+      "expectedDeliverable": "docs/design/roles.md, the per-role decision reference.",
+      "acceptanceCriteria": [
+        "docs/design/roles.md covers all four roles across all seven phases.",
+        "Every decision marked as existing names the command or state field it uses.",
+        "node scripts/validate-repo.mjs passes."
+      ],
+      "scopePaths": [
+        "docs/**"
+      ],
+      "dependsOn": [],
+      "tandunaTaskId": "tsk_ccf4a4629605d14c1f9e5444f85cd722"
+    },
+    {
+      "id": "DC-Q25",
+      "title": "Define the network messages with strict checks",
+      "objective": "Players are protected from a broken or hostile client corrupting the shared ship. Network messages get strict, versioned types that refuse anything malformed or oversized.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W2",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Typed, versioned network messages with strict parsers and tests.",
+      "acceptanceCriteria": [
+        "Every message kind has a round-trip test (serialize then parse gives the same value).",
+        "Oversized, unknown-kind, wrong-version and unknown-field messages are rejected with specific errors.",
+        "The parsers never throw on the test inputs."
+      ],
+      "scopePaths": [
+        "packages/protocol/**"
+      ],
+      "dependsOn": [],
+      "tandunaTaskId": "tsk_bbeec3b9d9160ab9d490292fbed09fd8"
+    },
+    {
+      "id": "DC-Q26",
+      "title": "Pilot: fly the ship through the debris band",
+      "objective": "The Pilot gets real choices: fly fast and risk debris hits, or fly slow and burn the crew's air. The trip through the debris band gains speed, dodging and seeded debris.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "M",
+      "wave": "W3",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Route progress, pilot commands and seeded debris hits with tests.",
+      "acceptanceCriteria": [
+        "At the same seed, flying slower takes more ticks and causes fewer hits than flying faster (test over at least 20 seeds).",
+        "Debris damage goes through the existing damage rules and replays identically.",
+        "Without propulsion power the ship does not advance."
+      ],
+      "scopePaths": [
+        "packages/sim/**",
+        "packages/protocol/**"
+      ],
+      "dependsOn": [
+        "DC-Q06"
+      ],
+      "tandunaTaskId": "tsk_8068d9a3fa825ccc36881b966f586537"
+    },
+    {
+      "id": "DC-Q27",
+      "title": "Engineer: reactor heat and power priorities",
+      "objective": "The Engineer decides which systems go dark first when power runs short, instead of just flipping switches. Reactor heat, coolant venting and a power priority list add trade-offs under pressure.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "M",
+      "wave": "W3",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Reactor heat, coolant venting and engineer-set power priorities with tests.",
+      "acceptanceCriteria": [
+        "Running above degraded capacity long enough trips the breaker through overheating (test).",
+        "With two different priority orders, a brownout cuts different subsystems first (test).",
+        "Existing ship-systems tests still pass, or changed expectations are explained in the PR."
+      ],
+      "scopePaths": [
+        "packages/sim/**",
+        "packages/protocol/**"
+      ],
+      "dependsOn": [
+        "DC-Q06"
+      ],
+      "tandunaTaskId": "tsk_7170b59d2db51b9a20fa036af9d2ec40"
+    },
+    {
+      "id": "DC-Q28",
+      "title": "Field Explorer: scan rooms before going in",
+      "objective": "The Field Explorer becomes the crew's eyes on the wreck: scanning reveals hidden hazards and where the valuable salvage is. Good scouting saves air, time and lives.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W3",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Room scanning and hidden hazards on the wreck with tests.",
+      "acceptanceCriteria": [
+        "Scanning a room reveals its hazard and value hints in the state (test).",
+        "Entering an unscanned hazardous room triggers its hazard; entering after a scan lets the crew avoid it (test).",
+        "The same seed always produces the same hazards."
+      ],
+      "scopePaths": [
+        "packages/sim/**",
+        "packages/protocol/**"
+      ],
+      "dependsOn": [
+        "DC-Q05"
+      ],
+      "tandunaTaskId": "tsk_05a43c44bf24985ce4c0d954978a575e"
+    },
+    {
+      "id": "DC-Q29",
+      "title": "Quartermaster: cargo weight changes how the ship flies",
+      "objective": "The Quartermaster decides what to take, what to tie down and what to throw out, because heavy salvage slows the ship and loose crates break. Cargo weight starts to matter.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W3",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Cargo mass effects, securing and jettison with tests.",
+      "acceptanceCriteria": [
+        "At the same seed and pilot commands, a heavier hold makes the trip take more ticks (test).",
+        "Unsecured items can lose value from hits; secured ones do not (test).",
+        "A jettisoned item is removed exactly once and never reappears, including after replay."
+      ],
+      "scopePaths": [
+        "packages/sim/**",
+        "packages/protocol/**"
+      ],
+      "dependsOn": [
+        "DC-Q05",
+        "DC-Q26"
+      ],
+      "tandunaTaskId": "tsk_394929708a4759aa33acf890276be42f"
+    },
+    {
+      "id": "DC-Q30",
+      "title": "Simple bots that can crew any seat",
+      "objective": "A crew of three still has an Engineer, and tests get players that never tire. Simple rule-based bots can fill any empty seat and play thousands of test runs.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "M",
+      "wave": "W3",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "One rule-based bot per role and a 100-seed completion test.",
+      "acceptanceCriteria": [
+        "Four bots complete derelict-01 successfully on at least 90 of 100 seeds (the test prints the count).",
+        "Bots are deterministic: the same seed gives the same final hash.",
+        "Bots only send commands a human player could send in that role."
+      ],
+      "scopePaths": [
+        "packages/sim/**"
+      ],
+      "dependsOn": [
+        "DC-Q26",
+        "DC-Q27",
+        "DC-Q28",
+        "DC-Q29"
+      ],
+      "tandunaTaskId": "tsk_3a2eed7bf334d455a68a93fbfa4e22f3"
+    },
+    {
+      "id": "DC-Q31",
+      "title": "Balance report from 500 bot runs",
+      "objective": "Designers see in numbers whether the mission is too easy, too long or leaves someone bored. A balance report from 500 bot runs measures success rate, length and idle time per role.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W3",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "A sweep command and the committed derelict-01 balance baseline.",
+      "acceptanceCriteria": [
+        "The sweep with the same pack and run count gives identical reports twice.",
+        "docs/balance/derelict-01-baseline.md exists and shows all the listed numbers.",
+        "A sweep of 500 runs finishes in under two minutes on CI (time shown in the PR)."
+      ],
+      "scopePaths": [
+        "packages/sim/**",
+        "docs/balance/**",
+        "package.json"
+      ],
+      "dependsOn": [
+        "DC-Q19",
+        "DC-Q30"
+      ],
+      "tandunaTaskId": "tsk_9989be48487fa43870f22a85fe562ef2"
+    },
+    {
+      "id": "DC-Q32",
+      "title": "Prove any one player can drop out and the crew still wins",
+      "objective": "Friends who lose Wi-Fi do not sink the run: the expedition stays winnable if any one person drops. Four tests, one per role, prove it.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W3",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Four disconnect-survival tests, one per role.",
+      "acceptanceCriteria": [
+        "Four tests, one per role, each reaching debrief after that role disconnects during the crisis.",
+        "In each, every required salvage item still exists exactly once.",
+        "If a role cannot be covered, the PR documents why and adds the missing fallback to the mission (with a test)."
+      ],
+      "scopePaths": [
+        "packages/sim/**",
+        "content/expeditions/**"
+      ],
+      "dependsOn": [
+        "DC-Q30"
+      ],
+      "tandunaTaskId": "tsk_f21d9b4549c99e183254abf06e784d4e"
+    },
+    {
+      "id": "DC-Q33",
+      "title": "Send only what changed between updates",
+      "objective": "The game stays smooth on phones and slow Wi-Fi because updates carry only what changed. Compact state diffs replace sending the whole ship every tick.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W4",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "State diff and apply functions with property and size tests.",
+      "acceptanceCriteria": [
+        "The round-trip property holds for 1,000 seeded state pairs.",
+        "A one-door change produces a diff under 1 KB.",
+        "Applying a diff to the wrong base state is detected (base hash check) and rejected."
+      ],
+      "scopePaths": [
+        "packages/protocol/**",
+        "packages/sim/test/**"
+      ],
+      "dependsOn": [],
+      "tandunaTaskId": "tsk_c87545f637dbb96fd6b25a00a8013ae5"
+    },
+    {
+      "id": "DC-Q34",
+      "title": "Lobby: create a ship, share a code, pick a role",
+      "objective": "Friends get into one game with a short code, not port-forwarding. A lobby lets one person create a ship, share a code, and lets everyone pick a role and say they are ready.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "M",
+      "wave": "W4",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Lobby codes, role seats and ready checks on the server with integration tests.",
+      "acceptanceCriteria": [
+        "Integration test: three clients create and join one lobby by code, take three roles, ready up and the expedition starts.",
+        "Joining with a wrong code or claiming a taken seat returns a clear error message.",
+        "A seventh player is refused."
+      ],
+      "scopePaths": [
         "packages/server/**",
+        "packages/protocol/**"
+      ],
+      "dependsOn": [
+        "DC-Q07",
+        "DC-Q25"
+      ],
+      "tandunaTaskId": "tsk_36cc580d2e0bbbb610690630b09adfad"
+    },
+    {
+      "id": "DC-Q35",
+      "title": "Bots fill empty seats on the server",
+      "objective": "A crew of three still has all four roles covered. The server puts a bot in any seat nobody took and hands it back when a person claims it.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W4",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Server-side bot seats with integration tests.",
+      "acceptanceCriteria": [
+        "A three-player expedition runs with one bot seat and reaches debrief in an integration test.",
+        "A player who claims a bot seat takes it over at the next phase boundary (test).",
+        "Bot inputs are validated exactly like player inputs."
+      ],
+      "scopePaths": [
+        "packages/server/**"
+      ],
+      "dependsOn": [
+        "DC-Q30",
+        "DC-Q34"
+      ],
+      "tandunaTaskId": "tsk_c873588b8ac1cc66e66f675904e1b26a"
+    },
+    {
+      "id": "DC-Q36",
+      "title": "Hold a dropped player's seat for two minutes",
+      "objective": "A player whose connection drops gets their own seat back. The server holds the seat for two minutes with a reconnect token while a bot covers it.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W4",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Seat hold with reconnect tokens and bot cover, with tests.",
+      "acceptanceCriteria": [
+        "Reconnecting with the token within the hold restores the same seat (test).",
+        "After the hold expires, the seat stays with the bot and a later reconnect joins as a helper or claims a free seat (test).",
+        "A wrong or reused token is refused."
+      ],
+      "scopePaths": [
+        "packages/server/**",
+        "packages/protocol/**"
+      ],
+      "dependsOn": [
+        "DC-Q35"
+      ],
+      "tandunaTaskId": "tsk_fab0ede25e93c0683e3b9945cfdf5699"
+    },
+    {
+      "id": "DC-Q37",
+      "title": "Bad-network soak test with six bot clients",
+      "objective": "The game survives real home networks, not just a perfect test link. A long simulated session with dropped and delayed messages proves every client ends up seeing the same ship.",
+      "milestone": "M2",
+      "difficulty": "advanced",
+      "goodFirstIssue": false,
+      "size": "M",
+      "wave": "W4",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "A seeded impairment transport and a six-client soak test.",
+      "acceptanceCriteria": [
+        "All six clients converge to the server's final hash under impairment.",
+        "No salvage item is duplicated or lost across the two reconnects.",
+        "The test is deterministic for a given seed and runs in under 30 seconds in CI."
+      ],
+      "scopePaths": [
+        "packages/server/**"
+      ],
+      "dependsOn": [
+        "DC-Q07",
+        "DC-Q30"
+      ],
+      "tandunaTaskId": "tsk_77b97fe054a9482a2b758023b8f58ea8"
+    },
+    {
+      "id": "DC-Q38",
+      "title": "Server health check and timing numbers",
+      "objective": "Whoever hosts a game night can see if the server is healthy without reading code. A health check and a few timing numbers are added, with no personal data in logs.",
+      "milestone": "M2",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W4",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "/healthz, /metrics and privacy-safe structured logs with tests.",
+      "acceptanceCriteria": [
+        "Integration test reads /healthz and /metrics and checks the fields.",
+        "A test asserts that no log line contains a client's IP address or reconnect token.",
+        "Metrics collection does not change simulation results (same final hash with and without it)."
+      ],
+      "scopePaths": [
+        "packages/server/**"
+      ],
+      "dependsOn": [
+        "DC-Q07"
+      ],
+      "tandunaTaskId": "tsk_80c2b8add300caa84f895d9a2e593ac1"
+    },
+    {
+      "id": "DC-Q39",
+      "title": "Build the browser game in every pull request check",
+      "objective": "Players never get a browser build that is broken, because every pull request now builds the web game. The CI check gains the web build step.",
+      "milestone": "M2",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W5",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "The web build step in the CI workflow.",
+      "acceptanceCriteria": [
+        "The CI job 'Validate & Test' runs the web build step on this PR and is green (link to the run).",
+        "A linked CI run on a separate throwaway draft PR, with a deliberately broken import in packages/web, fails at the web build step; that draft PR is closed without merging.",
+        "This PR's final diff changes only .github/workflows/ci.yml."
+      ],
+      "scopePaths": [
+        ".github/workflows/ci.yml"
+      ],
+      "dependsOn": [
+        "DC-Q08"
+      ],
+      "tandunaTaskId": "tsk_c6cf85a6534966ba603ca4d89b53ac51"
+    },
+    {
+      "id": "DC-Q40",
+      "title": "Join screen: enter a code and choose a role",
+      "objective": "A player joins by typing the code a friend sent, picking a free role and pressing ready. This builds that join screen in the browser.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W5",
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "A tested join screen in the browser client.",
+      "acceptanceCriteria": [
+        "View-model tests cover: valid code, wrong code, seat taken, ready toggled, game starting.",
+        "The screen is fully usable with the keyboard (Tab, Enter, arrow keys), shown in the PR with a screenshot.",
+        "Error messages are plain words, not codes."
+      ],
+      "scopePaths": [
         "packages/web/**"
       ],
-      "testCommand": "npm run typecheck && npm test",
-      "expectedDeliverable": "Two-phase sector handoff protocol with failure-injection tests plus deterministic BotCrew API and headless sweep test.",
       "dependsOn": [
-        "DC-Q09",
-        "DC-Q11"
-      ]
+        "DC-Q08",
+        "DC-Q34"
+      ],
+      "tandunaTaskId": "tsk_f0ec6fff23d8830763312064ccfdbf53"
+    },
+    {
+      "id": "DC-Q41",
+      "title": "Smooth movement on slow connections",
+      "objective": "Walking your character feels instant even when the server is far away. Local prediction with server correction removes the delay on each keypress without letting the browser decide anything that matters.",
+      "milestone": "M2",
+      "difficulty": "advanced",
+      "goodFirstIssue": false,
+      "size": "M",
+      "wave": "W5",
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "Client-side movement prediction with reconciliation and tests.",
+      "acceptanceCriteria": [
+        "With 150 ms simulated latency, the local position updates on the same frame as the input (test).",
+        "When the server disagrees, the client converges to the server position within 5 ticks (test).",
+        "Cargo ownership is never predicted: a test shows a predicted pickup is not shown until the server confirms it."
+      ],
+      "scopePaths": [
+        "packages/web/**"
+      ],
+      "dependsOn": [
+        "DC-Q08"
+      ],
+      "tandunaTaskId": "tsk_accb953f315f092783ec4f2cb4e93236"
+    },
+    {
+      "id": "DC-Q42",
+      "title": "Station screens for the Pilot and the Engineer",
+      "objective": "The Pilot and the Engineer see exactly what they need to decide at their stations. Two station screens turn the route and the power board into clear controls.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "M",
+      "wave": "W5",
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "Pilot and Engineer station screens with view-model tests and screenshots.",
+      "acceptanceCriteria": [
+        "View-model tests show each value on both screens comes from the authoritative state.",
+        "Each control sends exactly the matching simulator command (tests).",
+        "PR screenshots show both screens during a run."
+      ],
+      "scopePaths": [
+        "packages/web/**"
+      ],
+      "dependsOn": [
+        "DC-Q08",
+        "DC-Q26",
+        "DC-Q27"
+      ],
+      "tandunaTaskId": "tsk_76014b7aa108ece192edc258508ae135"
+    },
+    {
+      "id": "DC-Q43",
+      "title": "Station screens for the Field Explorer and the Quartermaster",
+      "objective": "The Field Explorer sees what the scanner found and how much air is left; the Quartermaster sees what the hold carries and weighs. Two station screens make those decisions quick.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "M",
+      "wave": "W5",
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "Field Explorer and Quartermaster station screens with tests and screenshots.",
+      "acceptanceCriteria": [
+        "View-model tests cover scanned versus unscanned rooms, low suit air, mass over limit and jettison confirmation.",
+        "Each control sends exactly the matching simulator command (tests).",
+        "PR screenshots show both screens during a run."
+      ],
+      "scopePaths": [
+        "packages/web/**"
+      ],
+      "dependsOn": [
+        "DC-Q08",
+        "DC-Q23",
+        "DC-Q28",
+        "DC-Q29"
+      ],
+      "tandunaTaskId": "tsk_35022a3c31df505f5a70a4055974afda"
+    },
+    {
+      "id": "DC-Q44",
+      "title": "Check what the game draws without opening a browser",
+      "objective": "Players are spared drawing bugs that reviewers miss, because tests check what the game draws without a browser. A recording fake canvas snapshots three key screens.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W5",
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "A recording canvas fake and three draw-snapshot tests.",
+      "acceptanceCriteria": [
+        "Three snapshot tests pass and fail when a room or alert stops being drawn (shown in the PR).",
+        "The fake context supports every canvas call the client uses.",
+        "The PR description gives npm test timings before and after the change on the same machine, and the new tests add less than 10 seconds."
+      ],
+      "scopePaths": [
+        "packages/web/**"
+      ],
+      "dependsOn": [
+        "DC-Q08"
+      ],
+      "tandunaTaskId": "tsk_6d5a286ff435e373106a5471a71a5436"
+    },
+    {
+      "id": "DC-Q45",
+      "title": "Teach each role in the first two minutes",
+      "objective": "A newcomer learns their role by doing it, in about two minutes, without a manual. Short in-game hints appear the first time something happens.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "M",
+      "wave": "W6",
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "A tested in-game hint system with per-role hints.",
+      "acceptanceCriteria": [
+        "Each role has four to six hints with tests that their triggers fire on the matching state.",
+        "A dismissed hint never shows again in the same browser (test with a fake storage).",
+        "Hints never pause or slow the shared simulation."
+      ],
+      "scopePaths": [
+        "packages/web/**"
+      ],
+      "dependsOn": [
+        "DC-Q24",
+        "DC-Q42",
+        "DC-Q43"
+      ],
+      "tandunaTaskId": "tsk_f8fc638e003869c4122cb19dd33aa475"
+    },
+    {
+      "id": "DC-Q46",
+      "title": "Colour-blind-safe colours and a written alert feed",
+      "objective": "Colour-blind players and anyone who misses a flash can still read every alert. A tested colour palette and a written alert feed are added.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W6",
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "A tested palette and a text alert feed.",
+      "acceptanceCriteria": [
+        "The palette test passes and fails if a colour pair is made indistinguishable (shown in the PR).",
+        "Every alert type has a feed entry (test listing all alert types).",
+        "PR screenshot shows the feed during a crisis."
+      ],
+      "scopePaths": [
+        "packages/web/**"
+      ],
+      "dependsOn": [
+        "DC-Q08"
+      ],
+      "tandunaTaskId": "tsk_be73042d7f14b605c9b9556342dee295"
+    },
+    {
+      "id": "DC-Q47",
+      "title": "Play the whole game with the keyboard alone",
+      "objective": "Players who cannot or prefer not to use a mouse can play the whole game, from joining to the debrief, with the keyboard alone, with the right key always shown.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W6",
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "Complete keyboard coverage with tests.",
+      "acceptanceCriteria": [
+        "The input-map test passes and fails when a binding is removed (shown in the PR).",
+        "Focus-order tests cover the join screen, the four station screens and the debrief.",
+        "Remapping a key updates its on-screen prompt (test)."
+      ],
+      "scopePaths": [
+        "packages/web/**"
+      ],
+      "dependsOn": [
+        "DC-Q40",
+        "DC-Q42",
+        "DC-Q43"
+      ],
+      "tandunaTaskId": "tsk_4e7ac564ad7428992aac1536050118a5"
+    },
+    {
+      "id": "DC-Q48",
+      "title": "Show the story of the crisis on the debrief screen",
+      "objective": "The crew can retell the run: the debrief shows a timeline of who did what when the crisis hit. It makes visible how every seat mattered.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W6",
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "A crisis timeline on the debrief screen with tests.",
+      "acceptanceCriteria": [
+        "For DC-Q20's reference runs, the timeline contains the expected key moments in order (test).",
+        "Each entry names the role responsible or 'ship' for automatic events.",
+        "PR screenshot shows the timeline after a run."
+      ],
+      "scopePaths": [
+        "packages/web/**",
+        "packages/sim/**"
+      ],
+      "dependsOn": [
+        "DC-Q08",
+        "DC-Q20",
+        "DC-Q22"
+      ],
+      "tandunaTaskId": "tsk_758f51837f2ef13fe2e41abc87cb3622"
+    },
+    {
+      "id": "DC-Q49",
+      "title": "Sound cues for alerts, made in code",
+      "objective": "Players looking at another screen still hear the hull breach. Short synthesized alert sounds give that warning with no audio files to license.",
+      "milestone": "M2",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W6",
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "Synthesized alert sounds with volume and mute, with tests.",
+      "acceptanceCriteria": [
+        "Every alert type has a distinct tone pattern (test).",
+        "Muted means no audio calls at all (test).",
+        "No audio files are added to the repository."
+      ],
+      "scopePaths": [
+        "packages/web/**"
+      ],
+      "dependsOn": [
+        "DC-Q08"
+      ],
+      "tandunaTaskId": "tsk_e24e552a9f663b82940c709ad4497ae1"
+    },
+    {
+      "id": "DC-Q50",
+      "title": "Reconnect banner with the seat countdown",
+      "objective": "A player who drops sees at once that their seat is safe and how long it is held, and reconnects with one key. The reconnect banner gains a seat countdown.",
+      "milestone": "M2",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W6",
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "A reconnect banner with seat countdown and tests.",
+      "acceptanceCriteria": [
+        "View-model tests for: connected, dropped with time left, reconnecting, hold expired.",
+        "The reconnect action sends the stored reconnect token (test with a fake socket).",
+        "PR screenshot of the banner with a countdown."
+      ],
+      "scopePaths": [
+        "packages/web/**"
+      ],
+      "dependsOn": [
+        "DC-Q08",
+        "DC-Q36"
+      ],
+      "tandunaTaskId": "tsk_840ba1166a07ce6a26d4ba296fb4ea83"
+    },
+    {
+      "id": "DC-Q51",
+      "title": "One command to host a game night",
+      "objective": "Anyone can host a game night with one command and send friends a link. The command builds the game, starts the server and serves the browser client on one port.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W6",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "`npm run play` with a test and a hosting guide.",
+      "acceptanceCriteria": [
+        "An integration test starts the combined server, fetches the client page and opens a WebSocket on the same port.",
+        "PORT overrides the default (test).",
+        "docs/hosting-local.md exists and matches the script's behaviour."
+      ],
+      "scopePaths": [
+        "package.json",
+        "packages/server/**",
+        "docs/**"
+      ],
+      "dependsOn": [
+        "DC-Q08",
+        "DC-Q34"
+      ],
+      "tandunaTaskId": "tsk_25598deab2658361565ae161314ebbde"
+    },
+    {
+      "id": "DC-Q52",
+      "title": "Playtest kit for the first crew night",
+      "objective": "The first real playtest produces answers, not just impressions. A playtest kit gives the host a session plan, a consent note, a ten-question survey and a results template.",
+      "milestone": "M2",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W6",
+      "testCommand": "node scripts/validate-repo.mjs",
+      "expectedDeliverable": "docs/playtest/ with plan, consent, survey and results template.",
+      "acceptanceCriteria": [
+        "All four files exist and the survey has exactly ten questions.",
+        "The results template has a field for every debrief number the simulator reports.",
+        "node scripts/validate-repo.mjs passes."
+      ],
+      "scopePaths": [
+        "docs/**",
+        "CONTRIBUTING.md"
+      ],
+      "dependsOn": [],
+      "tandunaTaskId": "tsk_3f9d27e1b5fc9f8cdef6203243098ca2"
+    },
+    {
+      "id": "DC-Q53",
+      "title": "Anonymous session records for playtests",
+      "objective": "Hosts learn what playtesters struggle with from real numbers, without collecting anyone's personal data. An opt-in flag saves anonymous session records and a script summarizes them.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W6",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Opt-in anonymous session records and a summary script.",
+      "acceptanceCriteria": [
+        "With the flag, an integration test produces a record file; without it, nothing is written.",
+        "A test asserts the record contains no player name, IP address or token.",
+        "The summary script prints the table for two fixture records."
+      ],
+      "scopePaths": [
+        "packages/server/**",
+        "package.json",
+        "scripts/**"
+      ],
+      "dependsOn": [
+        "DC-Q06",
+        "DC-Q07"
+      ],
+      "tandunaTaskId": "tsk_6b53c2be674b5f3d85eb40c41c5e45cf"
+    },
+    {
+      "id": "DC-Q54",
+      "title": "Speed budget for the server tick",
+      "objective": "One small server keeps hosting many crews, because a change that makes the server much slower fails a test. A benchmark with a written budget guards the server tick.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W6",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "A server tick benchmark test with a documented budget.",
+      "acceptanceCriteria": [
+        "The benchmark runs in npm test in CI and reports p50 and p95 tick time.",
+        "The baseline numbers are recorded in packages/server/README.md.",
+        "An artificial slowdown in the tick makes the test fail (shown in the PR)."
+      ],
+      "scopePaths": [
+        "packages/server/**"
+      ],
+      "dependsOn": [
+        "DC-Q07",
+        "DC-Q30"
+      ],
+      "tandunaTaskId": "tsk_a14211aafab1becbb1fca6eb5119e148"
+    },
+    {
+      "id": "DC-Q55",
+      "title": "Prepare the v0.1 release notes and checklist",
+      "objective": "Everyone can check that v0.1 keeps its promises: each first-quarter promise points at the test or pull request that proves it. This writes the changelog and release checklist.",
+      "milestone": "M2",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W6",
+      "testCommand": "node scripts/validate-repo.mjs",
+      "expectedDeliverable": "CHANGELOG.md and docs/release/v0.1-checklist.md.",
+      "acceptanceCriteria": [
+        "Every Q1 outcome in ROADMAP.md has a row in the checklist.",
+        "Every linked test name exists in the repository (listed in the PR description).",
+        "No tag or release is created."
+      ],
+      "scopePaths": [
+        "CHANGELOG.md",
+        "docs/**"
+      ],
+      "dependsOn": [
+        "DC-Q51"
+      ],
+      "tandunaTaskId": "tsk_464b1b009f7db635703b061765930885"
+    },
+    {
+      "id": "DC-Q56",
+      "title": "Add a tiny training ship for tests and tutorials",
+      "objective": "Contributors get a tiny, stable mission to test against, so tests do not break every time the main mission is rebalanced. It also becomes the first thing a new modder can read.",
+      "milestone": "M1",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W1",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "A minimal training expedition with tests.",
+      "acceptanceCriteria": [
+        "training-01.json validates with zero errors (test).",
+        "Loading it into the ship-systems simulator and stepping 10 ticks gives the same hash twice (test).",
+        "docs/expeditions/training-01.md exists and matches the JSON's rooms."
+      ],
+      "scopePaths": [
+        "content/expeditions/**",
+        "docs/expeditions/**",
+        "packages/protocol/test/**",
+        "packages/sim/test/**"
+      ],
+      "dependsOn": [],
+      "tandunaTaskId": "tsk_9b6dfaf720d7a1e4191102a0737df6c9"
+    },
+    {
+      "id": "DC-Q57",
+      "title": "Sum up each run in plain words",
+      "objective": "After a run, every player reads a short plain-language story of what happened, not just numbers. A summary writer turns the debrief into three to six sentences.",
+      "milestone": "M2",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W2",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "A plain-language debrief summary function with tests.",
+      "acceptanceCriteria": [
+        "Three tests show the summary for a success, a failure and a disconnect run.",
+        "The summary always mentions all four roles.",
+        "The same debrief always gives the same text."
+      ],
+      "scopePaths": [
+        "packages/sim/**"
+      ],
+      "dependsOn": [
+        "DC-Q06"
+      ],
+      "tandunaTaskId": "tsk_a2d694723fb6afc200cbe96450a4c850"
+    },
+    {
+      "id": "DC-Q58",
+      "title": "Stop one client from flooding the server",
+      "objective": "One misbehaving or hostile player cannot slow the game down for everyone else. The server limits how many commands each client may send per tick and disconnects floods with a clear message.",
+      "milestone": "M2",
+      "difficulty": "standard",
+      "goodFirstIssue": false,
+      "size": "S",
+      "wave": "W4",
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Per-client input limits with integration tests.",
+      "acceptanceCriteria": [
+        "A flooding client is disconnected within 5 seconds of simulated time while normal clients keep playing (test).",
+        "Normal clients' final state hash is the same with and without the flooding client (test).",
+        "Limits are configurable and documented in packages/server/README.md."
+      ],
+      "scopePaths": [
+        "packages/server/**"
+      ],
+      "dependsOn": [
+        "DC-Q07",
+        "DC-Q25"
+      ],
+      "tandunaTaskId": "tsk_1d2c70c61466a142ecdbc5266a4ee722"
+    },
+    {
+      "id": "DC-Q59",
+      "title": "Keep the first download small so the game opens fast",
+      "objective": "Players on slow connections can open the link and be playing in seconds. A size budget test keeps the browser game's first download small.",
+      "milestone": "M2",
+      "difficulty": "starter",
+      "goodFirstIssue": true,
+      "size": "S",
+      "wave": "W5",
+      "testCommand": "npm run typecheck && npm run build --workspace=@drift-concord/web && npm test",
+      "expectedDeliverable": "A first-load size budget check for the browser client.",
+      "acceptanceCriteria": [
+        "The budget check runs in npm test after the web build and prints sizes per file.",
+        "Adding a large dummy file to the first-load bundle makes it fail (shown in the PR).",
+        "The current size and budget are recorded in packages/web/README.md."
+      ],
+      "scopePaths": [
+        "packages/web/**"
+      ],
+      "dependsOn": [
+        "DC-Q08"
+      ],
+      "tandunaTaskId": "tsk_fb79ad63433f318e21f059234745fc2e"
     }
   ]
 }
