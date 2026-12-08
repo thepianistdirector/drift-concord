@@ -2,16 +2,22 @@
 
 ## Current Status (2026-12-08)
 
-- **Quarter / Milestone:** Q1 / M1 — Deterministic Physical Starship. M0 is complete; `DC-Q04` (ship systems) is merged; `DC-Q05` is the next quest.
+- **Quarter / Milestone:** Q1 (Dec 2026 to Feb 2027), building toward v0.1. M0 is complete and `DC-Q04` (ship systems) is merged. Wave 1 ("Walk the ship", Dec 8 to 21) is open.
 - **License check:** `gh api repos/thepianistdirector/drift-concord/license --jq .license.spdx_id` returns `AGPL-3.0`.
-- **Quests:** 12 scoped quests in `tanduna/quests.json`, mirrored as GitHub issues labeled `quest`. Done: `DC-Q01`–`DC-Q04` (issues #3–#6). Open for contributors: `DC-Q05`–`DC-Q12` (issues #7–#14).
-- **Agent work paused (owner scope rule, 2026-12-08):** the director stops after the roadmap, the foundation task and this sync. New tasks start again only when the owner says so; contributors can pick up any open quest.
+- **Quests:** 59 in `tanduna/quests.json`. Done: `DC-Q01` to `DC-Q04`. Open: `DC-Q05` to `DC-Q59`, grouped into six two-week waves in `tanduna/quarter-plan.json`.
+- **Tanduna:** two published plans together hold all 55 open quests:
+  - `tpub_9c1a3973e278b3a251cbfee1c40e4599` holds `DC-Q05` to `DC-Q08`;
+  - `tpub_96200d5d12ad2a0e2609751c8876681d` holds the other 51, in six named waves.
 
-## Next Quests for Contributors
+  The roadmap (`tanduna/roadmap.json`) waits for Tanduna's `update_roadmap` tool.
+- **Agent work paused (owner scope rule, 2026-12-08):** the director stops after the roadmap and quarter sync. Contributors can pick up any open quest.
 
-- **`DC-Q05`:** Walkable ship/derelict rooms, stations and conflict-safe portable cargo (builds on the ship systems state in `packages/sim/src/ship-systems.ts`).
-- **`DC-Q06`:** Expedition lifecycle, role-decision debrief and replay log export.
-- **`DC-Q07`, `DC-Q08`:** Authoritative WebSocket server with reconnect rehydration and the zero-install 2D browser slice.
+## Next Quests for Contributors (Wave 1)
+
+- **`DC-Q05`:** walkable ship and derelict rooms, stations and conflict-safe portable cargo.
+- **`DC-Q13`, `DC-Q18`:** catch broken ship layouts, and lay out the full ship and wreck for the first expedition.
+- **`DC-Q14`, `DC-Q15`, `DC-Q17`:** golden fingerprints, randomized command fuzzing, and a lint that keeps randomness and clocks out of the simulator.
+- **`DC-Q09`, `DC-Q16`, `DC-Q56`:** an expedition checker command, a newcomer's guide to the engine, and a tiny training ship.
 
 ## Merged PRs
 

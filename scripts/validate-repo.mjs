@@ -47,13 +47,13 @@ if (existsSync(questsPath)) {
     if (data.license !== "AGPL-3.0") {
       errors.push(`tanduna/quests.json: expected license "AGPL-3.0", got ${JSON.stringify(data.license)}`);
     }
-    if (!Array.isArray(data.quests) || data.quests.length < 6 || data.quests.length > 12) {
-      errors.push(`tanduna/quests.json: expected 6-12 quests, got ${Array.isArray(data.quests) ? data.quests.length : typeof data.quests}`);
+    if (!Array.isArray(data.quests) || data.quests.length < 6 || data.quests.length > 80) {
+      errors.push(`tanduna/quests.json: expected 6-80 quests, got ${Array.isArray(data.quests) ? data.quests.length : typeof data.quests}`);
     } else {
       const seenIds = new Set();
       const validDifficulties = new Set(["starter", "standard", "advanced"]);
       for (const q of data.quests) {
-        if (typeof q.id !== "string" || !/^DC-Q\d{2}$/.test(q.id)) {
+        if (typeof q.id !== "string" || !/^DC-Q\d{2,3}$/.test(q.id)) {
           errors.push(`Invalid quest id: ${JSON.stringify(q.id)}`);
         } else if (seenIds.has(q.id)) {
           errors.push(`Duplicate quest id: ${q.id}`);
