@@ -31,7 +31,7 @@ Include in your PR description:
 - Which quest or issue it closes (e.g., `Closes #2` / `Quest: DC-Q01`).
 - Problem and solution in 2–4 plain sentences.
 - Exact commands run and trimmed before/after output (never claim unrun checks passed).
-- If an AI coding agent assisted, state the model used (`Built-by: <model-id>`) and note what you verified directly.
+- State the author line (`Built-by: human` for human-authored PRs, or `Built-by: <model-id>` when an AI coding agent built the PR) and note what you verified directly. If omitted, `review-bound` treats the author as `human`.
 
 Maintainers review PRs against the quest's acceptance criteria and domain invariants, with cross-family automated/agent review for maintainer-authored PRs (see `.github/review-models.json`).
 

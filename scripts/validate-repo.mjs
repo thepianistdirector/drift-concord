@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
@@ -138,6 +138,19 @@ if (existsSync(modelsPath)) {
     }
   } catch (err) {
     errors.push(`.github/review-models.json: invalid JSON (${err.message})`);
+  }
+}
+
+const expeditionsDir = resolve(root, "content/expeditions");
+if (existsSync(expeditionsDir)) {
+  for (const entry of readdirSync(expeditionsDir)) {
+    if (!entry.endsWith(".json")) continue;
+    const abs = resolve(expeditionsDir, entry);
+    try {
+      JSON.parse(readFileSync(abs, "utf8"));
+    } catch (err) {
+      errors.push(`content/expeditions/${entry}: invalid JSON (${err.message})`);
+    }
   }
 }
 

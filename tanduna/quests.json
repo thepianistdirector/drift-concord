@@ -21,7 +21,7 @@
         "docs/expeditions/derelict-01.md",
         "content/expeditions/derelict-01.json"
       ],
-      "testCommand": "node scripts/validate-repo.mjs",
+      "testCommand": "node -e \"const fs=require('node:fs'); if(!fs.existsSync('docs/expeditions/derelict-01.md')) process.exit(1); JSON.parse(fs.readFileSync('content/expeditions/derelict-01.json','utf8'));\" && node scripts/validate-repo.mjs",
       "expectedDeliverable": "Reviewed expedition specification markdown and matching JSON manifest validated against the repository checks.",
       "dependsOn": []
     },
@@ -44,27 +44,33 @@
       "testCommand": "npm run typecheck && npm test",
       "expectedDeliverable": "Typed expedition validator module plus unit tests covering valid and malformed mission fixtures.",
       "dependsOn": [
-        "DC-Q01"
+        "DC-Q01",
+        "DC-Q03"
       ]
     },
     {
       "id": "DC-Q03",
-      "title": "Implement deterministic seeded PRNG and fixed-tick simulation clock",
-      "objective": "Establish the pure, deterministic tick foundation in packages/sim with zero Math.random or wall-clock dependencies.",
-      "milestone": "M1",
+      "title": "Scaffold TypeScript workspace, deterministic seeded PRNG and fixed-tick clock",
+      "objective": "Initialize the root TypeScript npm workspaces monorepo and establish the pure, deterministic tick foundation in packages/sim with zero Math.random or wall-clock dependencies.",
+      "milestone": "M0",
       "difficulty": "starter",
       "goodFirstIssue": true,
       "acceptanceCriteria": [
+        "Root package.json, tsconfig.base.json, tsconfig.json, and vitest.config.ts configure strict npm workspaces so `npm run typecheck && npm test` runs cleanly.",
         "Seeded PRNG produces identical sequences across runs and Node.js processes.",
         "Fixed-tick step runner applies ordered timestamped commands and computes a stable deterministic state hash.",
         "Unit tests prove two independent replays of the same seed and command log produce byte-identical hashes."
       ],
       "scopePaths": [
+        "package.json",
+        "tsconfig.base.json",
+        "tsconfig.json",
+        "vitest.config.ts",
         "packages/sim/**",
         "packages/protocol/**"
       ],
       "testCommand": "npm run typecheck && npm test",
-      "expectedDeliverable": "Pure PRNG, fixed-tick loop, state-hash utility, and determinism unit tests.",
+      "expectedDeliverable": "TypeScript workspace scaffold, pure PRNG, fixed-tick loop, state-hash utility, and determinism unit tests.",
       "dependsOn": []
     },
     {
@@ -144,7 +150,7 @@
       "difficulty": "standard",
       "goodFirstIssue": false,
       "acceptanceCriteria": [
-        "Accepts 1-8 crew clients over WebSocket and broadcasts authoritative state snapshots/deltas.",
+        "Accepts 4-6 crew clients over WebSocket (playable down to 3 after a disconnect) and broadcasts authoritative state snapshots/deltas.",
         "Reconnecting a dropped client restores exact authoritative ship, crew, and cargo state without duplication.",
         "Rejects malformed expedition packages at startup or load time before affecting active ship state.",
         "Real localhost WebSocket integration tests pass in CI."
@@ -164,8 +170,8 @@
       "title": "Build zero-install 2D top-down canvas client with remappable controls",
       "objective": "Deliver a browser-playable 2D top-down client in packages/web showing the walkable ship, derelict, station prompts, subsystem alerts, reconnect status, and debrief.",
       "milestone": "M2",
-      "difficulty": "starter",
-      "goodFirstIssue": true,
+      "difficulty": "standard",
+      "goodFirstIssue": false,
       "acceptanceCriteria": [
         "Renders ship rooms, doors, crew positions, portable cargo, and subsystem status clearly on an HTML5 Canvas.",
         "Supports remappable keyboard controls persisted in local storage with visible in-HUD prompts.",

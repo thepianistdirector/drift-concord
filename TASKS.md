@@ -1,4 +1,6 @@
-# Drift Concord: task contracts
+# Drift Concord: task contracts (Superseded Archive)
+
+> **Superseded:** This pre-launch planning archive has been superseded by [`tanduna/quests.json`](tanduna/quests.json), [`ROADMAP.md`](ROADMAP.md), and GitHub issues labeled [`quest`](https://github.com/thepianistdirector/drift-concord/labels/quest). Start new contributions from `tanduna/quests.json` and [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 Twelve proposed work packages, with named waves and dependency order. None is completed by publishing this document. The linked Tanduna revision is the contribution authority; this repository records the maintainer's intended contract while Tanduna's structured requirement support is being updated.
 

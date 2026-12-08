@@ -1,5 +1,7 @@
 {
   "project": "drift-concord",
+  "status": "SUPERSEDED",
+  "supersededBy": "tanduna/quests.json",
   "schema": "maintainer-authored-contract-v1",
   "platformEnforcement": "Not claimed by this document; verify the current Tanduna task revision and production capabilities.",
   "tasks": [

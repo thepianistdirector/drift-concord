@@ -28,7 +28,7 @@ Domain invariants (see `.agents/skills/drift-concord-validation/SKILL.md`):
 ## Working Rules & Verification
 
 - **One task, one branch, one PR:** Keep PRs focused (~600 changed lines or fewer). Write a failing test or acceptance check first, then make the smallest change that turns it green.
-- **No heavy commands on developer laptops in automated runs:** Run full builds, typechecks, and test suites on the configured Linux runner (`t3-lab`) or GitHub Actions CI.
+- **No heavy commands on developer laptops in automated runs:** Run full builds, typechecks, and test suites on CI or a remote Linux runner.
 - **Checks:**
   - Repo & quest manifest validation: `node scripts/validate-repo.mjs`
   - Workspace checks (once scaffolded): `npm run typecheck && npm test`
