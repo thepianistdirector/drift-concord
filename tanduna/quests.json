@@ -399,7 +399,7 @@
       "expectedDeliverable": "docs/modding/expedition-format.md with a worked mini mission.",
       "acceptanceCriteria": [
         "Every field of ExpeditionManifest in packages/protocol/src/types.ts appears in the reference (listed side by side in the PR).",
-        "content/expeditions/tutorial-mini.json exists and passes node scripts/validate-repo.mjs.",
+        "content/expeditions/tutorial-mini.json exists and validateExpeditionManifest returns zero errors for it (command and output shown in the PR); node scripts/validate-repo.mjs passes.",
         "README.md and CONTRIBUTING.md link to the reference."
       ],
       "scopePaths": [
@@ -467,7 +467,7 @@
     {
       "id": "DC-Q13",
       "title": "Catch broken ship layouts before play",
-      "objective": "Modders get a clear message pointing at the exact mistake when a ship layout is broken, instead of a ship that silently breaks mid-run. The expedition checker learns to reject missing rooms, one-way doors, duplicate ids and unreachable rooms.",
+      "objective": "Modders get a clear message pointing at the exact mistake when a ship layout is broken, instead of a ship that silently breaks mid-run. The expedition checker learns five layout rules: neighbours must be existing rooms, doors must link both ways, room ids must be unique, station ids must be unique, and every room must be reachable.",
       "milestone": "M1",
       "difficulty": "starter",
       "goodFirstIssue": true,
@@ -956,7 +956,7 @@
     {
       "id": "DC-Q33",
       "title": "Send only what changed between updates",
-      "objective": "The game stays smooth on phones and slow Wi-Fi because updates carry only what changed. Compact state diffs replace sending the whole ship every tick.",
+      "objective": "The game can stay smooth on phones and slow Wi-Fi because the server will only need to send what changed. This quest builds and proves the compact state-diff codec; switching the server from full snapshots to diffs is separate work.",
       "milestone": "M2",
       "difficulty": "standard",
       "goodFirstIssue": false,
