@@ -9,6 +9,8 @@ import { hashState, replay, type TimestampedCommand } from "../src/clock.js";
 import {
   canonicalDoorId,
   createShipSystemsState,
+  MAX_BREACH_LEVEL,
+  MIN_OPERATING_POWER_MW,
   stepShipSystems,
 } from "../src/ship-systems.js";
 
@@ -205,5 +207,127 @@ describe("deterministic ship systems simulation", () => {
       expect(total(state)).toBe(before);
     }
     expect(state.oxygenReserve).toBe(createShipSystemsState(manifest).oxygenReserve);
+  });
+
+  it("ignores malformed or unknown commands exactly like an empty batch", () => {
+    const manifest = loadDerelictManifest();
+    const start = stepShipSystems(createShipSystemsState(manifest), [
+      { kind: "apply_damage", subsystem: "reactor", amount: 50 },
+    ]);
+    const junk = [
+      null,
+      42,
+      { kind: "explode" },
+      { kind: "apply_damage", subsystem: "warp-core", amount: 10 },
+      { kind: "apply_damage", subsystem: "reactor", amount: 10, roomId: "nowhere", breachAmount: 1 },
+      { kind: "apply_damage", subsystem: "reactor", amount: "10" },
+      { kind: "repair_subsystem", subsystem: "nope" },
+      { kind: "set_power", subsystem: "__proto__", megawatts: 3 },
+      { kind: "set_power", subsystem: "reactor", megawatts: 3 },
+      { kind: "set_power", subsystem: "propulsion", megawatts: "5" },
+      { kind: "set_power", subsystem: "propulsion", megawatts: Number.NaN },
+      { kind: "toggle_door", roomA: "airlock", roomB: "derelict-airlock", open: "yes" },
+      { kind: "toggle_door", roomA: "airlock", roomB: "toString", open: true },
+      { kind: "seal_breach", roomId: "constructor" },
+    ] as unknown as ShipSystemCommand[];
+    expect(() => stepShipSystems(start, junk)).not.toThrow();
+    expect(hashState(stepShipSystems(start, junk))).toBe(hashState(stepShipSystems(start, [])));
+  });
+
+  it("advances a repair by at most one tick per subsystem per tick, however many crew submit it", () => {
+    const manifest = loadDerelictManifest();
+    let state = stepShipSystems(createShipSystemsState(manifest), [
+      { kind: "apply_damage", subsystem: "reactor", amount: 55 },
+    ]);
+    const parts = state.repairParts;
+    state = stepShipSystems(state, [
+      { kind: "repair_subsystem", subsystem: "reactor" },
+      { kind: "repair_subsystem", subsystem: "reactor" },
+      { kind: "repair_subsystem", subsystem: "reactor" },
+    ]);
+    expect(state.subsystems.reactor.repairProgressTicks).toBe(1);
+    expect(state.subsystems.reactor.status).toBe("damaged");
+    expect(state.repairParts).toBe(parts);
+  });
+
+  it("keeps the derelict airlock shut while the airlock is stalled, and works it after recovery", () => {
+    const manifest = loadDerelictManifest();
+    const airlockDoor = canonicalDoorId("airlock", "derelict-airlock");
+    let state = stepShipSystems(createShipSystemsState(manifest), [
+      { kind: "set_power", subsystem: "propulsion", megawatts: 9 },
+    ]);
+    expect(state.subsystems.airlock.status).toBe("stalled");
+
+    state = stepShipSystems(state, [
+      { kind: "toggle_door", roomA: "airlock", roomB: "derelict-airlock", open: true },
+    ]);
+    expect(state.doors[airlockDoor]!.open).toBe(false);
+    expect(state.rooms.airlock!.oxygen).toBe(100);
+
+    state = stepShipSystems(state, [
+      { kind: "set_power", subsystem: "propulsion", megawatts: 3 },
+      { kind: "reset_breakers" },
+    ]);
+    expect(state.subsystems.airlock.status).toBe("nominal");
+    state = stepShipSystems(state, [
+      { kind: "toggle_door", roomA: "airlock", roomB: "derelict-airlock", open: true },
+    ]);
+    expect(state.doors[airlockDoor]!.open).toBe(true);
+  });
+
+  it("reports life-support below its operating power as offline with the power it needs", () => {
+    const manifest = loadDerelictManifest();
+    const state = stepShipSystems(createShipSystemsState(manifest), [
+      { kind: "set_power", subsystem: "life-support", megawatts: 1 },
+    ]);
+    const ls = state.subsystems["life-support"];
+    expect(ls.status).toBe("offline");
+    expect(ls.diagnosis?.code).toBe("NO_POWER");
+    expect(ls.diagnosis?.summary).toContain(`${MIN_OPERATING_POWER_MW["life-support"]} MW`);
+  });
+
+  it("keeps doors between look-alike room ids distinct and accepts any room id", () => {
+    const base = loadDerelictManifest();
+    const room = (id: string, neighbors: string[]) => ({
+      id,
+      name: id,
+      zone: "ship" as const,
+      initialOxygen: 100,
+      stations: [],
+      neighbors,
+    });
+    const manifest = {
+      ...base,
+      ship: {
+        ...base.ship,
+        rooms: [
+          room("a", ["b::c", "__proto__"]),
+          room("b::c", ["a"]),
+          room("a::b", ["c"]),
+          room("c", ["a::b"]),
+          room("__proto__", ["a"]),
+        ],
+      },
+    };
+    let state = createShipSystemsState(manifest);
+    expect(Object.keys(state.doors)).toHaveLength(3);
+    expect(Object.keys(state.rooms)).toContain("__proto__");
+
+    state = stepShipSystems(state, [{ kind: "toggle_door", roomA: "a", roomB: "b::c", open: false }]);
+    expect(state.doors[canonicalDoorId("a", "b::c")]!.open).toBe(false);
+    expect(state.doors[canonicalDoorId("a::b", "c")]!.open).toBe(true);
+    expect(Object.keys(state.rooms)).toContain("__proto__");
+  });
+
+  it("bounds breach level so huge finite inputs never produce non-finite state", () => {
+    const manifest = loadDerelictManifest();
+    let state = createShipSystemsState(manifest);
+    for (let i = 0; i < 2; i++) {
+      state = stepShipSystems(state, [
+        { kind: "apply_damage", subsystem: "airlock", amount: 0, roomId: "bridge", breachAmount: 1e308 },
+      ]);
+    }
+    expect(state.rooms.bridge!.breachLevel).toBe(MAX_BREACH_LEVEL);
+    expect(() => hashState(state)).not.toThrow();
   });
 });

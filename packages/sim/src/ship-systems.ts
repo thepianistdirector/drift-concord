@@ -18,9 +18,40 @@ const REPAIR_INTEGRITY_RESTORE = 50;
 const LIFE_SUPPORT_MIN_POWER_MW = 2;
 const BREACH_OXYGEN_DRAIN_PER_LEVEL = 6;
 const VENT_TRANSFER_DIVISOR = 4;
+/** Highest breach level a room can reach; keeps state finite whatever the inputs. */
+export const MAX_BREACH_LEVEL = 10;
 
+/** Minimum MW each powered subsystem needs to operate. */
+export const MIN_OPERATING_POWER_MW: Readonly<Record<PoweredSubsystemId, number>> = {
+  propulsion: 1,
+  "life-support": LIFE_SUPPORT_MIN_POWER_MW,
+  airlock: 1,
+  "cargo-clamp": 1,
+};
+
+const SUBSYSTEM_ID_SET: ReadonlySet<string> = new Set(SUBSYSTEM_IDS);
+const POWERED_SUBSYSTEM_ID_SET: ReadonlySet<string> = new Set(POWERED_SUBSYSTEM_IDS);
+
+function isSubsystemId(value: unknown): value is SubsystemId {
+  return typeof value === "string" && SUBSYSTEM_ID_SET.has(value);
+}
+
+function isPoweredSubsystemId(value: unknown): value is PoweredSubsystemId {
+  return typeof value === "string" && POWERED_SUBSYSTEM_ID_SET.has(value);
+}
+
+function hasOwnKey(record: object, key: unknown): boolean {
+  return typeof key === "string" && Object.prototype.hasOwnProperty.call(record, key);
+}
+
+/** Prototype-free record, so ids such as "__proto__" or "constructor" are plain keys. */
+function emptyRecord<T>(): Record<string, T> {
+  return Object.create(null) as Record<string, T>;
+}
+
+/** Unambiguous id for the door between two rooms, independent of argument order. */
 export function canonicalDoorId(roomA: string, roomB: string): string {
-  return roomA < roomB ? `${roomA}::${roomB}` : `${roomB}::${roomA}`;
+  return JSON.stringify(roomA < roomB ? [roomA, roomB] : [roomB, roomA]);
 }
 
 export interface ShipSystemsInitOptions {
@@ -31,8 +62,8 @@ export function createShipSystemsState(
   manifest: ExpeditionManifest,
   options: ShipSystemsInitOptions = {},
 ): ShipSystemsState {
-  const rooms: Record<string, RoomAtmosphere> = {};
-  const doors: Record<string, DoorState> = {};
+  const rooms = emptyRecord<RoomAtmosphere>();
+  const doors = emptyRecord<DoorState>();
 
   for (const room of manifest.ship.rooms) {
     rooms[room.id] = {
@@ -43,7 +74,7 @@ export function createShipSystemsState(
     };
     for (const neighbor of room.neighbors) {
       const id = canonicalDoorId(room.id, neighbor);
-      if (!doors[id]) {
+      if (!hasOwnKey(doors, id)) {
         const [a, b] = room.id < neighbor ? [room.id, neighbor] : [neighbor, room.id];
         const crossesZone =
           manifest.ship.rooms.find((r) => r.id === neighbor)?.zone !== room.zone;
@@ -185,11 +216,15 @@ function recomputeDerivedState(state: ShipSystemsState): ShipSystemsState {
           `Reactor breakers tripped (${totalMw} MW requested vs ${effectiveReactorOutputMw} MW available); shed load and reset breakers.`,
         ),
       };
-    } else if (allocated <= 0) {
+    } else if (allocated < MIN_OPERATING_POWER_MW[id]) {
       nextSubsystems[id] = {
         ...current,
         status: "offline",
-        diagnosis: makeDiagnosis(id, "NO_POWER", `${id} has 0 MW allocated.`),
+        diagnosis: makeDiagnosis(
+          id,
+          "NO_POWER",
+          `${id} needs at least ${MIN_OPERATING_POWER_MW[id]} MW to operate; ${allocated} MW allocated.`,
+        ),
       };
     } else {
       nextSubsystems[id] = {
@@ -233,33 +268,43 @@ export function stepShipSystems(
     airlock: { ...state.subsystems.airlock },
     "cargo-clamp": { ...state.subsystems["cargo-clamp"] },
   };
-  const rooms: Record<string, RoomAtmosphere> = {};
+  const rooms = emptyRecord<RoomAtmosphere>();
   for (const [id, room] of Object.entries(state.rooms)) {
     rooms[id] = { ...room };
   }
-  const doors: Record<string, DoorState> = {};
+  const doors = emptyRecord<DoorState>();
   for (const [id, door] of Object.entries(state.doors)) {
     doors[id] = { ...door };
   }
+  // Repairs advance at most one tick of progress per subsystem per simulation tick,
+  // however many crew members submit a repair command.
+  const repairedThisTick = new Set<SubsystemId>();
+  // Cross-zone doors are worked by the airlock; it actuates only if it was operating at
+  // the start of this tick and is not damaged now.
+  const airlockOperational = () =>
+    state.subsystems.airlock.status === "nominal" &&
+    subsystems.airlock.integrity >= DAMAGE_THRESHOLD;
 
-  for (const cmd of commands) {
+  // Commands arrive from untrusted clients: anything malformed is ignored, so it leaves
+  // the same result as an empty command at that tick.
+  for (const cmd of commands as readonly unknown[]) {
+    if (!isValidCommand(cmd, rooms)) continue;
     switch (cmd.kind) {
       case "set_power": {
-        if (!Number.isFinite(cmd.megawatts)) break;
         const clamped = Math.max(0, Math.min(state.nominalReactorOutputMw, Math.floor(cmd.megawatts)));
         powerAllocationMw[cmd.subsystem] = clamped;
         break;
       }
       case "toggle_door": {
         const doorId = canonicalDoorId(cmd.roomA, cmd.roomB);
-        const existing = doors[doorId];
-        if (existing) {
-          doors[doorId] = { ...existing, open: cmd.open };
-        }
+        if (!hasOwnKey(doors, doorId)) break;
+        const existing = doors[doorId]!;
+        const crossesZone = rooms[existing.roomA]!.zone !== rooms[existing.roomB]!.zone;
+        if (crossesZone && !airlockOperational()) break;
+        doors[doorId] = { ...existing, open: cmd.open };
         break;
       }
       case "apply_damage": {
-        if (!Number.isFinite(cmd.amount)) break;
         const sub = subsystems[cmd.subsystem];
         const dmg = Math.max(0, Math.floor(cmd.amount));
         subsystems[cmd.subsystem] = {
@@ -267,17 +312,12 @@ export function stepShipSystems(
           integrity: Math.max(0, sub.integrity - dmg),
           repairProgressTicks: 0,
         };
-        if (
-          cmd.roomId &&
-          rooms[cmd.roomId] &&
-          cmd.breachAmount !== undefined &&
-          Number.isFinite(cmd.breachAmount) &&
-          cmd.breachAmount > 0
-        ) {
+        if (cmd.roomId !== undefined && cmd.breachAmount !== undefined && cmd.breachAmount > 0) {
           const room = rooms[cmd.roomId]!;
+          const added = Math.min(MAX_BREACH_LEVEL, Math.floor(cmd.breachAmount));
           rooms[cmd.roomId] = {
             ...room,
-            breachLevel: room.breachLevel + Math.floor(cmd.breachAmount),
+            breachLevel: Math.min(MAX_BREACH_LEVEL, room.breachLevel + added),
           };
         }
         break;
@@ -295,6 +335,8 @@ export function stepShipSystems(
       case "repair_subsystem": {
         const sub = subsystems[cmd.subsystem];
         if (sub.integrity >= DAMAGE_THRESHOLD) break;
+        if (repairedThisTick.has(cmd.subsystem)) break;
+        repairedThisTick.add(cmd.subsystem);
         if (repairParts < 1) {
           subsystems[cmd.subsystem] = {
             ...sub,
@@ -328,8 +370,8 @@ export function stepShipSystems(
         break;
       }
       case "seal_breach": {
-        const room = rooms[cmd.roomId];
-        if (room && room.breachLevel > 0 && repairParts >= 1) {
+        const room = rooms[cmd.roomId]!;
+        if (room.breachLevel > 0 && repairParts >= 1) {
           repairParts -= 1;
           rooms[cmd.roomId] = { ...room, breachLevel: 0 };
         }
@@ -352,7 +394,7 @@ export function stepShipSystems(
   });
 
   // Deterministic atmosphere step: breaches drain O2, open doors equalize, powered life-support replenishes from reserve.
-  const nextRooms: Record<string, RoomAtmosphere> = {};
+  const nextRooms = emptyRecord<RoomAtmosphere>();
   for (const [id, room] of Object.entries(next.rooms)) {
     const drain = room.breachLevel * BREACH_OXYGEN_DRAIN_PER_LEVEL;
     nextRooms[id] = {
@@ -376,9 +418,8 @@ export function stepShipSystems(
     }
   }
 
-  const lifeSupportActive =
-    next.subsystems["life-support"].status === "nominal" &&
-    next.powerAllocationMw["life-support"] >= LIFE_SUPPORT_MIN_POWER_MW;
+  // Nominal status already requires the minimum operating power.
+  const lifeSupportActive = next.subsystems["life-support"].status === "nominal";
 
   if (lifeSupportActive && oxygenReserve > 0) {
     const sortedRoomIds = Object.keys(nextRooms).sort();
@@ -399,4 +440,38 @@ export function stepShipSystems(
   };
 
   return next;
+}
+
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
+function isValidCommand(
+  cmd: unknown,
+  rooms: Readonly<Record<string, RoomAtmosphere>>,
+): cmd is ShipSystemCommand {
+  if (typeof cmd !== "object" || cmd === null) return false;
+  const c = cmd as Record<string, unknown>;
+  switch (c.kind) {
+    case "set_power":
+      return isPoweredSubsystemId(c.subsystem) && isFiniteNumber(c.megawatts);
+    case "toggle_door":
+      return hasOwnKey(rooms, c.roomA) && hasOwnKey(rooms, c.roomB) && typeof c.open === "boolean";
+    case "apply_damage": {
+      if (!isSubsystemId(c.subsystem) || !isFiniteNumber(c.amount)) return false;
+      const hasRoom = c.roomId !== undefined;
+      const hasBreach = c.breachAmount !== undefined;
+      if (hasRoom && !hasOwnKey(rooms, c.roomId)) return false;
+      if (hasBreach && (!hasRoom || !isFiniteNumber(c.breachAmount))) return false;
+      return true;
+    }
+    case "reset_breakers":
+      return true;
+    case "repair_subsystem":
+      return isSubsystemId(c.subsystem);
+    case "seal_breach":
+      return hasOwnKey(rooms, c.roomId);
+    default:
+      return false;
+  }
 }
