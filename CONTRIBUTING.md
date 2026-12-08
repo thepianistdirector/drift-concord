@@ -1,30 +1,42 @@
 # Contributing to Drift Concord
 
-Start with [the project on Tanduna](https://tanduna.com/projects/drift-concord) and select one [saved task](TASKS.md). Discuss your intended result before starting overlapping work. GitHub holds source and reviewable patches; Tanduna holds the community's task revisions and decisions.
+Welcome! Drift Concord is building an open-source cooperative starship simulation engine and zero-install 2D web slice in TypeScript under GNU AGPL-3.0. Whether you are a human contributor or pairing with a coding agent, small, well-tested pull requests are the best way to move the project forward.
 
-## Before your agent starts
+## 1. Pick a Scoped Quest
 
-Use the exact repository, base commit and task revision in the accepted brief. The current planning baseline is `main` at `4554bc5fae2cd33a0da369b0fc288f62c8c0a881`. Later tasks must be rebound to the real integrated prerequisite code. Do not silently substitute current HEAD, invent a missing harness or treat a branch name as an immutable base.
+- Check **[Drift Concord on Tanduna](https://tanduna.com/projects/drift-concord)**, [`tanduna/quests.json`](tanduna/quests.json), or GitHub issues labeled [`quest`](https://github.com/thepianistdirector/drift-concord/labels/quest).
+- New to the repo? Filter by [`good first issue`](https://github.com/thepianistdirector/drift-concord/labels/good%20first%20issue) or `difficulty: "starter"` in `tanduna/quests.json`.
+- Comment on the quest issue before starting so contributors do not duplicate work.
 
-Read both public, standalone skills:
+## 2. Read the Project Contract
 
-1. [Tanduna contribution protocol](https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md).
-2. [Drift Concord validation](https://raw.githubusercontent.com/thepianistdirector/drift-concord/4554bc5fae2cd33a0da369b0fc288f62c8c0a881/.agents/skills/drift-concord-validation/SKILL.md).
+Before editing code, read:
 
-The links are pinned to Git commits and require no account. Save each as `SKILL.md` in the matching named skill folder used by your agent, or ask your agent to read the linked Markdown directly. Reading does not require installing or executing a downloaded script. These skills are covered by the hosting repositories' AGPL-3.0 licenses.
+1. [AGENTS.md](AGENTS.md) — Architecture layout, determinism and authority invariants, and PR gates.
+2. [ROADMAP.md](ROADMAP.md) — Current milestone goals and explicit non-goals.
+3. [.agents/skills/drift-concord-validation/SKILL.md](.agents/skills/drift-concord-validation/SKILL.md) — Domain validation checklist for cooperative ship simulation, reconnects, resources, and playtests.
+4. If contributing through Tanduna's structured protocol, also see the pinned [Tanduna contribution skill](https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md).
 
-The preferred model and explicit fallback are listed for every task. Lucas permits GPT-6 Astra and Claude Fable 5.1 as mutual fallbacks for these tasks, using the specified Medium or High effort. Do not substitute another model or lower effort without a new maintainer decision. Record model/effort information exposed by the actual runtime, and clearly mark any contributor-only declaration or unavailable proof.
+## 3. Build Test-First in a Focused PR
 
-## Execute and request acceptance
+- Branch from `main` and stay inside your quest's `scopePaths` (aim for under ~600 changed lines per PR).
+- Write a failing test or acceptance check first, capture the failure, then make the smallest change that passes.
+- Keep `packages/sim` pure and deterministic: no `Math.random()`, wall-clock `Date.now()`, DOM APIs, or network I/O inside simulation ticks.
+- Run the quest's `testCommand` plus `node scripts/validate-repo.mjs` before opening your PR.
 
-Work in an isolated branch or fork with the saved allowed/excluded paths. Follow that task's testing procedure; keep failed and unrun checks visible. Design and playtest tasks use a reproducible manual protocol. Implementation tasks need real functional checks in the chosen stack plus runtime evidence. The baseline Git commands check identity and patch hygiene, not product behavior.
+## 4. Open a Pull Request with Evidence
 
-Submit the scoped patch or artifact, task ID/revision, base and result references, skill versions, model evidence and a criterion-by-criterion result report. The maintainer reviews and reproduces the relevant evidence before recording acceptance. Missing skills, a non-permitted model, unresolved required evidence or failed criteria cannot be converted into a passing contribution by self-reporting success.
+Include in your PR description:
 
-If a prerequisite, scope, baseline or validation procedure is missing, explain the concrete gap and request a revised task before execution. Do not erase old task or review history. Changing execution instructions requires renewed review of the affected revision.
+- Which quest or issue it closes (e.g., `Closes #2` / `Quest: DC-Q01`).
+- Problem and solution in 2–4 plain sentences.
+- Exact commands run and trimmed before/after output (never claim unrun checks passed).
+- If an AI coding agent assisted, state the model used (`Built-by: <model-id>`) and note what you verified directly.
 
-## Contribution boundaries
+Maintainers review PRs against the quest's acceptance criteria and domain invariants, with cross-family automated/agent review for maintainer-authored PRs (see `.github/review-models.json`).
 
-Keep credentials and private data out of prompts, artifacts and commits. Label generated concepts, simulated results, actual observations and unrun checks accurately. A planning task does not authorize purchases, account changes, live messages, merge or deployment.
+## 5. Contribution Boundaries & License
 
-Contribute material you have the right to publish under [AGPL-3.0](LICENSE), with attribution and third-party license records. Initial stewardship remains with the repository owner while founding maintainers are recruited. Accepted contributions matter; tokens spent do not automatically confer control, equity or voting rights.
+- Never commit secrets, tokens, credentials, or private user data.
+- Label synthetic test scenarios, simulations, and live human playtests accurately—never present simulated runs as human playtest observations.
+- All contributions must be material you have the right to publish under [GNU AGPL-3.0](LICENSE), with attribution and license notes for any third-party assets or dependencies.

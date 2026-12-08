@@ -1,0 +1,152 @@
+name: review-bound
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  issue_comment:
+    types: [created, edited, deleted]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+  statuses: write
+
+jobs:
+  verify:
+    name: review-bound
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' || github.event.issue.pull_request
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Evaluate cross-family review-bound verdicts
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { execFileSync } = require('node:child_process');
+            const { owner, repo } = context.repo;
+            const prNumber = context.eventName === 'pull_request'
+              ? context.payload.pull_request.number
+              : context.payload.issue.number;
+
+            const { data: pr } = await github.rest.pulls.get({
+              owner,
+              repo,
+              pull_number: prNumber,
+            });
+
+            if (pr.state !== 'open') {
+              core.info(`PR #${prNumber} is ${pr.state}; skipping review-bound evaluation.`);
+              return;
+            }
+
+            const headSha = pr.head.sha;
+            const baseRef = pr.base.ref;
+
+            async function setStatus(state, description) {
+              await github.rest.repos.createCommitStatus({
+                owner,
+                repo,
+                sha: headSha,
+                state,
+                context: 'review-bound',
+                description: description.slice(0, 140),
+              });
+            }
+
+            // Read model allowlist strictly from base branch so PRs cannot edit their own allowlist.
+            let allowlistRaw = null;
+            try {
+              allowlistRaw = execFileSync('git', ['show', `origin/${baseRef}:.github/review-models.json`], {
+                encoding: 'utf8',
+                stdio: ['ignore', 'pipe', 'ignore'],
+              });
+            } catch {
+              await setStatus('success', 'Bootstrap PR: allowlist not yet on base branch');
+              core.notice('.github/review-models.json is not yet on base branch; enforce cross-family review manually for this bootstrap PR.');
+              return;
+            }
+
+            const allowlist = JSON.parse(allowlistRaw);
+            const builtByMatch = (pr.body || '').match(/^Built-by:\s*(\S+)/m);
+            if (!builtByMatch) {
+              const msg = 'Missing Built-by: <model-id> line in PR description';
+              await setStatus('failure', msg);
+              core.setFailed(msg);
+              return;
+            }
+            const authorModel = builtByMatch[1];
+            const authorFamily = allowlist[authorModel];
+            if (!authorFamily) {
+              const msg = `Author model ${authorModel} not in base .github/review-models.json`;
+              await setStatus('failure', msg);
+              core.setFailed(msg);
+              return;
+            }
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: prNumber,
+              per_page: 100,
+            });
+
+            const approvedFamilies = new Map();
+            const errors = [];
+
+            for (const c of comments) {
+              if (!c.body || !c.body.trimStart().startsWith('<!-- review-bound v1 -->')) continue;
+              if (c.user?.login !== owner) continue;
+              const jsonMatch = c.body.match(/```json\s*([\s\S]*?)```/);
+              if (!jsonMatch) {
+                errors.push(`Comment ${c.id}: missing json block`);
+                continue;
+              }
+              let rec;
+              try {
+                rec = JSON.parse(jsonMatch[1]);
+              } catch (e) {
+                errors.push(`Comment ${c.id}: invalid JSON (${e.message})`);
+                continue;
+              }
+              if (rec.head_sha !== headSha) continue;
+              if (typeof rec.round !== 'number' || rec.round < 1) {
+                errors.push(`Comment ${c.id}: invalid round`);
+                continue;
+              }
+              if (rec.author_model !== authorModel) {
+                errors.push(`Comment ${c.id}: author_model ${rec.author_model} != Built-by ${authorModel}`);
+                continue;
+              }
+              const reviewerFamily = allowlist[rec.reviewer_model];
+              if (!reviewerFamily) {
+                errors.push(`Comment ${c.id}: reviewer_model ${rec.reviewer_model} not allowlisted`);
+                continue;
+              }
+              if (reviewerFamily === authorFamily) {
+                errors.push(`Comment ${c.id}: reviewer family ${reviewerFamily} matches author family`);
+                continue;
+              }
+              if (rec.verdict === 'APPROVE') {
+                approvedFamilies.set(reviewerFamily, rec.reviewer_model);
+              } else {
+                approvedFamilies.delete(reviewerFamily);
+              }
+            }
+
+            if (approvedFamilies.size < 2) {
+              const have = [...approvedFamilies.entries()].map(([f, m]) => `${f}(${m})`).join(', ') || 'none';
+              const msg = `Need 2 distinct cross-family APPROVEs for ${headSha.slice(0, 7)}; found: ${have}`;
+              await setStatus('failure', msg);
+              if (errors.length) core.warning(errors.join('; '));
+              core.setFailed(msg);
+              return;
+            }
+
+            const summary = `Approved by ${[...approvedFamilies.values()].join(' & ')}`;
+            await setStatus('success', summary);
+            core.info(summary);

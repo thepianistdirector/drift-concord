@@ -1,49 +1,70 @@
-# Drift Concord roadmap
+# Drift Concord Roadmap
 
-This is a public planning repository. There is no product implementation or playable build yet. The image is an AI-generated vision reference, not a screenshot. All waves and tasks are proposed; no completed work, community approval or funding is implied.
+## 12-Month North Star
 
-The order reflects dependencies, not calendar commitments. Each wave advances only when its stated outcome is demonstrated and a maintainer accepts the next scope. Capacity targets are hypotheses to test.
+Build the **open-source reference for cooperative starship simulation**: a clean, deterministic simulation engine and an inspectable expedition format that communities can extend, mod, and self-host — prioritizing sound architecture, testability, and modding ergonomics over raw content volume.
 
-## W1 — Every seat matters
+## v0.1 Proof Target
 
-Prove the crew loop with one expedition.
+Deliver a **zero-install 2D top-down TypeScript web slice** backed by a deterministic authoritative server that proves the core cooperative loop:
 
-- **W1-T1: Script the derelict expedition.** Define preparation, discovery, salvage, a recoverable failure and the return home.
-- **W1-T2: Prototype physical crew interactions.** Test piloting, power rerouting and handling salvage with minimal presentation.
+- **1 walkable ship** with explicit subsystems (power grid, propulsion, oxygen, airlock/doors, hull damage & bounded repair).
+- **1 derelict destination** with salvage and hazard tradeoffs.
+- **4 meaningful crew roles** (Pilot, Engineer, Field Explorer, Quartermaster/Cargo) with consequential decisions and documented fallback routes when one player disconnects.
+- **1 complete 15–20 minute salvage expedition** from embarkation through recoverable crisis to return and post-run debrief (measuring role decisions and idle time).
 
-## W2 — One ship that behaves consistently
+## Explicit Non-Goals (Next 6–12 Months)
 
-Build the bounded systems needed by that mission.
+- No monetization, paid advantages, or token mechanics.
+- No massive procedural galaxy or seamless planetary landings.
+- No complex 3D art pipeline (2D top-down clarity comes first).
+- **Kept in near-term scope:** inspectable expedition authoring/editor tooling (M3) and single-command community hosting (M4).
 
-- **W2-T1: Implement the ship systems model.** Connect power, propulsion, doors and damage through explicit state and limits.
-- **W2-T2: Implement shared movement and objects.** Synchronize players and portable cargo in and around one moving ship.
+---
 
-## W3 — Bring the crew home
+## Milestones
 
-Deliver the first complete cooperative run.
+Milestones advance only when their observable outcomes are proven with reproducible tests or playtest artifacts. They map directly to the original wave plan (`W1`–`W6`).
 
-- **W3-T1: Build the derelict and salvage objective.** Author one readable destination with meaningful navigation and cargo choices.
-- **W3-T2: Run first-crew playtests.** Observe complete expeditions by groups unfamiliar with the design.
+### M0 — Every Seat Matters (`W1`)
+*Prove the expedition design and establish the TypeScript simulation foundation.*
+- **Observable outcomes:**
+  - Canonical derelict expedition script (`docs/expeditions/derelict-01.md` + `content/expeditions/derelict-01.json`) defines preparation, discovery, salvage, recoverable failure, return, 4-role decisions, and 1-disconnect completion routes.
+  - Strict expedition package JSON schema rejects malformed manifests in automated tests.
+  - TypeScript monorepo (`packages/protocol`, `packages/sim`, `packages/server`, `packages/web`) compiles cleanly in CI with a deterministic seeded PRNG and fixed-tick clock.
 
-## W4 — Ships and stories persist
+### M1 — One Ship That Behaves Consistently (`W2`)
+*Build the deterministic simulation model for ship systems, movement, and cargo.*
+- **Observable outcomes:**
+  - Power routing, propulsion, oxygen, doors, hull damage, and bounded repair run deterministically; recorded command logs replay to identical state hashes.
+  - Broken subsystems expose visible diagnoses and bounded recovery paths without silently regenerating resources.
+  - Walkable ship/derelict rooms, stations, and portable salvage cargo maintain ownership invariants across concurrent grabs, boarding, and player disconnects.
 
-Add identity without turning play into compulsory upkeep.
+### M2 — Bring the Crew Home (`W3`, v0.1 Release)
+*Deliver the first playable, zero-install cooperative expedition.*
+- **Observable outcomes:**
+  - Authoritative WebSocket server runs the full expedition state machine (prep -> transit -> salvage -> crisis -> return -> debrief) and rehydrates reconnecting players without duplicating or losing cargo.
+  - 2D top-down browser client supports remappable controls, clear role feedback, and a debrief screen reporting decisions per role and downtime.
+  - First-crew playtest report (4–6 players) documents real session length, role downtime, onboarding friction, and prioritized fixes.
 
-- **W4-T1: Persist the ship and expedition journal.** Save configuration, cargo and completed expedition events with recoverable migrations.
-- **W4-T2: Build the expedition authoring kit.** Describe locations, hazards, objectives and outcomes as inspectable mission packages.
+### M3 — Ships, Stories & Mission Authoring (`W4`)
+*Make the engine genuinely moddable and preserve crew history.*
+- **Observable outcomes:**
+  - Ship configuration, cargo, and expedition journals persist across server restarts with versioned schema migrations and privacy-safe export.
+  - Expedition authoring kit & CLI let a contributor author and validate a second expedition package without modifying `packages/sim`.
 
-## W5 — An open fleet of communities
+### M4 — An Open Fleet of Communities (`W5`)
+*Make self-hosting straightforward and safe for independent operators.*
+- **Observable outcomes:**
+  - Community hosting bundle (container/CLI setup, role permissions, structured logs, moderation controls, and recovery runbook) verified by a second operator.
+  - Explicit sector-handoff prototype proves that an interrupted server transfer leaves ship and cargo owned in exactly one recoverable location.
 
-Let independent operators host useful destinations.
+### M5 — A Reference Worth Returning To (`W6`)
+*Validate mission variety, performance ceilings, and host ergonomics.*
+- **Observable outcomes:**
+  - Varied expedition pack (exploration, rescue, engineering) where each mission changes core crew decisions rather than only scenery.
+  - Published benchmark report naming hardware, network conditions, supported crew counts, and host maintenance workload.
 
-- **W5-T1: Package community hosting and moderation.** Deliver host setup, access control, logs and a documented recovery procedure.
-- **W5-T2: Prototype explicit sector handoff.** Design and test ownership transfer between two cooperating sector servers.
+---
 
-## W6 — A game worth returning to
-
-Validate variety, performance and host workload.
-
-- **W6-T1: Build a varied expedition pilot.** Add a bounded set of exploration, rescue and engineering missions using the kit.
-- **W6-T2: Publish performance and operations findings.** Measure client performance, supported crew sizes, restoration and content moderation effort.
-
-See [TASKS.md](TASKS.md) for observable acceptance criteria.
+See [`tanduna/quests.json`](tanduna/quests.json) and GitHub issues labeled `quest` for scoped tasks ready to claim now.
