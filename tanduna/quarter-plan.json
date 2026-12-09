@@ -1,8 +1,9 @@
 {
-  "note": "Target 6-wave grouping for Q1 (Dec 8, 2026 - Mar 1, 2027). DC-Q05 to DC-Q08 are published in Tanduna plan tpub_9c1a3973e278b3a251cbfee1c40e4599; the other 51 quests are published in tpub_96200d5d12ad2a0e2609751c8876681d. Apply this grouping with Tanduna's re-plan when it ships.",
+  "note": "Six two-week waves for Q1 (Dec 8, 2026 - Mar 1, 2027), listing the 35 open quests. On 2026-12-09 the quality re-plan (tpub_b5943732c42559632231ddb7807993aa) replaced 39 smaller quests with 19 bigger ones (DC-Q60 to DC-Q78); the 16 kept quests stay in their original plans (DC-Q05 to DC-Q08 in tpub_9c1a3973e278b3a251cbfee1c40e4599, the other 12 in tpub_96200d5d12ad2a0e2609751c8876681d). Replaced quests are listed in tanduna/quests.json with replacedBy.",
   "publishedPlans": [
     "tpub_9c1a3973e278b3a251cbfee1c40e4599",
-    "tpub_96200d5d12ad2a0e2609751c8876681d"
+    "tpub_96200d5d12ad2a0e2609751c8876681d",
+    "tpub_b5943732c42559632231ddb7807993aa"
   ],
   "waves": [
     {
@@ -11,14 +12,9 @@
       "outcome": "The simulator knows where every crew member and crate is, and a broken ship layout is caught before anyone plays it.",
       "quests": [
         "DC-Q05",
-        "DC-Q13",
-        "DC-Q14",
-        "DC-Q15",
-        "DC-Q16",
-        "DC-Q17",
         "DC-Q18",
-        "DC-Q09",
-        "DC-Q56"
+        "DC-Q60",
+        "DC-Q61"
       ]
     },
     {
@@ -27,14 +23,9 @@
       "outcome": "A complete expedition runs from departure to debrief on one command line and replays to exactly the same result.",
       "quests": [
         "DC-Q06",
-        "DC-Q19",
-        "DC-Q20",
-        "DC-Q21",
-        "DC-Q22",
         "DC-Q23",
-        "DC-Q24",
-        "DC-Q25",
-        "DC-Q57"
+        "DC-Q62",
+        "DC-Q63"
       ]
     },
     {
@@ -46,10 +37,8 @@
         "DC-Q27",
         "DC-Q28",
         "DC-Q29",
-        "DC-Q30",
-        "DC-Q31",
-        "DC-Q32",
-        "DC-Q10"
+        "DC-Q65",
+        "DC-Q66"
       ]
     },
     {
@@ -58,14 +47,9 @@
       "outcome": "Up to six people join one ship with a short code, drop out and come back without anything lost or duplicated.",
       "quests": [
         "DC-Q07",
-        "DC-Q33",
-        "DC-Q34",
-        "DC-Q35",
-        "DC-Q36",
-        "DC-Q37",
-        "DC-Q38",
-        "DC-Q11",
-        "DC-Q58"
+        "DC-Q64",
+        "DC-Q67",
+        "DC-Q70"
       ]
     },
     {
@@ -74,14 +58,13 @@
       "outcome": "A player opens a link, joins a crew by code, works their own station and can watch a finished run again.",
       "quests": [
         "DC-Q08",
-        "DC-Q39",
-        "DC-Q40",
         "DC-Q41",
         "DC-Q42",
         "DC-Q43",
-        "DC-Q44",
-        "DC-Q12",
-        "DC-Q59"
+        "DC-Q68",
+        "DC-Q69",
+        "DC-Q71",
+        "DC-Q72"
       ]
     },
     {
@@ -90,16 +73,14 @@
       "outcome": "A newcomer learns their role in two minutes and plays by keyboard alone; four to six friends play a full run on one hosted link, and v0.1 is ready to tag.",
       "quests": [
         "DC-Q45",
-        "DC-Q46",
         "DC-Q47",
-        "DC-Q48",
-        "DC-Q49",
-        "DC-Q50",
         "DC-Q51",
-        "DC-Q52",
-        "DC-Q53",
-        "DC-Q54",
-        "DC-Q55"
+        "DC-Q73",
+        "DC-Q74",
+        "DC-Q75",
+        "DC-Q76",
+        "DC-Q77",
+        "DC-Q78"
       ]
     }
   ]

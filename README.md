@@ -41,7 +41,7 @@ npm test
 
 ## How to help today
 
-1. Pick an open quest on [Tanduna](https://tanduna.com/projects/drift-concord/roadmap) or in [`tanduna/quests.json`](tanduna/quests.json). Quests marked "good first issue" are small and self-contained, for example DC-Q13 (catch broken ship layouts) or DC-Q56 (a tiny training ship).
+1. Pick an open quest on [Tanduna](https://tanduna.com/projects/drift-concord/roadmap) or in [`tanduna/quests.json`](tanduna/quests.json). Small quests (size S) are self-contained, for example DC-Q28 (the Field Explorer scans rooms before going in) or DC-Q51 (one command to host a game night).
 2. Read [AGENTS.md](AGENTS.md) for the engine rules (determinism, an authoritative server, safe mods) and [CONTRIBUTING.md](CONTRIBUTING.md) for the pull request workflow.
 3. Work in one focused branch and pull request, write a failing test first, run the quest's test command, and put the evidence in your PR description.
 
