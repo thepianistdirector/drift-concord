@@ -8,6 +8,7 @@
 - **Tanduna:** two published plans together hold all 55 open quests:
   - `tpub_9c1a3973e278b3a251cbfee1c40e4599` holds `DC-Q05` to `DC-Q08`;
   - `tpub_96200d5d12ad2a0e2609751c8876681d` holds the other 51, in six named waves.
+  - The two earlier submissions whose reviews requested changes (`tpub_75661f581c8d15e3ec618930d57d4b6b`, `tpub_9f27c12c3084f0d2d783b505d8b2f1da`) were withdrawn on 2026-12-09; their polls are cancelled and their duplicate tasks are closed.
 
   The long-term roadmap (`tanduna/roadmap.json`) is saved on the project page (PR #20). The four concept images in `docs/assets/tanduna/` are on the page at full resolution, uploaded from this repository by URL; their Tanduna ids are in `images.json`.
 - **Agent work paused (owner scope rule, 2026-12-08):** the director stops after the roadmap and quarter sync. Contributors can pick up any open quest.
