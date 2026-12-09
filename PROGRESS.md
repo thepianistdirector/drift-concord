@@ -9,7 +9,7 @@
   - `tpub_9c1a3973e278b3a251cbfee1c40e4599` holds `DC-Q05` to `DC-Q08`;
   - `tpub_96200d5d12ad2a0e2609751c8876681d` holds the other 51, in six named waves.
 
-  The roadmap (`tanduna/roadmap.json`) waits for Tanduna's `update_roadmap` tool.
+  The long-term roadmap (`tanduna/roadmap.json`) is saved on the project page (PR #20). The four concept images in `docs/assets/tanduna/` are on the page at full resolution, uploaded from this repository by URL; their Tanduna ids are in `images.json`.
 - **Agent work paused (owner scope rule, 2026-12-08):** the director stops after the roadmap and quarter sync. Contributors can pick up any open quest.
 
 ## Next Quests for Contributors (Wave 1)
@@ -24,3 +24,6 @@
 - **PR #2 (`da4418c`):** Contributor-ready docs (`AGENTS.md`, `ROADMAP.md`, `README.md`, `CONTRIBUTING.md`, `PROGRESS.md`, `BLOCKERS.md`), Q1–Q4 vision and roadmap, 12 Tanduna quests, repo validator, and `ubuntu-latest` CI plus `review-bound` workflows.
 - **PR #15 (`f981c86`):** M0 foundation (`DC-Q01`–`DC-Q03`): TypeScript npm workspaces (`@drift-concord/protocol`, `@drift-concord/sim`), Mulberry32 PRNG, `replay()` and UTF-8 64-bit FNV-1a state hashing with golden tests, the `derelict-01` expedition script and JSON manifest, and a structured-error manifest validator.
 - **PR #16 (`fff57ab`):** `DC-Q04` ship systems: power grid with breaker trips, propulsion, room oxygen with breaches, door equalization and a finite life-support reserve, machine-readable diagnoses, repairs bounded by ticks and parts, validation of untrusted commands, and replay tests. Reviewed by GPT-6.2 Astra only while Gemini 4 Neon was out of quota (see `BLOCKERS.md`).
+- **PR #17, #18 (`6a2cc63`, `05bc529`):** progress, blockers and README status synced with the Tanduna project page.
+- **PR #19 (`61ff855`):** quarter plan (`tanduna/quarter-plan.json`, six waves), `tanduna/roadmap.json`, synced `ROADMAP.md` and `README.md`, and the project page images.
+- **PR #20 (`4688e61`):** plainer roadmap wording, horizons ordered near to far.
