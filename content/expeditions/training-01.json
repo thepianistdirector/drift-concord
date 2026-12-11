@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "id": "training-01",
+  "title": "Last Light at Haven",
+  "sector": "Drift Sector 4",
+  "targetDurationMinutes": { "min": 2, "max": 5 },
+  "crewRange": { "min": 3, "recommended": 4, "max": 6 },
+  "ship": {
+    "name": "RV Wick",
+    "reactorCapacity": 10,
+    "degradedReactorCapacity": 6,
+    "oxygenReserve": 20,
+    "cargoMassLimitKg": 20,
+    "rooms": [
+      {
+        "id": "cabin", "name": "Cabin", "zone": "ship",
+        "initialOxygen": 100, "stations": ["helm", "power-grid", "cargo-clamp"],
+        "neighbors": ["pod"]
+      },
+      {
+        "id": "pod", "name": "Beacon Pod", "zone": "derelict",
+        "initialOxygen": 40, "stations": ["eva-scanner"], "neighbors": ["cabin"]
+      }
+    ]
+  },
+  "salvageItems": [
+    { "id": "lamp", "name": "Beacon Lamp", "roomId": "pod", "massKg": 15, "value": 200, "required": true }
+  ],
+  "crisis": {
+    "id": "last-light", "name": "Lamp Surge", "trigger": "on_lamp_pickup",
+    "affectedSubsystems": ["reactor"], "recoverable": true,
+    "recoverySummary": "Cut thrust to 2 MW and reset the breaker."
+  },
+  "roleDecisions": [
+    {
+      "role": "pilot", "phase": "transit",
+      "prompt": "Take the gap or circle the pod?", "consequence": "The gap demands a longer burn."
+    },
+    {
+      "role": "engineer", "phase": "crisis",
+      "prompt": "Cut thrust or lose the clamp?", "consequence": "More than 6 MW trips the breaker."
+    },
+    {
+      "role": "field-explorer", "phase": "salvage",
+      "prompt": "Seal the pod before lifting?", "consequence": "An open door drains cabin air."
+    },
+    {
+      "role": "quartermaster", "phase": "return",
+      "prompt": "Clamp the lamp now or wait?", "consequence": "Clamping leaves less thrust."
+    }
+  ],
+  "disconnectFallbacks": [
+    { "disconnectedRole": "pilot", "coveredBy": ["engineer"], "route": "Take the nearby helm." },
+    { "disconnectedRole": "engineer", "coveredBy": ["pilot"], "route": "Cut thrust at the grid." },
+    { "disconnectedRole": "field-explorer", "coveredBy": ["quartermaster"], "route": "Fetch the dropped lamp." },
+    { "disconnectedRole": "quartermaster", "coveredBy": ["field-explorer"], "route": "Carry the lamp into the cabin." }
+  ]
+}

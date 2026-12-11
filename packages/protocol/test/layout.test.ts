@@ -1,0 +1,41 @@
+import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { expect, it } from "vitest";
+import { validateExpeditionManifest } from "../src/index.js";
+
+const load = () => JSON.parse(readFileSync("content/expeditions/derelict-01.json", "utf8"));
+const cases: [string, string, (rooms: { id: string; stations: string[]; neighbors: string[] }[]) => void][] = [
+  ["unknown neighbor", "ship.rooms[0].neighbors", rooms => rooms[0]!.neighbors.push("lost")],
+  ["missing reverse door", "ship.rooms[0].neighbors", rooms => rooms[1]!.neighbors.shift()],
+  ["duplicate room", "ship.rooms[1].id", rooms => { rooms[1]!.id = "bridge"; }],
+  ["duplicate station", "ship.rooms[1].stations[1]", rooms => rooms[1]!.stations.push("helm")],
+  ["disconnected wreck", "ship.rooms[0]", rooms => {
+    rooms[5]!.neighbors.pop();
+    rooms[6]!.neighbors.shift();
+    rooms.unshift(...rooms.splice(6));
+  }],
+];
+
+it.each(cases)("reports %s at %s", (_, path, breakLayout) => {
+  const pack = load();
+  breakLayout(pack.ship.rooms);
+  const result = validateExpeditionManifest(pack);
+  expect(result.ok).toBe(false);
+  if (!result.ok) expect(result.errors.map(e => e.path)).toContain(path);
+});
+
+it.each(["missing.json", "README.md"])("exits 2 for %s", file => {
+  const result = spawnSync(process.execPath, ["packages/protocol/pack-check.mjs", file], { encoding: "utf8" });
+  expect(result.status).toBe(2);
+  expect(result.stderr).toContain(file);
+  expect(result.stderr).not.toContain("Error:");
+});
+
+it("prints one line per issue and returns 1 for invalid JSON data", () => {
+  const result = spawnSync(process.execPath, ["packages/protocol/pack-check.mjs", "package.json"], {
+    encoding: "utf8",
+  });
+  expect(result.status).toBe(1);
+  expect(result.stderr).toMatch(/^schemaVersion: /m);
+  expect(result.stderr).toMatch(/^ship: /m);
+});
