@@ -52,7 +52,7 @@ function render(s) {
   put("instruction", pick ? "Share this page with three friends. Fill the first four seats to bring the recorder home. Spotter and Rigger are optional."
     : s.result || s.reading);
   put("rule", "Gap · 1 beat at the Pilot’s reading or higher. Wide · 3 beats at 3 MW or higher. " +
-    "Bring back the recorder for 200 cr. Add the clamped core for 260 cr within " + (s.window || 4) + " beats.");
+    "Bring back the recorder for 200 cr. Add the clamped core for 260 cr within " + (s.coreBeats || 4) + " beats.");
   for (const id of ["actions", "crew", "cover"]) el(id).replaceChildren();
   for (const member of s.seats) {
     const { name, status } = member;

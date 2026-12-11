@@ -30,12 +30,12 @@ function readings(s: Crossing) {
   return {
     gap: s.gap - Number(s.orders.Spotter === "Mark"),
     limit: s.spare + Number(s.orders.Quartermaster === "Release"),
-    window: 4 + Number(s.orders.Rigger === "Tether"),
+    coreBeats: 4 + Number(s.orders.Rigger === "Tether"),
   };
 }
 
 export function view(s: Crossing, seat: Seat) {
-  const { gap, limit, window } = readings(s);
+  const { gap, limit, coreBeats } = readings(s);
   const ready = Boolean(s.orders.Engineer && s.orders.Explorer && s.orders.Quartermaster);
   const panels: Record<Seat, [string, string[]]> = {
     Pilot: [`Gap needs ${gap} MW. Call it, then ask the Engineer for the safe limit.`,
@@ -50,7 +50,7 @@ export function view(s: Crossing, seat: Seat) {
   const [reading, actions] = panels[seat];
   return {
     reading, actions: s.result ? (seat === "Pilot" ? ["Next run"] : []) : actions,
-    orders: s.orders, calls: Object.values(s.calls), result: s.result, trips: s.trips, window,
+    orders: s.orders, calls: Object.values(s.calls), result: s.result, trips: s.trips, coreBeats,
     tripped: s.ship.breakerTripped,
   };
 }
@@ -58,7 +58,7 @@ export function view(s: Crossing, seat: Seat) {
 /** One command per turn. The host supplies the authenticated seat. */
 export function act(s: Crossing, seat: Seat, choice: string): Crossing {
   if (s.result || !view(s, seat).actions.includes(choice)) return s;
-  const { gap, limit, window } = readings(s);
+  const { gap, limit, coreBeats } = readings(s);
   if (choice === "Call gap" || choice === "Call limit") {
     const line = seat === "Pilot" ? `Gap needs ${gap} MW` : `Safe to ${limit} MW`;
     return { ...s, calls: { ...s.calls, [seat]: `${seat} · ${line}` } };
@@ -88,7 +88,7 @@ export function act(s: Crossing, seat: Seat, choice: string): Crossing {
   const cost = (wide ? 3 : 1) + (orders.Explorer === "Core" ? 2 : 1) + s.trips;
   const trace = `${choice} · needed ${need} MW, set ${burn}, safe to ${limit}.`;
   const leave = orders.Explorer !== "Core" ? "Recorder only by choice"
-    : released ? "Core released for power" : cost > window ? "Core window closed" : "";
+    : released ? "Core released for power" : cost > coreBeats ? "Core window closed" : "";
   const result = burn < need
     ? `Missed the gap. Tug diverted to Haven empty. ${trace}`
     : `${leave || "Recorder and core aboard"} · ${s.recorder + (leave ? 0 : s.core)} cr. ${trace} ${cost} beats used.`;
