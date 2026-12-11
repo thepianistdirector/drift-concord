@@ -7,9 +7,9 @@
   ],
   "waves": [
     {
-      "name": "Wave 1 · Dec 8–21: Walk the ship",
+      "name": "Wave 1 · Dec 8–21: Who has the recorder?",
       "dates": "Dec 8 – Dec 21, 2026",
-      "outcome": "The simulator knows where every crew member and crate is, and a broken ship layout is caught before anyone plays it.",
+      "outcome": "Race two crew for the recorder, disconnect the winner and recover one item in the same room. Reject a broken layout and replay the accepted one.",
       "quests": [
         "DC-Q05",
         "DC-Q18",
@@ -18,9 +18,9 @@
       ]
     },
     {
-      "name": "Wave 2 · Dec 22–Jan 4: One full salvage run",
+      "name": "Wave 2 · Dec 22–Jan 4: Can we get back?",
       "dates": "Dec 22, 2026 – Jan 4, 2027",
-      "outcome": "A complete expedition runs from departure to debrief on one command line and replays to exactly the same result.",
+      "outcome": "Replay a return with three crew, a full run and an oxygen failure from the command line. Compare the final hashes and read the cause of each ending.",
       "quests": [
         "DC-Q06",
         "DC-Q23",
@@ -29,22 +29,22 @@
       ]
     },
     {
-      "name": "Wave 3 · Jan 5–18: Every seat has a job",
+      "name": "Wave 3 · Jan 5–18: Can you give me six?",
       "dates": "Jan 5 – Jan 18, 2027",
-      "outcome": "Pilot, Engineer, Field Explorer and Quartermaster each make decisions that change the run, and simple bots can fill any empty seat.",
+      "outcome": "Pair a Pilot’s gap reading with the Engineer’s power budget. Change one reading, compare flight time and hits, then trace the scan and cargo choices in the log.",
       "quests": [
         "DC-Q26",
         "DC-Q27",
         "DC-Q28",
         "DC-Q29",
-        "DC-Q65",
-        "DC-Q66"
+        "DC-Q66",
+        "DC-Q65"
       ]
     },
     {
-      "name": "Wave 4 · Jan 19–Feb 1: Crew up online",
+      "name": "Wave 4 · Jan 19–Feb 1: Who took over?",
       "dates": "Jan 19 – Feb 1, 2027",
-      "outcome": "Up to six people join one ship with a short code, drop out and come back without anything lost or duplicated.",
+      "outcome": "Connect four to six sockets. Drop a carrier, move the cargo and recover the current state on rejoin under simulated loss. Compare every client hash.",
       "quests": [
         "DC-Q07",
         "DC-Q64",
@@ -53,9 +53,9 @@
       ]
     },
     {
-      "name": "Wave 5 · Feb 2–15: Play in the browser",
+      "name": "Wave 5 · Feb 2–15: One link, two readings",
       "dates": "Feb 2 – Feb 15, 2027",
-      "outcome": "A player opens a link, joins a crew by code, works their own station and can watch a finished run again.",
+      "outcome": "Join by code in a browser. Call the gap across two station views, recover a seat and scrub back to the decision on the top-down map.",
       "quests": [
         "DC-Q08",
         "DC-Q41",
@@ -68,9 +68,9 @@
       ]
     },
     {
-      "name": "Wave 6 · Feb 16–Mar 1: Ready for strangers",
+      "name": "Wave 6 · Feb 16–Mar 1: Another crew takes the tug",
       "dates": "Feb 16 – Mar 1, 2027",
-      "outcome": "A newcomer learns their role in two minutes and plays by keyboard alone; four to six friends play a full run on one hosted link, and v0.1 is ready to tag.",
+      "outcome": "Host a keyboard-only run. Have a new crew explain the cost from the debrief and preview a second mission offline. Record consent, stalls and missing evidence.",
       "quests": [
         "DC-Q45",
         "DC-Q47",

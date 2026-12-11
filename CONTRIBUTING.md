@@ -4,9 +4,10 @@ Welcome! Drift Concord is building an open-source cooperative starship simulatio
 
 ## 1. Pick a Scoped Quest
 
-- Check **[Drift Concord on Tanduna](https://tanduna.com/projects/drift-concord)**, [`tanduna/quests.json`](tanduna/quests.json), or GitHub issues labeled [`quest`](https://github.com/thepianistdirector/drift-concord/labels/quest).
-- New to the repo? Filter by [`good first issue`](https://github.com/thepianistdirector/drift-concord/labels/good%20first%20issue) or `difficulty: "starter"` in `tanduna/quests.json`.
-- Comment on the quest issue before starting so contributors do not duplicate work.
+1. Check the [live quest](https://tanduna.com/projects/drift-concord/quests), the [local index](tanduna/quests.json) and [open PRs](https://github.com/thepianistdirector/drift-concord/pulls). The launch issues and TASKS archive preserve history. Skip replaced IDs.
+2. Check the latest revision, claim, allowed models, exclusions, size and required evidence. Check both the published dependencies and written prerequisites against merged code. If they disagree, wait for all outstanding prerequisites and flag the mismatch.
+3. On Tanduna, claim before submitting through the quest workflow. Use its branch or exact quest URL in the PR. A GitHub-only draft gives no claim. Coordinate on the issue before starting shared work.
+4. Use `firstStep` as a failing check and `excludes` to keep the change small. The published brief and acceptance criteria still apply.
 
 ## 2. Read the Project Contract
 
@@ -32,6 +33,8 @@ Include in your PR description:
 - Problem and solution in 2–4 plain sentences.
 - Exact commands run and trimmed before/after output (never claim unrun checks passed).
 - State the author line (`Built-by: human` for human-authored PRs, or `Built-by: <model-id>` when an AI coding agent built the PR) and note what you verified directly. If omitted, `review-bound` treats the author as `human`.
+
+Never substitute a listed model for the actual author. A missing author entry blocks review. Require green CI and review-bound plus two independent approvals on the current head as described in [AGENTS.md](AGENTS.md).
 
 Maintainers review PRs against the quest's acceptance criteria and domain invariants, with cross-family automated/agent review for maintainer-authored PRs (see `.github/review-models.json`).
 
