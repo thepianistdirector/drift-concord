@@ -15,7 +15,13 @@
 - **Director update (Dec 11).** The earlier planning pause ended. Main at `f2a4a4b8` has 17 passing tests in Node 24.22.3 on Linux. No server or web package is merged. DC-Q01–04 are outside the current public count. All 35 active tasks were unclaimed at audit time. Only DC-Q05, DC-Q60 and DC-Q61 have their implementation prerequisites merged.
 - **Publication drift.** The live graph omits cross-plan edges. DC-Q45, DC-Q47 and DC-Q51 still reference cancelled tasks in structured fields. Check written prerequisites alongside the local index. The revised demo names and roadmap here are proposals until confirmed on Tanduna.
 
-## Next Quests for Contributors (Wave 1)
+## Drafts for review · Dec 11
+
+[Navigation rehearsal](https://github.com/thepianistdirector/drift-concord/pull/27) runs a single browser decision. Six automated Chromium contexts saw the same 200-credit return after an Engineer disconnect and peer takeover. A second run brought home both items for 460 credits. These are scripted outcomes. No human sessions were measured.
+
+[DC-Q05](https://github.com/thepianistdirector/drift-concord/pull/25), [DC-Q60](https://github.com/thepianistdirector/drift-concord/pull/26) and [DC-Q61](https://github.com/thepianistdirector/drift-concord/pull/28) have separate GitHub drafts. No Tanduna claims or completions. The base model list excludes the author ID. Independent review and green head checks remain required.
+
+## Wave 1 review order
 
 - **`DC-Q05`:** crew walk the ship and the wreck, hold stations, and carry salvage that never duplicates.
 - **`DC-Q18`:** after DC-Q05 merges, lay out the full ship and wreck for the first expedition.

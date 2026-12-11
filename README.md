@@ -1,13 +1,28 @@
 # Drift Concord
 
-> **Pilot** · “I can cut through the debris at six MW. Can you give me six?”
+> **Pilot** · “I can cut through the debris at 6 MW. Can you give me six?”
+>
 > **Engineer** · “Five. Keep the clamp on and take the long way, or leave the core.”
 
 Four to six friends, one browser link, one salvage tug. That is the game we are building. Only the Pilot sees what the gap demands. Only the Engineer sees the spare MW. Someone has to ask before they burn. The crew can miss the window, lose the bonus cargo or bring everyone back with the flight recorder.
 
 **Available on main · 11 Dec 2026** — Run the TypeScript simulation and break a ship in a test. There is no hosted game, network session or playable expedition on main yet. [First crossing design](docs/expeditions/derelict-01.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
-## Try a blackout
+## Try the crossing on the draft branch
+
+[PR #27](https://github.com/thepianistdirector/drift-concord/pull/27) has a short browser rehearsal. On a clean checkout, run
+
+```sh
+git fetch origin feat/first-crossing
+git switch --detach FETCH_HEAD
+npm install --no-package-lock
+npm run build
+node examples/crossing/server.mjs
+```
+
+Open `http://127.0.0.1:3000` in four fresh tabs. Pick one lead per tab. Try Core, Clamp, 6 MW and Gap. When the breaker trips, set 3 MW and take Wide. Expect 200 credits for the recorder. [Trusted LAN setup and rejoin instructions](https://github.com/thepianistdirector/drift-concord/tree/feat/first-crossing/examples/crossing). Stop the server and use `git switch -` to return.
+
+## Try a blackout on main
 
 Use Node.js 22 or 24 and npm from the repository root. CI uses 22.
 
@@ -19,9 +34,9 @@ npm test
 npm test -- packages/sim/test/ship-systems.test.ts -t "trips breakers"
 ```
 
-The [test](packages/sim/test/ship-systems.test.ts) asks a 10 MW reactor for 12 MW. Thrust falls to zero. Resetting alone fails. Cut propulsion from 6 to 4 and the clamp from 1 to 0, then reset. At 9 MW the tug moves again. That is the power rule behind the conversation above. Route choice is a design target.
+The [test](packages/sim/test/ship-systems.test.ts) asks a 10 MW reactor for 12 MW. Thrust falls to zero. Resetting alone fails. Cut propulsion from 6 to 4 and the clamp from 1 to 0, then reset. At 9 MW the tug moves again. That is the power rule behind the conversation above. The full expedition remains a target.
 
-**First contribution** — Make a copy of [the mission](content/expeditions/derelict-01.json) in a test, repeat a station ID in another room and check that the validator points to the second station. This is part of [DC-Q60](https://tanduna.com/projects/drift-concord/quests/tsk_5f28f02e80f64ecf3463d1eb10e8d07d). Check its claim and open PRs before starting the full quest.
+**First contribution** — Review [DC-Q60](https://tanduna.com/projects/drift-concord/quests/tsk_5f28f02e80f64ecf3463d1eb10e8d07d) in [PR #26](https://github.com/thepianistdirector/drift-concord/pull/26). In a copy of [the mission](content/expeditions/derelict-01.json), change `comms` to `helm`. On that branch, check the copy with `npm run pack:check -- path/to/copy.json`. Expect `ship.rooms[1].stations[0]`. Report any imprecise error path with a minimal fixture. Check the claim before starting separate work.
 
 ![Four crew aboard a copper tug at the wreck](docs/assets/tanduna/cover.jpg)
 
