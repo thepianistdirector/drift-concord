@@ -99,3 +99,21 @@ it("exports only table readings for a rehearsal and handles a Spotter opening a 
   log.events[2].call = 3;
   expect(reconstruct(log).drill.gap).toBeNull();
 });
+
+it("removes one Spotter mark and never carries an extra tether into a fresh drill", () => {
+  const events = [
+    {step:1, actor:"Spotter", order:"Mark", relief:false},
+    {step:2, actor:"Rigger", order:"Tether", relief:false},
+    {step:3, actor:"Pilot", order:"Call gap", call:5, relief:false},
+  ];
+  const log = {...source, events};
+  expect(reconstruct(log,[1,2,3]).drill).toMatchObject({gap:6, beats:5});
+  events[2]!.call = 3;
+  expect(reconstruct(log,[1,2,3]).drill.gap).toBe(4);
+});
+
+it("requires an authored gap if omitted orders could have included a mark", () => {
+  const log = structuredClone(source);
+  expect(reconstruct(log,[1,3]).drill.gap).toBeNull();
+  expect(reconstruct(log,[3]).drill.gap).toBeNull();
+});

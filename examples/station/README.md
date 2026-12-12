@@ -49,6 +49,6 @@ npm run build
 node examples/station/fly.mjs /path/to/drill.json
 ```
 
-Open http://127.0.0.1:3000 in fresh contexts. Only the starting gap, clamped limit and beats cross over. The rehearsal admits no saved rewards, crew or previous orders. Choose a different route than the author proposed. An opening marked down to 3 MW stays in the log but needs a new, unmarked value for a drill. Fill unknown readings in the desk before hosting. Reopening a drill clears the previous selection and private export permission.
+Open http://127.0.0.1:3000 in fresh contexts. Only the starting gap, clamped limit and beats cross over. The rehearsal admits no saved rewards, crew or previous orders. Choose a different route than the author proposed. An observed mark is added back to recover the unmarked gap. If omitted steps leave the mark unknown, supply the gap by hand. A fresh drill starts at five beats regardless of the recorded tether. Fill unknown readings in the desk before hosting. Reopening a drill clears the previous selection and private export permission.
 
-Run `node examples/station/compare.mjs` in the same temporary checkout to compare all 480 first burns with the ship simulation.
+Run `node examples/station/compare.mjs` in the same temporary checkout to compare all 480 first burns against the simulator’s credited payout, rescue and breaker state. The desk assumes 200 and 260 credits for the reference pack. A pack with a different reward must fail the comparison.

@@ -47,11 +47,12 @@ function reconstruct({ log, steps, instruments = false }) {
   const drill = { format:"drift.drill/1", revision:1, gap:null, limit:null,
     power:3, course:"Wide", clamp:"Clamp", beats:5 };
   const fresh = { ...drill };
-  let clampKnown = false, previous = 0;
+  let clampKnown = false, marked = false, previous = 0;
   for (const e of events) {
-    if (previous && e.step !== previous + 1) {
+    if (e.step !== previous + 1) {
       Object.assign(drill, fresh);
       clampKnown = false;
+      marked = null; // A missing order may have changed the line.
     }
     previous = e.step;
     if (e.actor === "Quartermaster") {
@@ -59,10 +60,12 @@ function reconstruct({ log, steps, instruments = false }) {
       clampKnown = true;
       drill.limit = null;
     }
-    if (e.actor === "Spotter") drill.gap = null;
+    if (e.actor === "Spotter") { marked = true; drill.gap = null; }
     if (e.actor === "Pilot") {
-      // A marked 3 MW opening is below the minimum for a fresh, unmarked gap.
-      if (e.mw || e.call) drill.gap = (e.mw ?? e.call) === 3 ? null : e.mw ?? e.call;
+      if (marked !== null && (e.mw || e.call)) {
+        const base = (e.mw ?? e.call) + Number(marked);
+        drill.gap = number(base, 4, 7) ? base : null;
+      }
       if (["Wide", "Gap"].includes(e.order)) drill.course = e.order;
     }
     if (e.actor === "Engineer") {
@@ -72,7 +75,7 @@ function reconstruct({ log, steps, instruments = false }) {
         check(number(drill.limit, 5, 6), "Inconsistent grid reading");
       }
     }
-    if (e.actor === "Rigger") drill.beats = 6;
+    // A tether changes this crossing only. Keep the fresh five-beat default.
   }
   return { log:{ format:log.format, seat:log.seat, events }, markdown:lines.join("\n")+"\n", drill };
 }
