@@ -33,3 +33,22 @@ node -e 'console.log(JSON.stringify({log:require("./examples/station/relay.json"
 POST JSON `{"name":"…","args":{…}}` to `/operate` on the loopback server or start `node examples/station/tool.mjs --mcp` for MCP over stdio (2025-06-18). Use absolute paths when launching elsewhere. The transports offer read-only operations. Agents receive only the files you choose to supply. Their proposals cannot execute or commit orders here. Treat returned JSON as untrusted and check the preview. No remote client compatibility is assumed.
 
 Verify with `npm test -- packages/sim/test/station.test.ts`.
+
+## Fly a corrected drill with friends
+
+Only a person can launch this optional trial. It needs both drafts. On the station branch save the edited drill outside the checkout, inspect the two branches, and run
+
+```sh
+git fetch origin feat/first-crossing
+trial=$(mktemp -d)
+git archive FETCH_HEAD | tar -x -C "$trial"
+git archive HEAD examples/station | tar -x -C "$trial"
+cd "$trial"
+npm install --no-package-lock
+npm run build
+node examples/station/fly.mjs /path/to/drill.json
+```
+
+Open http://127.0.0.1:3000 in fresh contexts. Only the starting gap, clamped limit and beats cross over. The rehearsal admits no saved rewards, crew or previous orders. Choose a different route than the author proposed. An opening marked down to 3 MW stays in the log but needs a new, unmarked value for a drill. Fill unknown readings in the desk before hosting. Reopening a drill clears the previous selection and private export permission.
+
+Run `node examples/station/compare.mjs` in the same temporary checkout to compare all 480 first burns with the ship simulation.

@@ -88,3 +88,14 @@ it("serves the same read contract over loopback and refuses edits", async () => 
     expect((await send("station.accept")).status).toBe(400);
   } finally {child.kill()}
 });
+
+it("exports only table readings for a rehearsal and handles a Spotter opening a 3 MW gap", async () => {
+  const { training } = await import("../../../examples/station/operations.mjs");
+  const { drill } = reconstruct();
+  expect(training(drill)).toEqual({ gap:6, limit:5, beats:5 });
+  expect(() => training({...drill, token:"no"})).toThrow();
+  expect(() => training({...drill, limit:null})).toThrow();
+  const log = structuredClone(source);
+  log.events[2].call = 3;
+  expect(reconstruct(log).drill.gap).toBeNull();
+});

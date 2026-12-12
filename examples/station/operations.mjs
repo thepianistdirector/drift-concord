@@ -30,7 +30,7 @@ function reconstruct({ log, steps, instruments = false }) {
     check(number(e.step, prev + 1, Number.MAX_SAFE_INTEGER));
     prev = e.step;
     const pilot = e.actor === "Pilot";
-    const valid = value => (pilot || e.actor === "Engineer") && number(value, pilot ? 4 : 5, 7);
+    const valid = value => (pilot || e.actor === "Engineer") && number(value, pilot ? 3 : 5, 7);
     check(e.order.startsWith("Call ") ? valid(e.call) : !("call" in e));
     if ("mw" in e) check(e.actor === log.seat && valid(e.mw) && (!e.call || e.mw === e.call));
     if ("trip" in e) check(pilot && e.trip === true && !e.call);
@@ -61,7 +61,8 @@ function reconstruct({ log, steps, instruments = false }) {
     }
     if (e.actor === "Spotter") drill.gap = null;
     if (e.actor === "Pilot") {
-      if (e.mw || e.call) drill.gap = e.mw ?? e.call;
+      // A marked 3 MW opening is below the minimum for a fresh, unmarked gap.
+      if (e.mw || e.call) drill.gap = (e.mw ?? e.call) === 3 ? null : e.mw ?? e.call;
       if (["Wide", "Gap"].includes(e.order)) drill.course = e.order;
     }
     if (e.actor === "Engineer") {
@@ -156,4 +157,10 @@ export function undo(drill, edit) {
   same(drill, edit.current);
   validate(edit.previous);
   return { ...edit.previous, revision:drill.revision + 1 };
+}
+
+// Rehearsals never inherit orders, a rescue or seat data.
+export function training(drill) {
+  validate(drill);
+  return { gap:drill.gap, limit:drill.limit, beats:drill.beats };
 }

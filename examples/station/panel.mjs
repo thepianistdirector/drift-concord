@@ -38,6 +38,7 @@ function load(data) {
   const steps = data.events.map(e=>e.step);
   const all = operate("log.reconstruct",{log:data,steps});
   log = data;
+  for (const key of ["markdown","selected","own"]) el(key).disabled = false;
   el("own").checked = false;
   el("seat").textContent = log.seat + " · station log";
   el("events").replaceChildren();
@@ -85,6 +86,11 @@ for (const id of ["load","reopen"]) on(id,async()=>{
   const data=JSON.parse(await file.text());
   if (id==="load") return load(data);
   validate(data,true);
+  log = report = null;
+  el("events").replaceChildren();
+  el("own").checked = false;
+  for (const key of ["markdown","selected","own"]) el(key).disabled = true;
+  el("seat").textContent = "Drill only · no station attached";
   drill=data; last=null; el("proposal").value=""; show();
 },"change");
 for (const id of ["markdown","selected","drill"]) on(id,()=>{
