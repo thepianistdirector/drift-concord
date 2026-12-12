@@ -1,0 +1,67 @@
+{
+  "format": "drift.station/1",
+  "seat": "Engineer",
+  "outcome": "Wick in tow. Cold core lost · 200 cr. Gap · 6 MW. 5 beats used.",
+  "events": [
+    {
+      "step": 1,
+      "actor": "Explorer",
+      "order": "Core",
+      "relief": false
+    },
+    {
+      "step": 2,
+      "actor": "Quartermaster",
+      "order": "Clamp",
+      "relief": false
+    },
+    {
+      "step": 3,
+      "actor": "Pilot",
+      "order": "Call gap",
+      "relief": false,
+      "call": 6
+    },
+    {
+      "step": 4,
+      "actor": "Engineer",
+      "order": "6 MW",
+      "relief": false,
+      "mw": 5
+    },
+    {
+      "step": 5,
+      "actor": "Pilot",
+      "order": "Gap",
+      "relief": false,
+      "trip": true
+    },
+    {
+      "step": 6,
+      "actor": "Quartermaster",
+      "order": "Tow Wick",
+      "relief": false
+    },
+    {
+      "step": 7,
+      "actor": "Engineer",
+      "order": "Call limit",
+      "relief": false,
+      "call": 6,
+      "mw": 6
+    },
+    {
+      "step": 8,
+      "actor": "Engineer",
+      "order": "6 MW",
+      "relief": false,
+      "mw": 6
+    },
+    {
+      "step": 9,
+      "actor": "Pilot",
+      "order": "Gap",
+      "relief": false
+    }
+  ]
+}

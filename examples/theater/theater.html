@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Replay Theater · Drift Concord</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#131323;color:#f4ebd9;font:16px/1.48 system-ui}
+main{width:min(960px,94vw);margin:auto;padding:32px 0}
+header,nav,.pair,.rail,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+h1{font:clamp(34px,6vw,58px)/1.15 Georgia,serif;letter-spacing:-.025em;margin:12px 0}
+small,dt,.file{font:600 13px/1.4 monospace;letter-spacing:.09em;text-transform:uppercase;color:#9de6d7}
+.file,button{font:600 15px system-ui;letter-spacing:0;text-transform:none;color:inherit;border:1px solid #817796;border-radius:8px;background:#302b47;padding:10px 15px;cursor:pointer}
+.file,#play{border-color:#ffc085;color:#201f2e;background:#ffc085}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+button:hover,.file:hover{color:#181427;background:#aaf9e9}
+:focus-visible,.file:focus-within{outline:3px solid #aaf9e9;outline-offset:3px}
+p,details{color:#c9c3d9}
+#board,.transport{border:1px solid #514867;border-radius:18px;padding:clamp(16px,3vw,30px);margin:14px 0;background:#211e34}
+#board{background:radial-gradient(ellipse at 84% 30%,#383355,transparent 62%),#211e34}
+#who{font:500 clamp(22px,4vw,34px)/1.3 system-ui;margin:8px 0}
+#detail{margin:0 0 26px;color:#ffe0be}
+.pair>div{flex:1 1 220px}
+.reading{font:36px monospace;margin:8px 0}
+.bar{height:13px;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.bar i{border-radius:3px;background:#514969}
+#helm .on{background:#ffc085}#grid .on{background:#9de6d7}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:16px;margin:28px 0 0}
+dt{border-top:1px solid #695f7d;padding-top:10px}
+dd{margin:4px 0;font-size:18px}
+#note{color:#ffbe83}#result{font-size:20px;color:#aaf9e9;display:block;margin-top:15px}
+input{accent-color:#9de6d7}#cursor{width:100%;margin:12px 0;cursor:pointer}
+.rail{justify-content:space-between}#position{font-variant-numeric:tabular-nums}
+#hash{display:block;overflow-wrap:anywhere;color:#9de6d7}
+footer{margin-top:24px}summary{cursor:pointer}
+[hidden]{display:none}
+</style>
+<main>
+<header><small>◈ &nbsp; Drift Concord &nbsp; / &nbsp; Replay Theater</small>
+<label class="file">Open station JSON<input type="file" accept=".json" id="file"></label></header>
+<h1>Where did the plan change?</h1>
+<p id="intro">Open a finished station log or a selection from the desk. Follow the calls together. This page runs offline.</p>
+<div id="session" hidden>
+<div id="board">
+<header><small id="seat"></small><small id="position"></small></header>
+<div aria-live="polite"><h2 id="who"></h2><p id="detail"></p></div>
+<div class="pair">
+<div><small>Pilot · Gap needs</small><div id="gap" class="reading"></div><div id="helm" class="bar" aria-hidden="true"></div></div>
+<div><small>Engineer · Safe limit</small><div id="limit" class="reading"></div><div id="grid" class="bar" aria-hidden="true"></div></div>
+</div>
+<dl id="orders"></dl>
+<output id="result"></output>
+</div>
+<section class="transport">
+<div class="rail"><small>Recorded orders</small><label><input type="checkbox" id="own"> Show my private readings</label></div>
+<input type="range" aria-label="Recorded step" min="0" value="0" id="cursor">
+<nav><button id="play">Play</button><button id="back">Previous</button><button id="forward">Next</button><button id="decision">Before the burn</button></nav>
+<p id="note"></p>
+<details><summary>Compare this view · SHA-256</summary>
+<p>Only the visible track counts. The checksum covers the whole track, including the ending if supplied. It cannot verify the ship or the source.</p>
+<code id="hash"></code></details>
+</section>
+<footer><small>One station · local playback</small><button id="close">Clear station</button></footer>
+</div>
+</main>
+<script type="module">
+/* frame module */
+const el = id => document.getElementById(id);
+let tape, count, timer, generation = 0, previewing = false;
+function pause() {
+  clearInterval(timer);
+  timer = null;
+  el("play").textContent = "Play";
+}
+function meter(field, bar, value) {
+  el(field).textContent = value ? value + " MW" : "Unknown";
+  el(bar).replaceChildren();
+  for (let i=0; i<7; i++) {
+    const mark = document.createElement("i");
+    if (i < value) mark.className = "on";
+    el(bar).append(mark);
+  }
+}
+function seek(n, atBurn = false) {
+  previewing = atBurn;
+  count = Math.max(0, Math.min(tape.events.length,n));
+  const state = frame(tape,count,el("own").checked), e = state.current;
+  el("cursor").value = count;
+  el("position").textContent = count+" / "+tape.events.length;
+  el("who").textContent = e ? e.actor + (e.relief ? " (cover)" : "") + " · " + e.order
+    + (e.call ? " "+e.call+" MW" : "") : "What will you ask first?";
+  el("detail").textContent = e ? "Step "+e.step+(e.trip ? " · Breaker tripped. Set another burn." :
+    e.mw ? " · Your instrument read "+e.mw+" MW" : e.call ? " · Shared call" :
+    e.relief ? " · A crew member covered this seat" : " · Shared order") : "Readings appear only when recorded.";
+  meter("gap","helm",state.gap);
+  meter("limit","grid",state.limit);
+  el("orders").replaceChildren();
+  for (const seat of allowed.keys()) {
+    const tile = document.createElement("div"), name = document.createElement("dt"), value = document.createElement("dd");
+    name.textContent = seat;
+    value.textContent = state.orders[seat] || (seat === "Engineer" && state.tripped ? "Reset needed" : "—");
+    tile.append(name,value);
+    el("orders").append(tile);
+  }
+  const end = count === tape.events.length;
+  el("result").textContent = state.outcome || (end ? "End of selection. No result supplied." : "");
+  el("note").textContent = [
+    state.missing && "Some steps are absent. Earlier readings and orders were cleared.",
+    state.tripped && "Breaker still tripped until the Pilot commits a safe burn.",
+    state.gapAhead && "Steps omitted before the next order. These readings and orders may have changed.",
+  ].filter(Boolean).join(" ");
+  if (end) pause();
+}
+async function project() {
+  const token = ++generation;
+  seek(count,previewing);
+  el("hash").textContent = "";
+  const code = await fingerprint(tape,el("own").checked);
+  if (generation === token) el("hash").textContent = code;
+}
+function clear() {
+  generation++;
+  pause();
+  tape = null;
+  el("own").checked = false;
+  el("session").hidden = true;
+  for (const id of ["seat","hash","who","detail","orders","result","gap","limit","grid","helm","position","note"])
+    el(id).replaceChildren();
+  el("cursor").max = el("cursor").value = 0;
+  el("intro").textContent = "Open another station file. Your previous selection has been cleared.";
+}
+el("file").onchange = async () => {
+  const file = el("file").files[0];
+  el("file").value = "";
+  clear();
+  const token = generation;
+  try {
+    check(file && file.size <= 262144);
+    const text = await file.text();
+    if (token !== generation) return;
+    tape = readStation(JSON.parse(text));
+    el("seat").textContent = tape.seat+" · station view";
+    el("cursor").max = tape.events.length;
+    el("session").hidden = false;
+    el("intro").textContent = "Pause before a burn. What could each person know? What are you missing?";
+    count = 0;
+    previewing = false;
+    await project();
+  } catch {
+    if (token !== generation) return;
+    clear();
+    el("intro").textContent = "Could not open this record. Choose a station JSON file up to 256 KiB.";
+  }
+};
+el("cursor").oninput = () => { pause(); seek(Number(el("cursor").value)); };
+el("back").onclick = () => { pause(); seek(count-1); };
+el("forward").onclick = () => { pause(); seek(count+1); };
+el("decision").onclick = () => {
+  pause();
+  const next = nextBurn(tape,count,previewing);
+  if (next >= 0) seek(next,true);
+  else {
+    seek(count,previewing);
+    el("note").textContent += " No further burn in this selection.";
+  }
+};
+el("own").onchange = project;
+el("close").onclick = clear;
+el("play").onclick = () => {
+  if (timer) return pause();
+  if (count === tape.events.length) seek(0);
+  el("play").textContent = "Pause";
+  timer = setInterval(() => seek(count+1),1600);
+};
+</script>
+</html>
