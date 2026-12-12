@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 
 const root = process.cwd();
@@ -128,9 +129,17 @@ if (existsSync(modelsPath)) {
     const models = JSON.parse(readFileSync(modelsPath, "utf8"));
     const expected = {
       "claude-opus-5-5": "anthropic",
-      "gpt-6.2-astra": "openai",
+      "gpt-6.3-astra": "openai",
       "gemini-4-neon": "google",
     };
+    for (const [id, family] of Object.entries(models)) {
+      if (!Object.values(expected).includes(family)) {
+        errors.push(`.github/review-models.json: unknown family for ${id}`);
+      }
+      if ((family === "openai" || /^gpt(?:-|$)/i.test(id)) && id !== "gpt-6.3-astra") {
+        errors.push(`.github/review-models.json: unexpected OpenAI model ${id}`);
+      }
+    }
     for (const [id, family] of Object.entries(expected)) {
       if (models[id] !== family) {
         errors.push(`.github/review-models.json: expected ${id} -> ${family}, got ${JSON.stringify(models[id])}`);
@@ -160,4 +169,5 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
+execFileSync(process.execPath, ["--test", "scripts/review-policy.test.mjs"], { stdio:"inherit" });
 console.log("Repository validation passed.");

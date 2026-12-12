@@ -1,150 +1,41 @@
 name: review-bound
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, edited]
+  workflow_run:
+    workflows: [CI, Review metadata]
+    types: [completed]
   issue_comment:
     types: [created, edited, deleted]
-
-concurrency:
-  group: review-bound-${{ github.event.pull_request.number || github.event.issue.number }}
-  cancel-in-progress: false
 
 permissions:
   contents: read
   issues: read
+  actions: read
   pull-requests: read
   statuses: write
+
+concurrency:
+  group: review-bound-${{ github.event.issue.number || github.event.workflow_run.pull_requests[0].number || github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   verify:
     name: Verify review-bound
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request_target' || github.event.issue.pull_request
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event_name == 'workflow_run' || github.event.issue.pull_request)
     steps:
-      - name: Evaluate cross-family review-bound verdicts
+      # Both events set github.sha to a commit on the default branch.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: scripts/review-bound.cjs
+          sparse-checkout-cone-mode: false
+      - name: Check authenticated owner receipts
         uses: actions/github-script@v7
         with:
           script: |
-            const { owner, repo } = context.repo;
-            const prNumber = context.eventName === 'pull_request_target'
-              ? context.payload.pull_request.number
-              : context.payload.issue.number;
-
-            const { data: pr } = await github.rest.pulls.get({
-              owner,
-              repo,
-              pull_number: prNumber,
-            });
-
-            if (pr.state !== 'open') {
-              core.info(`PR #${prNumber} is ${pr.state}; skipping review-bound evaluation.`);
-              return;
-            }
-
-            const headSha = pr.head.sha;
-            const baseSha = pr.base.sha;
-
-            async function setStatus(state, description) {
-              await github.rest.repos.createCommitStatus({
-                owner,
-                repo,
-                sha: headSha,
-                state,
-                context: 'review-bound',
-                description: description.slice(0, 140),
-              });
-            }
-
-            // Read model allowlist strictly from the trusted base revision via GitHub API (no PR checkout).
-            let allowlist = null;
-            try {
-              const { data: file } = await github.rest.repos.getContent({
-                owner,
-                repo,
-                path: '.github/review-models.json',
-                ref: baseSha,
-              });
-              if (!('content' in file) || typeof file.content !== 'string') {
-                throw new Error('.github/review-models.json is not a regular file');
-              }
-              allowlist = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
-            } catch (err) {
-              const msg = `Failed to load base .github/review-models.json: ${err?.message || err}`;
-              await setStatus('failure', msg);
-              core.warning(msg);
-              return;
-            }
-
-            const builtByMatch = (pr.body || '').match(/^Built-by:\s*(\S+)/m);
-            const authorModel = builtByMatch ? builtByMatch[1] : 'human';
-            const authorFamily = authorModel === 'human' ? 'human' : allowlist[authorModel];
-            if (!authorFamily) {
-              const msg = `Author model ${authorModel} not in base .github/review-models.json`;
-              await setStatus('failure', msg);
-              core.warning(msg);
-              return;
-            }
-
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              owner,
-              repo,
-              issue_number: prNumber,
-              per_page: 100,
-            });
-
-            const approvedFamilies = new Map();
-            const errors = [];
-
-            for (const c of comments) {
-              if (!c.body || !c.body.trimStart().startsWith('<!-- review-bound v1 -->')) continue;
-              if (c.user?.login !== owner) continue;
-              const jsonMatch = c.body.match(/```json\s*([\s\S]*?)```/);
-              if (!jsonMatch) {
-                errors.push(`Comment ${c.id}: missing json block`);
-                continue;
-              }
-              let rec;
-              try {
-                rec = JSON.parse(jsonMatch[1]);
-              } catch (e) {
-                errors.push(`Comment ${c.id}: invalid JSON (${e.message})`);
-                continue;
-              }
-              if (rec.head_sha !== headSha) continue;
-              if (typeof rec.round !== 'number' || rec.round < 1) {
-                errors.push(`Comment ${c.id}: invalid round`);
-                continue;
-              }
-              if (rec.author_model !== authorModel) {
-                errors.push(`Comment ${c.id}: author_model ${rec.author_model} != Built-by ${authorModel}`);
-                continue;
-              }
-              const reviewerFamily = allowlist[rec.reviewer_model];
-              if (!reviewerFamily) {
-                errors.push(`Comment ${c.id}: reviewer_model ${rec.reviewer_model} not allowlisted`);
-                continue;
-              }
-              if (reviewerFamily === authorFamily) {
-                errors.push(`Comment ${c.id}: reviewer family ${reviewerFamily} matches author family`);
-                continue;
-              }
-              if (rec.verdict === 'APPROVE') {
-                approvedFamilies.set(reviewerFamily, rec.reviewer_model);
-              } else {
-                approvedFamilies.delete(reviewerFamily);
-              }
-            }
-
-            if (approvedFamilies.size < 2) {
-              const have = [...approvedFamilies.entries()].map(([f, m]) => `${f}(${m})`).join(', ') || 'none';
-              const msg = `Need 2 distinct cross-family APPROVEs for ${headSha.slice(0, 7)}; found: ${have}`;
-              await setStatus('failure', msg);
-              if (errors.length) core.warning(errors.join('; '));
-              core.info(msg);
-              return;
-            }
-
-            const summary = `Approved by ${[...approvedFamilies.values()].join(' & ')}`;
-            await setStatus('success', summary);
-            core.info(summary);
+            const { publish } = require('./scripts/review-bound.cjs');
+            await publish({ github, context, core });
