@@ -71,12 +71,15 @@ function stress(seed: number) {
     const load = Object.values(state.powerAllocationMw).reduce((sum, mw) => sum + mw, 0);
     if (load > state.effectiveReactorOutputMw && !state.breakerTripped) fail("overload");
     if (state.breakerTripped && state.propulsionThrust !== 0) fail("stalled thrust");
+    const spent = prev.repairParts - state.repairParts;
     let oxygen = state.oxygenReserve - prev.oxygenReserve;
     if (!(oxygen <= 0 && state.oxygenReserve >= 0)) fail("reserve");
     for (const id of rooms) {
       const room = state.rooms[id]!;
       if (!(room.oxygen >= 0 && room.oxygen <= 100 && room.breachLevel >= 0 &&
         room.breachLevel <= MAX_BREACH_LEVEL)) fail("atmosphere");
+      if (room.breachLevel < prev.rooms[id]!.breachLevel &&
+        (cmd.kind !== "seal_breach" || cmd.roomId !== id || spent !== 1)) fail("free seal");
       oxygen += room.oxygen - prev.rooms[id]!.oxygen;
     }
     if (oxygen > 0) fail("created air");
@@ -90,7 +93,6 @@ function stress(seed: number) {
       if (state.rooms[b.roomA]!.zone !== state.rooms[b.roomB]!.zone &&
         prev.subsystems.airlock.status !== "nominal") fail("unpowered crossing");
     }
-    const spent = prev.repairParts - state.repairParts;
     if (state.repairParts < 0 || (spent !== 0 && spent !== 1)) fail("parts");
     if (spent && cmd.kind !== "seal_breach" && cmd.kind !== "repair_subsystem") fail("unexpected cost");
     for (const id of SUBSYSTEM_IDS) {
@@ -110,7 +112,7 @@ it("checks every tick and reproduces 200 seeded command streams", () => {
 }, 120_000);
 
 const forbidden = new Set([
-  "Date", "performance", "setTimeout", "setInterval", "setImmediate", "queueMicrotask",
+  "process", "Date", "performance", "setTimeout", "setInterval", "setImmediate", "queueMicrotask",
   "requestAnimationFrame", "WebSocket", "XMLHttpRequest", "EventSource", "fetch",
   "window", "document", "navigator", "localStorage", "sessionStorage", "crypto",
 ]);
@@ -120,7 +122,7 @@ function violations(path: string, source: string) {
   const errors: string[] = [];
   function visit(node: ts.Node) {
     const name = ts.isIdentifier(node) ? node.text : "";
-    const module = ts.isStringLiteral(node) && /^(?:node:)?(?:net|tls|http2?|https|dgram|dns|timers|perf_hooks|crypto)(?:\/|$)/.test(node.text);
+    const module = ts.isStringLiteral(node) && /^(?:node:)?(?:net|tls|http2?|https|dgram|dns|timers|perf_hooks|process|crypto)(?:\/|$)/.test(node.text);
     const dynamic = ts.isElementAccessExpression(node) && ts.isStringLiteral(node.argumentExpression)
       && (node.argumentExpression.text === "random" || forbidden.has(node.argumentExpression.text));
     if (forbidden.has(name) || name === "random" || dynamic || module) {
@@ -147,6 +149,7 @@ it("keeps nondeterministic APIs out of simulation source", () => {
 });
 
 it.each(["Math.random()", "Date.now()", "performance.now()", "setTimeout(fn)", "fetch(url)",
+  "process.hrtime.bigint()", "process.uptime()", "process.env", 'import {hrtime} from "node:process"',
   "document.title", 'import http from "node:http"', 'Math["random"]()'])("reports file and line for %s", code => {
   expect(violations("test.ts", "\n" + code)[0]).toMatch(/^test.ts:2 /);
   expect(violations("test.ts", code + " // purity-ignore: fixture")).toEqual([]);
