@@ -116,6 +116,25 @@ const forbidden = new Set([
   "requestAnimationFrame", "WebSocket", "XMLHttpRequest", "EventSource", "fetch",
   "window", "document", "navigator", "localStorage", "sessionStorage", "crypto",
 ]);
+// Restrict direct date formatting to a literal locale and a fixed UTC zone.
+// A later spread or computed key could override the zone.
+function ambientZone(node: ts.Node) {
+  if (!(ts.isNewExpression(node) || ts.isCallExpression(node))) return false;
+  const target = node.expression;
+  if (!ts.isPropertyAccessExpression(target) || target.name.text !== "DateTimeFormat"
+      || !ts.isIdentifier(target.expression) || target.expression.text !== "Intl") return false;
+  const [locale, options] = node.arguments ?? [];
+  if (!locale || !ts.isStringLiteral(locale) || !options || !ts.isObjectLiteralExpression(options)) return true;
+  let utc = false;
+  for (const option of options.properties) {
+    if (!ts.isPropertyAssignment(option) || ts.isComputedPropertyName(option.name)) return true;
+    if ((ts.isIdentifier(option.name) || ts.isStringLiteral(option.name)) && option.name.text === "timeZone") {
+      utc = ts.isStringLiteral(option.initializer) && option.initializer.text === "UTC";
+    }
+  }
+  return !utc;
+}
+
 function violations(path: string, source: string) {
   const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest);
   const lines = source.split(/\r?\n/);
@@ -128,8 +147,9 @@ function violations(path: string, source: string) {
     // DateTimeFormat also reads the clock when the time argument is omitted.
     const implicitTime = ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)
       && ["format", "formatToParts"].includes(node.expression.name.text)
-      && (!node.arguments.length || node.arguments[0]!.getText(file) === "undefined");
-    if (implicitTime || forbidden.has(name) || name === "random" || dynamic || module) {
+      && (!node.arguments.length || ts.isVoidExpression(node.arguments[0]!)
+        || node.arguments[0]!.getText(file) === "undefined");
+    if (ambientZone(node) || implicitTime || forbidden.has(name) || name === "random" || dynamic || module) {
       const { line } = file.getLineAndCharacterOfPosition(node.getStart(file));
       if (!/\/\/ purity-ignore: \S/.test(lines[line]!)) {
         errors.push(`${path}:${line + 1} ${node.getText(file)}`);
@@ -160,7 +180,12 @@ it.each(["Math.random()", "Date.now()", "performance.now()", "setTimeout(fn)", "
 });
 
 it.each(["format", "formatToParts"])("requires an explicit time for %s", method => {
-  const call = 'new Intl.DateTimeFormat("en").' + method;
+  const local = 'new Intl.DateTimeFormat("en").' + method;
+  const call = 'new Intl.DateTimeFormat("en", {timeZone:"UTC"}).' + method;
+  expect(violations("test.ts", local + "(0)")).toHaveLength(1);
+  expect(violations("test.ts", 'Intl.DateTimeFormat("en", {}).'+method+'(0)')).toHaveLength(1);
+  expect(violations("test.ts", 'new Intl.DateTimeFormat("en", {timeZone:"UTC", ...options})')).toHaveLength(1);
+  expect(violations("test.ts", call + "(void 0)")).toHaveLength(1);
   expect(violations("test.ts", call + "()")).toHaveLength(1);
   expect(violations("test.ts", call + "(undefined)")).toHaveLength(1);
   expect(violations("test.ts", call + "(0)")).toEqual([]);
