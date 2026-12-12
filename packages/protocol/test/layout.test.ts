@@ -53,10 +53,10 @@ it("keeps terminal control characters out of layout diagnostics", async () => {
   const {join} = await import("node:path");
   const file = join(mkdtempSync(join(tmpdir(),"drift-layout-")), "bad.json");
   const pack = load();
-  pack.ship.rooms[0].neighbors.push("lost\u001b[31m\u0007\u009b");
+  pack.ship.rooms[0].neighbors.push("lost\u001b[31m\u0007\u009b\u202e\u2066");
   writeFileSync(file, JSON.stringify(pack));
   const result = spawnSync(process.execPath, ["packages/protocol/pack-check.mjs", file], {encoding:"utf8"});
   expect(result.status).toBe(1);
   expect(result.stderr).toContain("lost");
-  expect(result.stderr).not.toMatch(/[\u001b\u0007\u009b]/);
+  expect(result.stderr).not.toMatch(/[\u001b\u0007\u009b\u202e\u2066]/);
 });

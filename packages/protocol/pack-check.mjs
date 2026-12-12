@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { validateExpeditionManifest } from "./dist/index.js";
 
 // Treat imported identifiers and paths as text on a single terminal line.
-const plain = text => text.replace(/[\p{Cc}\p{Zl}\p{Zp}]+/gu, " ");
+const plain = text => text.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]+/gu, " ");
 
 function check(file) {
   if (!file) {
