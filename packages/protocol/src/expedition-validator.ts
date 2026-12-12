@@ -119,6 +119,7 @@ export function validateExpeditionManifest(input: unknown): ManifestValidationRe
     if (!Array.isArray(ship.rooms) || ship.rooms.length < 2) {
       pushError("ship.rooms", "ship.rooms must contain at least 2 rooms");
     } else {
+      const stations = new Set<string>();
       let hasShipRoom = false;
       let hasDerelictRoom = false;
 
@@ -151,6 +152,15 @@ export function validateExpeditionManifest(input: unknown): ManifestValidationRe
         }
         if (!Array.isArray(room.stations) || room.stations.some((s) => !isNonEmptyString(s))) {
           pushError(`${roomPath}.stations`, `${roomPath}.stations must be an array of non-empty strings`);
+        }
+        if (Array.isArray(room.stations)) {
+          room.stations.forEach((station: unknown, index: number) => {
+            if (!isNonEmptyString(station)) return;
+            if (stations.has(station)) {
+              pushError(`${roomPath}.stations[${index}]`, `Duplicate station id "${station}"`);
+            }
+            stations.add(station);
+          });
         }
         if (!Array.isArray(room.neighbors) || room.neighbors.some((n) => !isNonEmptyString(n))) {
           pushError(`${roomPath}.neighbors`, `${roomPath}.neighbors must be an array of non-empty strings`);
@@ -200,8 +210,10 @@ export function validateExpeditionManifest(input: unknown): ManifestValidationRe
         }
       }
 
-      if (neighborSets.size > 0) {
-        const startId = neighborSets.keys().next().value as string;
+      const startId = roomsList.find(({ room }) =>
+        room.zone === "ship" && isNonEmptyString(room.id) && neighborSets.has(room.id),
+      )?.room.id;
+      if (isNonEmptyString(startId)) {
         const visited = new Set<string>([startId]);
         const queue = [startId];
         while (queue.length > 0) {
