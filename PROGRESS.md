@@ -12,18 +12,18 @@
   - The two earlier submissions whose reviews requested changes (`tpub_75661f581c8d15e3ec618930d57d4b6b`, `tpub_9f27c12c3084f0d2d783b505d8b2f1da`) were withdrawn on 2026-12-09; their proposals and duplicate quests were cancelled.
 
   The previous long-term roadmap was saved on the project page (PR #20). The four concept images in `docs/assets/tanduna/` are on the page at full resolution, uploaded from this repository by URL; their Tanduna ids are in `images.json`.
-- **Director update (Dec 11).** The earlier planning pause ended. Main at `f2a4a4b8` has 17 passing tests in Node 24.22.3 on Linux. No server or web package is merged. DC-Q01–04 are outside the current public count. All 35 active tasks were unclaimed at audit time. Only DC-Q05, DC-Q60 and DC-Q61 have their implementation prerequisites merged.
-- **Publication drift.** The live graph omits cross-plan edges. DC-Q45, DC-Q47 and DC-Q51 still reference cancelled tasks in structured fields. Check written prerequisites alongside the local index. The revised demo names and roadmap here are proposals until confirmed on Tanduna.
+- **Director update (Dec 11).** The earlier planning pause ended. Main at `f2a4a4b8` has 17 passing tests in Node 24.22.3 on Linux. No server or web package is merged. DC-Q01–04 are outside the current public count. Only DC-Q05, DC-Q60 and DC-Q61 have their implementation prerequisites merged.
+- **Publication drift.** The live graph omits cross-plan edges. DC-Q45, DC-Q47 and DC-Q51 still reference cancelled tasks in structured fields. Check written prerequisites alongside the local index. The project roadmap describes six demos. The original publications retain their own wave names and dependency records.
 
 ## Drafts for review · Dec 12
 
 Scripted Cloud checks, separate from player evidence and merged results.
 
 - [Crossing](https://github.com/thepianistdirector/drift-concord/pull/27) and [sector relay](https://github.com/thepianistdirector/drift-concord/pull/30) together. Four isolated Chromium clients covered an offline Engineer, rejoined and towed Wick for 200 credits. After stopping the first host, a wrong destination failed and a lost receipt was recovered. Four fresh clients followed Wick for 460 credits. The store held two entries and one active tug. This carries a rescue between completed crossings, without live resources or crew identity.
-- [Station desk](https://github.com/thepianistdirector/drift-concord/pull/29). An offline edit survived a stale suggestion. A corrected drill opened on a fresh table. All 480 combinations matched the crossing on credits, rescue and breaker state for the first burn with a core.
-- [Replay Theater](https://github.com/thepianistdirector/drift-concord/pull/31). Node and Chromium produced matching visible checksums on four station logs and one selection. No full simulation hash or player response was measured in that comparison.
+- [Station desk](https://github.com/thepianistdirector/drift-concord/pull/29). In the temporary checkout from the [desk guide](https://github.com/thepianistdirector/drift-concord/blob/51afe432cd5e269914868ac3e94531836548b681/examples/station/README.md), run `node examples/station/compare.mjs`. Desk `51afe432` and crossing `534b026e` matched on credits, rescue and breaker state for all 480 first burns with a core. Changing only `nav-core.value` from 260 to 300 in a disposable copy of `derelict-01.json` failed the comparison at 460 versus 500 credits.
+- [Replay Theater](https://github.com/thepianistdirector/drift-concord/pull/31). Compare the visible checksum in Node and Chromium using the same file and consent setting. Try steps 5–9 of the Engineer sample. The first burn preview should start at 0/5, then advance to 4/5. A visible checksum covers one track. Verify full simulation hashes separately.
 
-[DC-Q05](https://github.com/thepianistdirector/drift-concord/pull/25), [DC-Q60](https://github.com/thepianistdirector/drift-concord/pull/26) and [DC-Q61](https://github.com/thepianistdirector/drift-concord/pull/28) have separate GitHub drafts. No Tanduna claims or completions. The base model list excludes the author ID. Independent review and green head checks remain required.
+[DC-Q05](https://github.com/thepianistdirector/drift-concord/pull/25), [DC-Q60](https://github.com/thepianistdirector/drift-concord/pull/26) and [DC-Q61](https://github.com/thepianistdirector/drift-concord/pull/28) have separate GitHub drafts. These three quests were claimed on Tanduna at the Dec 12 check. All three remain open. The base model list excludes the author ID. Independent review and green head checks remain required.
 
 ## Wave 1 review order
 

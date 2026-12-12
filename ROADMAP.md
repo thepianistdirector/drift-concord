@@ -6,20 +6,20 @@ Four to six friends see different parts of a single navigation problem. The Pilo
 
 ## Four quarterly demonstrations
 
-The [six Q1 demo waves](tanduna/quarter-plan.json) group the [35 open quests](tanduna/quests.json) across three publications. The [project page](https://tanduna.com/projects/drift-concord) counts their wave records separately. Keep the original IDs and wait for prerequisite merges even inside a wave. See the [opening minutes](docs/expeditions/derelict-01.md).
+The [six Q1 demo waves](tanduna/quarter-plan.json) group the [35 open quests](tanduna/quests.json) across three publications. The [project page](https://tanduna.com/projects/drift-concord) counts their wave records separately. These demos combine published deliverables and separate experiments. Keep the original IDs and wait for prerequisite merges even inside a wave. See the [opening minutes](docs/expeditions/derelict-01.md).
 
 ### Q1 · Dec 2026–Feb 2027 · v0.1 · Bring the recorder home
 
 By February 2027, aim for 15–20 minutes from one browser link to salvage and debrief. Observe an unaided cross-station decision within ten minutes. Finish with three after a drop, recover the seat and verify a replay. Review March 1.
 
-- W1 · What do I need to ask? — Within 30 seconds, identify a missing reading and who has it. Race for one recorder, recover it after a drop and replay the valid layout.
-- W2 · Who can see the gap? — Keep conflicting readings on separate instruments. Replay success, oxygen loss and a three-person return from the CLI. Identify the decisive tick without leaking a private reading.
-- W3 · Keep the core or save Wick? — Compare equal starts. Keep the cold core in one, power the tow in the other. Only the rescue opens a later route. Trace the four station choices and bot coverage.
-- W4 · Who took over? — Drop a carrier among four to six clients. Hand over the station and move the recorder. On return, compare owner, air, damage and hashes under loss.
-- W5 · Bring the recorder home — Join by code. Finish salvage after a reconnect. Scrub one station’s replay, reject a wrong post-run suggestion and retain the human correction.
-- W6 · Another crew takes the tug — Host a keyboard-only run. Within ten minutes, 4–6 first-time players without a walkthrough must reconcile conflicting helm and grid readings, choose a route and explain the cost. Disconnect one player, observe a takeover and verify one recorder on rejoin. Give a different crew only the replay. Require the same final hash and an independent account of the decision and cost. Preview a second mission offline. Record consent, stalls and missing evidence.
+- W1 · What do I need to ask? — Race for one recorder. Drop it, let a peer recover it and replay the layout. Separately, try the crossing draft. Can each player name the reading they need and who has it in 30 seconds?
+- W2 · Who can see the gap? — Replay success, oxygen loss and a three-person return from the CLI. Find the decisive tick. In the separate trial with conflicting readings, check what each seat could know before the call.
+- W3 · Keep the core or save Wick? — Trace four roles and test each dropout with bots. In the crossing draft compare identical starts. Give up the core to tow Wick or keep the payout. Only a rescue opens the next crew’s route.
+- W4 · Who has the recorder? — Drop a carrier among four to six clients. Let a peer collect the recorder. On rejoin compare ownership, air, damage and hashes under packet loss. Check that exactly one recorder remains.
+- W5 · Bring the recorder home — Join by code. Compare helm and grid, lose a seat to a disconnect and recover it from bot cover. Verify the full replay. Separately, scrub one station’s view and correct a bad post-run suggestion by hand.
+- W6 · Another crew takes the tug — Host with one command. Test keyboard play, hints and alerts. With consent, can a second crew explain the cost from a selected replay? Check the full hash separately. Record stalls and missing evidence.
 
-The [crew trial and authoring guide](docs/crew-trial.md) maps demos to existing quests and separate experiments. For the March 1 disconnect and replay review, use DC-Q42 for separate instruments, DC-Q69 for handover, DC-Q72 for replay and DC-Q75 for consent and evidence. Ask each crew separately what the burn cost before showing the debrief. Keep the trial open if a facilitator gives the answer or the second crew cannot reproduce the outcome.
+The [crew trial and authoring guide](docs/crew-trial.md) maps demos to existing quests and separate experiments. For the March 1 disconnect and replay review, use DC-Q42 for separate instruments, DC-Q69 for handover, DC-Q72 for replay and DC-Q75 for consent and evidence. Preview a second mission offline. Ask each crew separately what the burn cost before showing the debrief. Keep the trial open if a facilitator gives the answer or the second crew cannot reproduce the outcome.
 
 ### Q2 · Mar–May 2027 · v0.2 · Give the next crew a different wreck
 

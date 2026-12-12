@@ -14,17 +14,16 @@ Our goal is for a different crew to meet Wick years later on another communityâ€
 
 ## Try the crossing on the draft branch
 
-[PR #27](https://github.com/thepianistdirector/drift-concord/pull/27) has a short browser rehearsal. On a clean checkout, run
+[PR #27](https://github.com/thepianistdirector/drift-concord/pull/27) has a short browser rehearsal. Review the pinned draft first. In a clean checkout with Node 24, run
 
 ```sh
-git fetch origin feat/first-crossing
-git switch --detach FETCH_HEAD
+git fetch origin 534b026ec7053ea87595a3f574a5541458244c43 && git switch --detach 534b026ec7053ea87595a3f574a5541458244c43
 npm install --no-package-lock
 npm run build
 node examples/crossing/server.mjs
 ```
 
-Open `http://127.0.0.1:3000` in four fresh tabs. Pick one lead per tab. Try Core, Clamp, 6 MW and Gap. When the breaker trips, set 3 MW and take Wide. Expect 200 credits for the recorder. [Trusted LAN setup and rejoin instructions](https://github.com/thepianistdirector/drift-concord/tree/feat/first-crossing/examples/crossing). Stop the server and use `git switch -` to return.
+Open `http://127.0.0.1:3000` in four isolated foreground windows. Pick one seat per window. Hidden tabs can appear away. Try Core, Clamp, 6 MW and Gap. When the breaker trips, set 3 MW and take Wide. Expect 200 credits for the recorder. [Trusted LAN setup and rejoin instructions](https://github.com/thepianistdirector/drift-concord/tree/534b026ec7053ea87595a3f574a5541458244c43/examples/crossing). Stop the server and use `git switch -` to return.
 
 ### What would you give up?
 
@@ -41,7 +40,7 @@ Three separate drafts extend that decision. [Replay Theater](https://github.com/
 
 ## Try a blackout on main
 
-Use Node.js 22 or 24 and npm from the repository root. CI uses 22.
+Use Node.js 24 and npm from the repository root. CI uses Node 22. The sector draft needs 22.13+ on the 22.x line or Node 24+ for built-in SQLite.
 
 ```sh
 npm install --no-package-lock

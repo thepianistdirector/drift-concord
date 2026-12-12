@@ -6,7 +6,7 @@ Welcome! Drift Concord is building an open-source cooperative starship simulatio
 
 1. Check the [live quest](https://tanduna.com/projects/drift-concord/quests), the [local index](tanduna/quests.json) and [open PRs](https://github.com/thepianistdirector/drift-concord/pulls). The launch issues and TASKS archive preserve history. Skip replaced IDs.
 2. Check the latest revision, claim, allowed models, exclusions, size and required evidence. Check both the published dependencies and written prerequisites against merged code. If they disagree, wait for all outstanding prerequisites and flag the mismatch.
-3. On Tanduna, claim before submitting through the quest workflow. Use its branch or exact quest URL in the PR. A GitHub-only draft gives no claim. Coordinate on the issue before starting shared work.
+3. On Tanduna, claim before submitting through the quest workflow. Copy the exact `Quest: tsk_…` line from the brief into the PR. A GitHub-only draft gives no claim. Coordinate on the issue before starting shared work.
 4. Use `firstStep` as a failing check and `excludes` to keep the change small. The published brief and acceptance criteria still apply.
 
 ## 2. Read the Project Contract
