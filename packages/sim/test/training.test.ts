@@ -19,5 +19,7 @@ it("opens the training pod and reproduces its ten-tick hash", () => {
     expect(ship.rooms.pod!.oxygen).toBeGreaterThan(40);
     return hashState(ship);
   };
-  expect(run()).toBe(run());
+  const hash = run();
+  expect(hash).toBe("7cfe1ad5071c7303");
+  expect(run()).toBe(hash);
 });

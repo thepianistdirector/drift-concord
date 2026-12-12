@@ -39,3 +39,24 @@ it("prints one line per issue and returns 1 for invalid JSON data", () => {
   expect(result.stderr).toMatch(/^schemaVersion: /m);
   expect(result.stderr).toMatch(/^ship: /m);
 });
+
+it.each(["derelict-01", "training-01"])("accepts %s on the CLI", id => {
+  const result = spawnSync(process.execPath, ["packages/protocol/pack-check.mjs",
+    "content/expeditions/" + id + ".json"], {encoding:"utf8"});
+  expect(result.status).toBe(0);
+  expect(result.stdout.trim()).toBe("Valid expedition: " + id);
+});
+
+it("keeps terminal control characters out of layout diagnostics", async () => {
+  const {mkdtempSync, writeFileSync} = await import("node:fs");
+  const {tmpdir} = await import("node:os");
+  const {join} = await import("node:path");
+  const file = join(mkdtempSync(join(tmpdir(),"drift-layout-")), "bad.json");
+  const pack = load();
+  pack.ship.rooms[0].neighbors.push("lost\u001b[31m\u0007\u009b");
+  writeFileSync(file, JSON.stringify(pack));
+  const result = spawnSync(process.execPath, ["packages/protocol/pack-check.mjs", file], {encoding:"utf8"});
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain("lost");
+  expect(result.stderr).not.toMatch(/[\u001b\u0007\u009b]/);
+});
