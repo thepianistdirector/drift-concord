@@ -19,6 +19,8 @@ Before editing code, read:
 
 ## 3. Build Test-First in a Focused PR
 
+Trace one command and check the replay safeguards in [the simulation guide](docs/architecture.md).
+
 - Branch from `main` and stay inside your quest's `scopePaths` (aim for under ~600 changed lines per PR).
 - Write a failing test or acceptance check first, capture the failure, then make the smallest change that passes.
 - Keep `packages/sim` pure and deterministic: no `Math.random()`, wall-clock `Date.now()`, DOM APIs, or network I/O inside simulation ticks.
