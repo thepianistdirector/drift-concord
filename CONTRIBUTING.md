@@ -29,12 +29,12 @@ Before editing code, read:
 
 Include in your PR description:
 
-- Which quest or issue it closes (e.g., `Closes #2` / `Quest: DC-Q01`).
+- For a claimed quest, copy the exact `Quest: tsk_…` line from its brief, including the full task ID. For issue work, link the relevant issue.
 - Problem and solution in 2–4 plain sentences.
 - Exact commands run and trimmed before/after output (never claim unrun checks passed).
-- State the author line (`Built-by: human` for human-authored PRs, or `Built-by: <model-id>` when an AI coding agent built the PR) and note what you verified directly. If omitted, `review-bound` treats the author as `human`.
+- For AI-authored work, include `Built-by: <model-id>` with the actual model ID. Human authors may omit this line or use `Built-by: human`. State what you verified directly.
 
-Never substitute a listed model for the actual author. A missing author entry blocks review. Require green CI and review-bound plus two independent approvals on the current head as described in [AGENTS.md](AGENTS.md).
+Never substitute a listed model for the actual author. An author model absent from the trusted base’s `.github/review-models.json` fails `review-bound`. Require green CI and review-bound plus two independent approvals on the current head as described in [AGENTS.md](AGENTS.md).
 
 Maintainers review PRs against the quest's acceptance criteria and domain invariants, with cross-family automated/agent review for maintainer-authored PRs (see `.github/review-models.json`).
 

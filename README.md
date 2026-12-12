@@ -12,18 +12,18 @@ Our goal is for a different crew to meet Wick years later on another community�
 
 **Available on main · 12 Dec 2026** — Run the TypeScript simulation and break a ship in a test. There is no hosted game, network session or playable expedition on main yet. [First crossing design](docs/expeditions/derelict-01.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
-## Try the crossing on the draft branch
+## Try the short crossing
 
-[PR #27](https://github.com/thepianistdirector/drift-concord/pull/27) has a short browser rehearsal. Review the pinned draft first. In a clean checkout with Node 24, run
+[PR #27](https://github.com/thepianistdirector/drift-concord/pull/27) introduces a browser rehearsal. If your clean checkout already contains `examples/crossing/server.mjs`, skip the Git commands. Otherwise review the pinned revision before switching to it. Use Node 24.
 
 ```sh
-git fetch origin 534b026ec7053ea87595a3f574a5541458244c43 && git switch --detach 534b026ec7053ea87595a3f574a5541458244c43
+git fetch origin d581ffefa21708b9bd7fb4c63bfb0d227a28f337 && git switch --detach d581ffefa21708b9bd7fb4c63bfb0d227a28f337
 npm install --no-package-lock
 npm run build
 node examples/crossing/server.mjs
 ```
 
-Open `http://127.0.0.1:3000` in four isolated foreground windows. Pick one seat per window. Hidden tabs can appear away. Try Core, Clamp, 6 MW and Gap. When the breaker trips, set 3 MW and take Wide. Expect 200 credits for the recorder. [Trusted LAN setup and rejoin instructions](https://github.com/thepianistdirector/drift-concord/tree/534b026ec7053ea87595a3f574a5541458244c43/examples/crossing). Stop the server and use `git switch -` to return.
+Open `http://127.0.0.1:3000` in four isolated foreground windows. Pick one seat per window. Hidden tabs can appear away. Try Core, Clamp, 6 MW and Gap. When the breaker trips, set 3 MW and take Wide. Expect 200 credits for the recorder. [Trusted LAN setup and rejoin instructions](https://github.com/thepianistdirector/drift-concord/tree/d581ffefa21708b9bd7fb4c63bfb0d227a28f337/examples/crossing). Stop the server. If you switched revisions, use `git switch -` to return.
 
 ### What would you give up?
 
