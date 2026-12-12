@@ -80,6 +80,8 @@ export function createTable({ escort = false, settle, readings } = {}) {
         if (settle || relief) return fail(409);
         // A disconnected seat can still collect its own finished log after handoff.
         for (const [owner, member] of crew) {
+          // A volunteer may have missed the entire debrief. Require fresh cover next run.
+          if (action === "Next run") member.generation = ++generation;
           if (member.received === run) continue;
           const queue = pending.get(member.key) ?? [];
           queue.push({run, log:transcript(owner)});

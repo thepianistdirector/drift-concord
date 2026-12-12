@@ -213,3 +213,20 @@ test("a previous table's run 1 receipt cannot discard a new transcript", async t
   assert.notEqual(late.table,earlier);
   assert.deepEqual((await send(1,"","",200,undefined,{...stale,"x-table":late.table})).previous,[]);
 });
+
+test("cover expires across runs even if the volunteer misses the entire debrief", async t => {
+  const {send,expire} = await timedTable(t);
+  await send(2,"Core"); await send(3,"Clamp"); await send(1,"3 MW");
+  expire();
+  const cover = state => ({"x-cover":"Engineer","x-absence":String(state.absences.Engineer)});
+  const prior = cover(await send(2));
+  assert.equal((await send(2,"","",200,undefined,prior)).seat,"Engineer");
+  await send(0,"Wide");
+  await send(0,"Next run");
+  const back = await send(2,"","",200,undefined,prior);
+  assert.equal(back.run,2);
+  assert.equal(back.seat,"Explorer");
+  assert.doesNotMatch(back.reading,/Safe limit/);
+  await send(2,"3 MW","",409,back.revision,prior);
+  assert.equal((await send(2,"3 MW","",200,back.revision,cover(back))).seat,"Engineer");
+});
