@@ -95,3 +95,21 @@ it("frees hands and stations explicitly without losing either core", () => {
     { kind: "drop", actor: "ada" },
   ])).toEqual(crew);
 });
+
+it("keeps same-named stations in distinct rooms independent on older layouts", () => {
+  const rooms = manifest.ship.rooms.map(room => room.id === "spine"
+    ? { ...room, stations: [...room.stations, "helm"] } : room);
+  const legacy = { ...manifest, ship: { ...manifest.ship, rooms } };
+  const initial = createCrew(legacy, [{id:"ada", roomId:"bridge"}, {id:"lee", roomId:"spine"}]);
+  const seated = stepCrew(initial, createShipSystemsState(legacy), [
+    {kind:"station", actor:"ada", station:"helm"},
+    {kind:"station", actor:"lee", station:"helm"},
+  ]);
+  expect(seated.members.map(member => member.station)).toEqual(["helm", "helm"]);
+});
+
+it("ignores malformed events without losing later commands", () => {
+  const initial = start("bridge");
+  const junk = [null, undefined, false] as unknown as Parameters<typeof stepCrew>[2];
+  expect(stepCrew(initial, ship, [...junk, walk("spine")])).toEqual(stepCrew(initial, ship, [walk("spine")]));
+});

@@ -35,6 +35,7 @@ export function stepCrew(
   const members = [...state.members];
   const cargo: CargoLocation[] = [...state.cargo];
   for (const event of events) {
+    if (!event || typeof event !== "object") continue;
     const index = members.findIndex(member => member.id === event.actor);
     const actor = members[index];
     if (!actor) continue;
@@ -59,7 +60,7 @@ export function stepCrew(
         const { station } = event;
         if (station !== null) {
           if (!state.stations.some(s => s.roomId === roomId && s.id === station)) break;
-          if (members.some(member => member.station === station)) break;
+          if (members.some(member => member.roomId === roomId && member.station === station)) break;
         }
         members[index] = { ...actor, station };
         break;
