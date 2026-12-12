@@ -24,7 +24,8 @@ it("seeks without future orders, presents relief and hides unshared instruments 
   expect(frame(tape,6,true).limit).toBeNull();
   expect(frame(tape,7).limit).toBe(6);
   expect(frame(tape,8).current.relief).toBe(true);
-  expect(frame(tape,8).tripped).toBe(false);
+  expect(frame(tape,8).tripped).toBe(true);
+  expect(frame(tape,9).tripped).toBe(false);
   expect(frame(tape,8).outcome).toBeNull();
   expect(frame(tape,9).outcome).toEqual(run.outcome);
   expect(JSON.stringify(frame(tape,4))).not.toMatch(/tow|mw":5|200 cr/i);
@@ -65,4 +66,15 @@ it("reads the scripted crossing recording and a redacted selection", async () =>
   expect(frame(tape,9).outcome).toContain("Wick in tow");
   const selection = {format:data.format, seat:data.seat, events:data.events.slice(5)};
   expect(frame(readStation(selection),4)).toMatchObject({missing:true,gap:null,limit:6,outcome:null});
+});
+
+it("signals missing evidence before the next order and keeps a truncated prefix visible", () => {
+  const cut = readStation({...run, events:[...run.events.slice(0,4), run.events[8]]});
+  expect(frame(cut,4).gapAhead).toBe(true);
+  expect(frame(cut,5).orders).toEqual({Pilot:"Gap"});
+  const full = readStation(run);
+  expect(frame(full,4).gapAhead).toBe(false);
+  expect(frame(full,1).missing).toBe(false);
+  const tail = Array.from({length:512},(_,i)=>order(i+2,"Explorer","Core"));
+  expect(frame(readStation({...run,events:tail,outcome:undefined}),512).missing).toBe(true);
 });

@@ -105,7 +105,11 @@ function seek(n) {
   }
   const end = count === tape.events.length;
   el("result").textContent = state.outcome || (end ? "End of selection. No result supplied." : "");
-  el("note").textContent = state.missing ? "Some steps are absent. Earlier readings and orders were cleared." : "";
+  el("note").textContent = [
+    state.missing && "Some steps are absent. Earlier readings and orders were cleared.",
+    state.tripped && "Breaker still tripped until the Pilot commits a safe burn.",
+    state.gapAhead && "Steps omitted before the next order. These readings and orders may have changed.",
+  ].filter(Boolean).join(" ");
   if (end) pause();
 }
 async function project() {
@@ -153,9 +157,12 @@ el("back").onclick = () => { pause(); seek(count-1); };
 el("forward").onclick = () => { pause(); seek(count+1); };
 el("decision").onclick = () => {
   pause();
-  const next = tape.events.findIndex((e,i) => i >= count && e.actor === "Pilot" && !e.call);
+  const next = tape.events.findIndex((e,i) => i > count && e.actor === "Pilot" && !e.call);
   if (next >= 0) seek(next);
-  else el("note").textContent = "No further burn in this selection.";
+  else {
+    seek(count);
+    el("note").textContent += " No further burn in this selection.";
+  }
 };
 el("own").onchange = project;
 el("close").onclick = clear;

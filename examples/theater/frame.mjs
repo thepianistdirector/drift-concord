@@ -75,9 +75,10 @@ export function frame(tape, count, own = false) {
       state.tripped = true;
       delete state.orders.Engineer;
     }
-    if (e.actor === "Engineer" && !e.call) state.tripped = false;
+    if (e.actor === "Pilot" && !e.call && !e.trip) state.tripped = false;
   }
-  return { ...state, missing, seat:tape.seat, outcome:count === tape.events.length ? tape.outcome : null };
+  const gapAhead = count < tape.events.length && tape.events[count].step !== previous + 1;
+  return { ...state, missing, gapAhead, seat:tape.seat, outcome:count === tape.events.length ? tape.outcome : null };
 }
 
 // This is a checksum of the chosen station view, never an authoritative simulation hash.
