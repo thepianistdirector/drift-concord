@@ -128,9 +128,14 @@ if (existsSync(modelsPath)) {
     const models = JSON.parse(readFileSync(modelsPath, "utf8"));
     const expected = {
       "claude-opus-5-5": "anthropic",
-      "gpt-6.2-astra": "openai",
+      "gpt-6.3-astra": "openai",
       "gemini-4-neon": "google",
     };
+    for (const [id, family] of Object.entries(models)) {
+      if ((family === "openai" || /^gpt(?:-|$)/i.test(id)) && id !== "gpt-6.3-astra") {
+        errors.push(`.github/review-models.json: unexpected OpenAI model ${id}`);
+      }
+    }
     for (const [id, family] of Object.entries(expected)) {
       if (models[id] !== family) {
         errors.push(`.github/review-models.json: expected ${id} -> ${family}, got ${JSON.stringify(models[id])}`);
