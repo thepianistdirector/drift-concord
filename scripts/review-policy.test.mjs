@@ -69,3 +69,9 @@ test("a historical base reads its own mapping without relabeling evidence", asyn
   assert.equal(await evaluate(current,[opus,neon],historical),"failure");
   assert.equal(await evaluate(previous,[opus,neon]),"failure");
 });
+
+test("both author and reviewer identities require explicit model entries", async () => {
+  assert.equal(await evaluate("constructor",[opus,neon]),"failure");
+  assert.equal(await evaluate(opus,["toString","valueOf"]),"failure");
+  assert.equal(await evaluate(opus,[current,neon],{...policy,[neon]:"Google"}),"failure");
+});

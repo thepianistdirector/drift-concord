@@ -78,7 +78,9 @@ jobs:
 
             const builtByMatch = (pr.body || '').match(/^Built-by:\s*(\S+)/m);
             const authorModel = builtByMatch ? builtByMatch[1] : 'human';
-            const authorFamily = authorModel === 'human' ? 'human' : allowlist[authorModel];
+            const familyOf = id => typeof id === 'string' && Object.hasOwn(allowlist, id)
+              && ['anthropic', 'google', 'openai'].includes(allowlist[id]) ? allowlist[id] : null;
+            const authorFamily = authorModel === 'human' ? 'human' : familyOf(authorModel);
             if (!authorFamily) {
               const msg = `Author model ${authorModel} not in base .github/review-models.json`;
               await setStatus('failure', msg);
@@ -120,7 +122,7 @@ jobs:
                 errors.push(`Comment ${c.id}: author_model ${rec.author_model} != Built-by ${authorModel}`);
                 continue;
               }
-              const reviewerFamily = allowlist[rec.reviewer_model];
+              const reviewerFamily = familyOf(rec.reviewer_model);
               if (!reviewerFamily) {
                 errors.push(`Comment ${c.id}: reviewer_model ${rec.reviewer_model} not allowlisted`);
                 continue;
