@@ -3,7 +3,8 @@ const put = (id, text) => { if (el(id).textContent !== text) el(id).textContent 
 const key = sessionStorage.crossing ||= [...crypto.getRandomValues(new Uint8Array(24))]
   .map(x => x.toString(16).padStart(2, "0")).join("");
 let cover = "", busy = false, last = "", revision = -1;
-let message = "";
+let message = "", absence = "", received = 0;
+const recordings = new Map();
 
 async function sync(headers = {}) {
   if (busy) {
@@ -14,7 +15,8 @@ async function sync(headers = {}) {
   try {
     const response = await fetch("/table", {
       method: "POST", signal: AbortSignal.timeout(4000),
-      headers: { "x-seat-key": key, "x-cover": cover, "x-revision": revision, ...headers },
+      headers: { "x-seat-key": key, "x-cover": cover, "x-revision": revision,
+        "x-absence": absence, "x-received": received, ...headers },
     });
     if (!response.ok) {
       message = "The table changed. Check the seats and orders, then try again.";
@@ -24,7 +26,10 @@ async function sync(headers = {}) {
     const state = await response.json();
     put("status", state.mine ? "Connected · " + state.mine : "Connected · 4–6 friends");
     if (JSON.stringify(state) !== last) {
-      if (cover !== state.seat) cover = "";
+      if (cover !== state.seat) cover = absence = "";
+      for (const item of state.previous) recordings.set(item.run, item.log);
+      if (state.log) recordings.set(state.run, state.log);
+      for (const run of recordings.keys()) received = Math.max(received, run);
       revision = state.revision;
       render(state);
       last = JSON.stringify(state);
@@ -49,7 +54,7 @@ function render(s) {
   const pick = !s.seat;
   put("name", s.seat || "Choose a seat");
   put("run", "RUN " + String(s.run).padStart(2, "0") + (cover ? " / COVERING" : " / CREW TABLE"));
-  put("instruction", pick ? "Share this page with three friends. Fill the first four seats to bring the recorder home. Spotter and Rigger are optional."
+  put("instruction", pick && s.finished ? "This crossing has finished. Wait for the next crew table." : pick ? "Share this page with three friends. Fill the first four seats to bring the recorder home. Spotter and Rigger are optional."
     : s.result || s.reading);
   put("rule", (s.escort ? "Wick remembers your last crew. Follow Wick at 3 MW in 1 beat. "
     : "Tow Wick instead of chilling the core. Choose Core, free 1 MW and allow 1 extra beat for the tow. ") +
@@ -66,14 +71,14 @@ function render(s) {
       row.append(span);
     }
     el("crew").append(row);
-    if (pick && status === "Open") button("actions", name, () => sync({ "x-join": name }));
+    if (pick && !s.finished && status === "Open") button("actions", name, () => sync({ "x-join": name }));
   }
   for (const action of s.actions || []) {
     button("actions", action, () => sync({ "x-order": action }), action === s.orders[s.seat]);
   }
   if (s.log) {
     const label = document.createElement("p");
-    label.textContent = "Replay your station before handing over. This file includes your own readings. Passing the helm opens all seats to a new crew.";
+    label.textContent = "Your replay includes private readings. Save it before refreshing or leaving this tab.";
     el("log").append(label);
     const lines = document.createElement("ol");
     for (const e of s.log.events) {
@@ -84,21 +89,24 @@ function render(s) {
       lines.append(item);
     }
     el("log").append(lines);
-    button("log", "Save " + s.log.seat + " replay", () => {
+  }
+  for (const [run, log] of recordings) {
+    const label = run === s.run ? "Save " + log.seat + " replay" : "Save run " + run + " · " + log.seat;
+    button("log", label, () => {
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(s.log, null, 2)], { type: "application/json" }));
-      a.download = s.log.seat + ".json";
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(log, null, 2)], { type: "application/json" }));
+      a.download = log.seat + "-run-" + run + ".json";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });
   }
   if (cover) button("cover", "Back to my seat", () => { cover = ""; sync(); });
   for (const name of s.cover) {
-    if (name !== cover) button("cover", "Cover " + name, () => { cover = name; sync(); });
+    if (name !== cover) button("cover", "Cover " + name, () => { cover = name; absence = s.absences[name]; sync(); });
   }
   put("calls", (s.calls || []).join("  /  "));
   const waiting = s.seat === "Pilot" && s.actions.length === 1 && !s.result;
-  put("notice", message || (s.tripped ? "Breaker tripped. Thrust lost. Delay +" + s.trips +
+  put("notice", s.closed ? "Table closed. Ask the operator to host the next crossing." : message || (s.tripped ? "Breaker tripped. Thrust lost. Delay +" + s.trips +
     " beat(s). Set a safe burn and commit again." : waiting ? "Waiting for power, salvage and clamp orders."
     : s.result && s.seat !== "Pilot" ? "The Pilot can start another run." : ""));
   message = "";

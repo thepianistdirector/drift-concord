@@ -89,3 +89,16 @@ it("gives four people two viable endings from the actual opening seed", () => {
   expect(run("Tow Wick", "6 MW", "Gap").rescued).toBe(true);
   expect(run("Tow Wick", "3 MW", "Wide").rescued).toBe(false);
 });
+
+it("runs the HTTP table regressions against the built workspace", async () => {
+  const { execFileSync } = await import("node:child_process");
+  execFileSync(process.execPath, ["--test", "examples/crossing/table.test.mjs"], {stdio:"inherit"});
+}, 30000);
+
+it("reports the actual manifest payout on the completed turn", () => {
+  const ready = act({ ...loaded, core: 300 }, "Engineer", "3 MW");
+  const end = act(ready, "Pilot", "Wide");
+  expect(end.credits).toBe(500);
+  expect(end.result).toContain("500 cr");
+  expect(act(ready, "Pilot", "Gap").credits).toBe(0);
+});

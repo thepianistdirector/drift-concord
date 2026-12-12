@@ -13,6 +13,7 @@ interface Crossing {
   calls: Partial<Record<Seat, string>>;
   orders: Partial<Record<Seat, string>>;
   result: string;
+  credits: number;
   recorder: number;
   core: number;
   windowBeats: number;
@@ -30,7 +31,7 @@ export function crossing(pack: ExpeditionManifest, seed: number, escort = false,
   return {
     ship: createShipSystemsState(pack), escort, rescued: false, windowBeats: drill?.beats ?? 5,
     gap: drill?.gap ?? rng.nextInt(5, 7), spare: drill?.limit ?? rng.nextInt(5, 6),
-    trips: 0, calls: {}, orders: {}, result: "", recorder: value("black-box"), core: value("nav-core"),
+    trips: 0, calls: {}, orders: {}, result: "", credits: 0, recorder: value("black-box"), core: value("nav-core"),
   };
 }
 
@@ -108,8 +109,9 @@ export function act(s: Crossing, seat: Seat, choice: string): Crossing {
     : rescued ? "Wick in tow. Cold core lost"
     : tow ? "Tide missed. Core lost, Wick adrift"
     : released ? "Core released for power" : cost > coreBeats ? "Core window closed" : "";
+  const credits = burn < need ? 0 : s.recorder + (leave ? 0 : s.core);
   const result = burn < need
     ? `Missed the gap. Tug diverted to Haven empty. ${trace}`
-    : `${leave || "Recorder and core aboard"} · ${s.recorder + (leave ? 0 : s.core)} cr. ${trace} ${cost} beats used.`;
-  return { ...s, orders, ship, result, rescued, cargo: burn < need ? "empty" : leave ? "recorder" : "core" };
+    : `${leave || "Recorder and core aboard"} · ${credits} cr. ${trace} ${cost} beats used.`;
+  return { ...s, orders, ship, result, credits, rescued, cargo: burn < need ? "empty" : leave ? "recorder" : "core" };
 }

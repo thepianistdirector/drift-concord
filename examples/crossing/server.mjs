@@ -2,7 +2,8 @@ import { pathToFileURL } from "node:url";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { validateExpeditionManifest } from "@drift-concord/protocol";
-import { act, crossing, instrument, seats, view } from "@drift-concord/sim";
+import { crossingDemo } from "@drift-concord/sim";
+const { act, crossing, instrument, seats, view } = crossingDemo;
 
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
 const pack = validateExpeditionManifest(JSON.parse(read("../../content/expeditions/derelict-01.json")));
@@ -19,6 +20,16 @@ export function createTable({ escort = false, settle, readings } = {}) {
   let run = 1;
   let revision = 0;
   let log = [];
+  let step = 0;
+  let generation = 0;
+  const pending = new Map();
+  function transcript(mine) {
+    return {
+      format: "drift.station/1", seat: mine, outcome: game.result,
+      events: log.map(({ event, mw }) =>
+        event.actor === mine && mw !== null ? { ...event, mw } : event),
+    };
+  }
   let game = crossing(pack.manifest, 7, escort, readings);
   return createServer((req, res) => {
     res.setHeader("Cache-Control", "no-store");
@@ -32,35 +43,54 @@ export function createTable({ escort = false, settle, readings } = {}) {
     if (req.url !== "/table" || req.method !== "POST") return fail(404);
     const key = req.headers["x-seat-key"];
     if (typeof key !== "string" || !/^[a-f0-9]{48}$/.test(key)) return fail(400);
+    const received = Number(req.headers["x-received"]);
+    if (pending.has(key) && Number.isSafeInteger(received) && received <= run) {
+      const remaining = pending.get(key).filter(item => item.run > received);
+      if (remaining.length) pending.set(key, remaining);
+      else pending.delete(key);
+    }
     const now = Date.now();
     const away = seat => now - crew.get(seat).seen > 12000;
     let mine = seats.find(seat => crew.get(seat)?.key === key);
     const join = req.headers["x-join"];
     if (!mine && join) {
-      if (!seats.includes(join) || crew.has(join)) return fail(409);
-      crew.set(join, { key, seen: now });
+      if (game.result || !seats.includes(join) || crew.has(join)) return fail(409);
+      crew.set(join, { key, seen: now, generation: ++generation });
       mine = join;
     }
     if (mine) {
+      // End the old grant even when the returning player issues no orders.
+      if (away(mine)) crew.get(mine).generation = ++generation;
       crew.get(mine).seen = now;
+      if (game.result && received === run) crew.get(mine).received = run;
     }
-    const cover = seats.slice(0, 4).filter(seat => crew.has(seat) && away(seat));
+    const cover = !mine || game.result ? [] : seats.slice(0, 4).filter(seat => crew.has(seat) && away(seat));
     const requested = req.headers["x-cover"];
-    const seat = mine && cover.includes(requested) ? requested : mine;
+    const absences = Object.fromEntries(cover.map(name => [name, crew.get(name).generation]));
+    const relief = cover.includes(requested) && String(absences[requested]) === req.headers["x-absence"];
+    let seat = relief ? requested : mine;
     const action = req.headers["x-order"];
     if (action) {
-      if (requested && requested !== seat) return fail(409);
+      if (requested && !relief) return fail(409);
       if (!seat || req.headers["x-revision"] !== String(revision)) return fail(409);
       if (!view(game, seat).actions.includes(action)) return fail(400);
       if (action === "Next run" || action === "Pass the helm") {
-        if (settle) return fail(409);
+        if (settle || relief) return fail(409);
+        // A disconnected seat can still collect its own finished log after handoff.
+        for (const [owner, member] of crew) {
+          if (member.received === run) continue;
+          const queue = pending.get(member.key) ?? [];
+          queue.push({run, log:transcript(owner)});
+          pending.set(member.key, queue);
+        }
+        step = 0;
         game = crossing(pack.manifest, 6 + ++run, game.rescued, readings);
         log = [];
         if (action === "Pass the helm") {
           crew.clear();
           revision++;
           res.setHeader("Content-Type", "application/json");
-          return res.end(JSON.stringify({ revision, run, cover: [],
+          return res.end(JSON.stringify({ revision, run, cover: [], previous: pending.get(key) ?? [],
             seats: seats.map(name => ({ name, status: "Open" })) }));
         }
       } else {
@@ -74,7 +104,7 @@ export function createTable({ escort = false, settle, readings } = {}) {
           }
         }
         game = next;
-        const event = { step: revision + 1, actor: seat, order: action, relief: seat !== mine };
+        const event = { step: ++step, actor: seat, order: action, relief: seat !== mine };
         if (action.startsWith("Call ")) event.call = instrument(before, seat);
         if (seat === "Pilot" && game.trips > before.trips) event.trip = true;
         log.push({ event, mw: instrument(before, seat) });
@@ -84,17 +114,16 @@ export function createTable({ escort = false, settle, readings } = {}) {
       revision++;
     }
     res.setHeader("Content-Type", "application/json");
+    if (game.result) seat = mine;
     res.end(JSON.stringify({
-      mine, seat, revision, run, cover: mine ? cover : [],
+      mine, seat, revision, run, cover: game.result ? [] : cover, absences: game.result ? {} : absences,
+      finished: Boolean(game.result), closed: Boolean(settle && game.result),
       seats: seats.map(name => ({ name, status: !crew.has(name) ? "Open" : away(name) ? "Away" : "Aboard" })),
       ...(seat ? view(game, seat) : {}),
       ...(settle && game.result ? { actions: [] } : {}),
       // Never export a covered station's private instrument or a live run.
-      log: game.result && mine ? {
-        format: "drift.station/1", seat: mine, outcome: game.result,
-        events: log.map(({ event, mw }) =>
-          event.actor === mine && mw !== null ? { ...event, mw } : event),
-      } : undefined,
+      log: game.result && mine ? transcript(mine) : undefined,
+      previous: pending.get(key) ?? [],
     }));
   });
 }
