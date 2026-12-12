@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
@@ -16,6 +17,7 @@ const files = new Map([
 
 // Single trusted playtest table. No persistent accounts, chat or public hosting.
 export function createTable({ escort = false, settle, readings } = {}) {
+  const table = randomUUID();
   const crew = new Map();
   let run = 1;
   let revision = 0;
@@ -43,7 +45,7 @@ export function createTable({ escort = false, settle, readings } = {}) {
     if (req.url !== "/table" || req.method !== "POST") return fail(404);
     const key = req.headers["x-seat-key"];
     if (typeof key !== "string" || !/^[a-f0-9]{48}$/.test(key)) return fail(400);
-    const received = Number(req.headers["x-received"]);
+    const received = req.headers["x-table"] === table ? Number(req.headers["x-received"]) : 0;
     if (pending.has(key) && Number.isSafeInteger(received) && received <= run) {
       const remaining = pending.get(key).filter(item => item.run > received);
       if (remaining.length) pending.set(key, remaining);
@@ -90,7 +92,7 @@ export function createTable({ escort = false, settle, readings } = {}) {
           crew.clear();
           revision++;
           res.setHeader("Content-Type", "application/json");
-          return res.end(JSON.stringify({ revision, run, cover: [], previous: pending.get(key) ?? [],
+          return res.end(JSON.stringify({ table, revision, run, cover: [], previous: pending.get(key) ?? [],
             seats: seats.map(name => ({ name, status: "Open" })) }));
         }
       } else {
@@ -116,7 +118,7 @@ export function createTable({ escort = false, settle, readings } = {}) {
     res.setHeader("Content-Type", "application/json");
     if (game.result) seat = mine;
     res.end(JSON.stringify({
-      mine, seat, revision, run, cover: game.result ? [] : cover, absences: game.result ? {} : absences,
+      table, mine, seat, revision, run, cover: game.result ? [] : cover, absences: game.result ? {} : absences,
       finished: Boolean(game.result), closed: Boolean(settle && game.result),
       seats: seats.map(name => ({ name, status: !crew.has(name) ? "Open" : away(name) ? "Away" : "Aboard" })),
       ...(seat ? view(game, seat) : {}),

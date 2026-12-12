@@ -3,7 +3,7 @@ const put = (id, text) => { if (el(id).textContent !== text) el(id).textContent 
 const key = sessionStorage.crossing ||= [...crypto.getRandomValues(new Uint8Array(24))]
   .map(x => x.toString(16).padStart(2, "0")).join("");
 let cover = "", busy = false, last = "", revision = -1;
-let message = "", absence = "", received = 0;
+let message = "", absence = "", table = "", received = 0;
 const recordings = new Map();
 
 async function sync(headers = {}) {
@@ -16,7 +16,7 @@ async function sync(headers = {}) {
     const response = await fetch("/table", {
       method: "POST", signal: AbortSignal.timeout(4000),
       headers: { "x-seat-key": key, "x-cover": cover, "x-revision": revision,
-        "x-absence": absence, "x-received": received, ...headers },
+        "x-absence": absence, "x-table": table, "x-received": received, ...headers },
     });
     if (!response.ok) {
       message = "The table changed. Check the seats and orders, then try again.";
@@ -27,9 +27,16 @@ async function sync(headers = {}) {
     put("status", state.mine ? "Connected · " + state.mine : "Connected · 4–6 friends");
     if (JSON.stringify(state) !== last) {
       if (cover !== state.seat) cover = absence = "";
-      for (const item of state.previous) recordings.set(item.run, item.log);
-      if (state.log) recordings.set(state.run, state.log);
-      for (const run of recordings.keys()) received = Math.max(received, run);
+      if (table !== state.table) {
+        table = state.table;
+        received = 0;
+        cover = absence = "";
+      }
+      for (const {run, log} of [...state.previous, state]) {
+        if (!log) continue;
+        recordings.set(table + ":" + run, {table, run, log});
+        received = Math.max(received, run);
+      }
       revision = state.revision;
       render(state);
       last = JSON.stringify(state);
@@ -90,12 +97,14 @@ function render(s) {
     }
     el("log").append(lines);
   }
-  for (const [run, log] of recordings) {
-    const label = run === s.run ? "Save " + log.seat + " replay" : "Save run " + run + " · " + log.seat;
+  for (const {table, run, log} of recordings.values()) {
+    const prefix = table === s.table ? "" : "table " + table.slice(0,8) + " · ";
+    const label = !prefix && run === s.run ? "Save " + log.seat + " replay"
+      : "Save " + prefix + "run " + run + " · " + log.seat;
     button("log", label, () => {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(log, null, 2)], { type: "application/json" }));
-      a.download = log.seat + "-run-" + run + ".json";
+      a.download = log.seat + "-run-" + run + "-" + table.slice(0,8) + ".json";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });

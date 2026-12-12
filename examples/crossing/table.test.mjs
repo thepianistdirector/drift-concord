@@ -74,7 +74,7 @@ test("a fresh crew inherits a route but no seat history or private numbers", asy
   const late = await send(1);
   assert.equal(late.log, undefined);
   assert.equal(late.previous[0].log.seat, "Engineer");
-  assert.equal((await send(1,"","",200,undefined,{"x-received":"1"})).previous.length,0);
+  assert.equal((await send(1,"","",200,undefined,{"x-table":late.table,"x-received":"1"})).previous.length,0);
   for (const [i, name] of seats.entries()) await send(i + 4, "", name);
   await send(6, "Core");
   await send(7, "Clamp");
@@ -187,4 +187,29 @@ test("513 orders retain 512 with the real missing prefix", async t => {
   await send(2,"Core"); await send(3,"Clamp"); await send(1,"3 MW");
   const events = (await send(0,"Wide")).log.events;
   assert.deepEqual([events.length, events[0].step, events.at(-1).step], [512,2,513]);
+});
+
+test("a previous table's run 1 receipt cannot discard a new transcript", async t => {
+  const old = await table(t);
+  for (const [i, name] of ["Pilot","Engineer","Explorer","Quartermaster"].entries()) await old(i,"",name);
+  await old(1,"3 MW");
+  await old(2,"Core");
+  await old(3,"Clamp");
+  await old(0,"Wide");
+  const earlier = (await old(1)).table;
+  assert.ok(earlier);
+  const send = await table(t);
+  const stale = {"x-table":earlier, "x-received":"1"};
+  for (const [i, name] of ["Pilot","Engineer","Explorer","Quartermaster"].entries())
+    await send(i,"",name,200,undefined,stale);
+  await send(1,"3 MW");
+  await send(2,"Core");
+  await send(3,"Clamp");
+  await send(0,"Wide");
+  await send(0,"Next run");
+  const late = await send(1,"","",200,undefined,stale);
+  assert.equal(late.previous.length,1);
+  assert.equal(late.previous[0].log.seat,"Engineer");
+  assert.notEqual(late.table,earlier);
+  assert.deepEqual((await send(1,"","",200,undefined,{...stale,"x-table":late.table})).previous,[]);
 });
