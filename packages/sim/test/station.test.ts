@@ -156,5 +156,31 @@ if (existsSync("packages/sim/src/crossing.ts")) {
     const result = spawnSync(process.execPath, ["examples/station/compare.mjs"], {encoding:"utf8"});
     expect(result.status,result.stderr).toBe(0);
     expect(result.stdout).toContain("480 plans checked against the crossing");
+    console.log(result.stdout.trim());
   });
 }
+
+it("keeps authored revisions and undo when consent changes no reading", async () => {
+  const {selection, revise, updateReadings} = await import("../../../examples/station/operations.mjs");
+  const steps = [1,2,3,4,5,6];
+  const original = reconstruct().drill;
+  const manual = revise(original,{beats:6});
+  const edit = accept(manual,run("scenario.branch",{drill:manual,goal:"cargo"}).proposal);
+  const next = selection(source,steps,true).report.drill;
+  const kept = updateReadings(edit.current,original,next,new Set(["beats"]));
+  expect(kept).toBe(edit.current);
+  expect(undo(kept,edit)).toMatchObject({...manual,revision:4});
+});
+
+it("invalidates stale proposals on consent changes without overwriting authored inputs", async () => {
+  const {updateReadings} = await import("../../../examples/station/operations.mjs");
+  const prev = reconstruct().drill;
+  const changed = {...prev,limit:null};
+  const manual = {...prev,beats:6,revision:2};
+  const proposal = run("scenario.branch",{drill:manual,goal:"cargo"}).proposal;
+  const next = updateReadings(manual,prev,changed,new Set(["beats"]));
+  expect(next).toMatchObject({beats:6,revision:3,limit:null});
+  const authored = updateReadings(manual,prev,changed,new Set(["limit"]));
+  expect(authored).toMatchObject({beats:6,revision:3,limit:5});
+  expect(() => accept(authored,proposal)).toThrow(/stale/i);
+});

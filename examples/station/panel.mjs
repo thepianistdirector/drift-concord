@@ -1,6 +1,7 @@
-import { operate, accept, undo, validate, revise, selection } from "./operations.mjs";
+import { operate, accept, undo, validate, revise, selection, updateReadings } from "./operations.mjs";
 const el = id => document.getElementById(id);
 let log, report, drill, last, pending;
+const authored = new Set();
 function status(text) { el("status").textContent = text; }
 function clear() {
   pending = null;
@@ -19,21 +20,38 @@ function show() {
   el("current").textContent = [drill.course, drill.clamp, drill.power+" MW"].join(" · ");
   status("Revision "+drill.revision+" · "+el("current").textContent);
 }
-function rebuild() {
+function projectSelection() {
   const boxes = [...el("events").querySelectorAll("input")];
   const steps = boxes.filter(box => box.checked).map(box => Number(box.value));
+  const review = selection(log,steps,el("own").checked);
+  boxes.forEach((box,i) => { box.nextSibling.textContent = " " + review.labels[i]; });
+  return review.report;
+}
+function refreshConsent() {
+  const previous = report;
+  report = null;
+  report = projectSelection();
+  if (!report || !previous) return;
+  const next = updateReadings(drill,previous.drill,report.drill,authored);
+  if (next === drill) return;
+  drill = next;
+  last = null;
+  el("proposal").value = "";
+  show();
+  status("Station readings changed. Review the updated drill before proposing another edit.");
+}
+function rebuild() {
+  authored.clear();
   report = drill = last = null;
   el("proposal").value = "";
   el("undo").disabled = true;
   el("current").textContent = "";
   clear();
-  const review = selection(log,steps,el("own").checked);
-  boxes.forEach((box,i) => { box.nextSibling.textContent = " " + review.labels[i]; });
-  report = review.report;
+  report = projectSelection();
   if (!report) { status("Select at least one step."); return; }
   drill = report.drill;
   show();
-  status(log.seat+" · "+steps.length+" steps selected. Review before sharing.");
+  status(log.seat+" · "+report.log.events.length+" steps selected. Review before sharing.");
 }
 function load(data) {
   const steps = data.events.map(e=>e.step);
@@ -67,6 +85,7 @@ for (const [key, values] of Object.entries({gap:[4,5,6,7],limit:[5,6],beats:[5,6
     const value = Number(el(key).value) || null;
     el(key).value = drill[key] ?? "";
     drill = revise(drill, { [key]:value });
+    authored.add(key);
     last = null;
     show();
   }, "change");
@@ -81,7 +100,7 @@ on("proposal",clear,"input");
 on("accept",()=>{ last=accept(drill,pending); drill=last.current; show(); });
 on("undo",()=>{ drill=undo(drill,last); last=null; show(); });
 on("events",rebuild,"change");
-on("own",rebuild,"change");
+on("own",refreshConsent,"change");
 for (const id of ["load","reopen"]) on(id,async()=>{
   const file=el(id).files[0];
   el(id).value="";

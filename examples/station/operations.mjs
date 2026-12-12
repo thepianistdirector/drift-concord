@@ -161,6 +161,15 @@ export function selection(log, steps, instruments) {
   const labels = log.events.map(e => describe(visible.get(e.step) ?? {...e,mw:undefined}));
   return {report,labels};
 }
+// Consent only affects readings inferred from the selection. An unchanged
+// projection keeps the current revision, including any pending edit or undo.
+export function updateReadings(drill, before, after, authored) {
+  const changed = ["gap","limit"].filter(key => before[key] !== after[key]);
+  if (!changed.length) return drill;
+  const patch = {};
+  for (const key of changed) if (!authored.has(key)) patch[key] = after[key];
+  return revise(drill,patch);
+}
 export function revise(drill, change) {
   validate(drill, true);
   check(drill.revision < 1e9, "Revision limit reached. This drill is read-only.");
