@@ -4,9 +4,24 @@
 **Target length:** 15–20 minutes
 **Machine-readable manifest:** [`content/expeditions/derelict-01.json`](../../content/expeditions/derelict-01.json)
 
+## The first ten minutes · design target
+
+This is a script. The manifest supplies the rooms, cargo and prompts. The timings, split instruments and route rules below are proposed for playtesting.
+
+| Time | What friends do | What the game should show |
+|---|---|---|
+| 0–2 min | Join a link, choose four leads. Extra hands relay calls or stand by to haul. | One job and one immediate question per seat. |
+| 2–5 min | Pilot reads the shear gap in MW. Engineer reads the safe limit, then sets thrust. Pilot commits to the gap or wide orbit. | Distinct readings, a written call for anyone off voice and a shared course trace. |
+| 5–8 min | Explorer checks the collar and calls a route. Quartermaster decides whether to reserve clamp power. | A slow orbit costs time for a second haul. Overload stalls thrust until load falls and breakers reset. |
+| 8–10 min | Move the recorder. Drop its carrier and have a friend retrieve it. | Show the room, new owner and unchanged air and repair costs on rejoin. |
+
+**Worked return call.** A gap needs 6 MW. With 5 MW committed elsewhere on a 10 MW tug, the Engineer can offer 5. Keep the core and use the wide 3 MW course, or free 1 MW at the clamp and try the gap without the core. A 6 MW burn with the original load draws 11 and trips the breaker. Change the gap or spare power on a repeat run so a memorised answer can fail.
+
+Ask the crew separately which reading they needed, what they gave up and who recovered the recorder. Record missed cues, assistance and abandonment alongside the command log. A matching hash alone says nothing about how the crew felt.
+
 ## Premise
 
-The survey freighter **MV *Ariadne's Wake*** drifted into a micrometeorite shear band in Drift Sector 4 after a coolant loop rupture. Her flight recorder and two high-value cryo-capacitor cores remain intact inside her unpowered stern bay, but her auxiliary beacon will fail before the next orbital debris window closes.
+The survey freighter **MV *Ariadne's Wake*** drifted into a micrometeorite shear band in Drift Sector 4 after a coolant loop rupture. Her flight recorder and two optional cores remain aboard, but her auxiliary beacon will fail before the next orbital debris window closes.
 
 The crew departs Haven Port aboard the salvage tug **RV *Concord-01*** (6 interconnected rooms: Bridge, Reactor Bay, Life Support, Cargo Hold, Airlock, Engineering Spine), navigates the shear band, docks to the derelict's 3-room hull (Derelict Airlock, Wreck Corridor, Stern Vault), salvages priority cargo under power/oxygen constraints, survives a recoverable crisis, and returns home for debrief.
 

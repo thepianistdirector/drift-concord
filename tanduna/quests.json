@@ -160,9 +160,9 @@
   "waves": [
     {
       "id": "W1",
-      "name": "Wave 1 · Dec 8–21: Walk the ship",
+      "name": "Wave 1 · Dec 8–21: What do I need to ask?",
       "dates": "Dec 8 – Dec 21, 2026",
-      "outcome": "The simulator knows where every crew member and crate is, and a broken ship layout is caught before anyone plays it.",
+      "outcome": "Race for one recorder. Drop it, let a peer recover it and replay the layout. Separately, try the crossing draft. Can each player name the reading they need and who has it in 30 seconds?",
       "quests": [
         "DC-Q05",
         "DC-Q18",
@@ -172,9 +172,9 @@
     },
     {
       "id": "W2",
-      "name": "Wave 2 · Dec 22–Jan 4: One full salvage run",
+      "name": "Wave 2 · Dec 22–Jan 4: Who can see the gap?",
       "dates": "Dec 22, 2026 – Jan 4, 2027",
-      "outcome": "A complete expedition runs from departure to debrief on one command line and replays to exactly the same result.",
+      "outcome": "Replay success, oxygen loss and a three-person return from the CLI. Find the decisive tick. In the separate trial with conflicting readings, check what each seat could know before the call.",
       "quests": [
         "DC-Q06",
         "DC-Q23",
@@ -184,23 +184,23 @@
     },
     {
       "id": "W3",
-      "name": "Wave 3 · Jan 5–18: Every seat has a job",
+      "name": "Wave 3 · Jan 5–18: Keep the core or save Wick?",
       "dates": "Jan 5 – Jan 18, 2027",
-      "outcome": "Pilot, Engineer, Field Explorer and Quartermaster each make decisions that change the run, and simple bots can fill any empty seat.",
+      "outcome": "Trace four roles and test each dropout with bots. In the crossing draft compare identical starts. Give up the core to tow Wick or keep the payout. Only a rescue opens the next crew’s route.",
       "quests": [
         "DC-Q26",
         "DC-Q27",
         "DC-Q28",
         "DC-Q29",
-        "DC-Q65",
-        "DC-Q66"
+        "DC-Q66",
+        "DC-Q65"
       ]
     },
     {
       "id": "W4",
-      "name": "Wave 4 · Jan 19–Feb 1: Crew up online",
+      "name": "Wave 4 · Jan 19–Feb 1: Who has the recorder?",
       "dates": "Jan 19 – Feb 1, 2027",
-      "outcome": "Up to six people join one ship with a short code, drop out and come back without anything lost or duplicated.",
+      "outcome": "Drop a carrier among four to six clients. Let a peer collect the recorder. On rejoin compare ownership, air, damage and hashes under packet loss. Check that exactly one recorder remains.",
       "quests": [
         "DC-Q07",
         "DC-Q64",
@@ -210,9 +210,9 @@
     },
     {
       "id": "W5",
-      "name": "Wave 5 · Feb 2–15: Play in the browser",
+      "name": "Wave 5 · Feb 2–15: Bring the recorder home",
       "dates": "Feb 2 – Feb 15, 2027",
-      "outcome": "A player opens a link, joins a crew by code, works their own station and can watch a finished run again.",
+      "outcome": "Join by code. Compare helm and grid, lose a seat to a disconnect and recover it from bot cover. Verify the full replay. Separately, scrub one station’s view and correct a bad post-run suggestion by hand.",
       "quests": [
         "DC-Q08",
         "DC-Q41",
@@ -226,9 +226,9 @@
     },
     {
       "id": "W6",
-      "name": "Wave 6 · Feb 16–Mar 1: Ready for strangers",
+      "name": "Wave 6 · Feb 16–Mar 1: Another crew takes the tug",
       "dates": "Feb 16 – Mar 1, 2027",
-      "outcome": "A newcomer learns their role in two minutes and plays by keyboard alone; four to six friends play a full run on one hosted link, and v0.1 is ready to tag.",
+      "outcome": "Host with one command. Test keyboard play, hints and alerts. With consent, can a second crew explain the cost from a selected replay? Check the full hash separately. Record stalls and missing evidence.",
       "quests": [
         "DC-Q45",
         "DC-Q47",
@@ -355,7 +355,10 @@
       "dependsOn": [
         "DC-Q04"
       ],
-      "wave": "W1"
+      "wave": "W1",
+      "tandunaTaskId": "tsk_f32da2b3a3873044e0e69f38ca1ae5d1",
+      "firstStep": "Race two crew for black-box in wreck-corridor, then drop the winner.",
+      "excludes": "Network sessions and physics."
     },
     {
       "id": "DC-Q06",
@@ -367,7 +370,7 @@
       "acceptanceCriteria": [
         "Transitions cleanly from embarkation through derelict salvage, a recoverable crisis, and return to port.",
         "Debrief summary records meaningful decisions taken per role, idle ticks per role, recovered salvage value, and unresolved failures.",
-        "Exports a compact JSON replay log (seed + manifest id + ordered commands + final state hash) that replays identically.",
+        "Exports a compact JSON replay log (seed + manifest id + ordered commands + final state hash) that replays to the identical final state hash.",
         "Automated scenario tests complete derelict-01 with both a 4-player crew and a 3-player crew after one disconnect."
       ],
       "scopePaths": [
@@ -381,7 +384,10 @@
         "DC-Q02",
         "DC-Q05"
       ],
-      "wave": "W2"
+      "wave": "W2",
+      "tandunaTaskId": "tsk_e9a5411dcacb2360118f41c2464783cd",
+      "firstStep": "Replay a four-seat run without the recorder and check the debrief.",
+      "excludes": "Web screens and network transport."
     },
     {
       "id": "DC-Q07",
@@ -394,6 +400,7 @@
         "Accepts 4-6 crew clients over WebSocket (playable down to 3 after a disconnect) and broadcasts authoritative state snapshots/deltas.",
         "Reconnecting a dropped client restores exact authoritative ship, crew, and cargo state without duplication.",
         "Rejects malformed expedition packages at startup or load time before affecting active ship state.",
+        "Integration tests inject simulated packet jitter and dropped messages and show every client converging to the server's authoritative state hash.",
         "Real localhost WebSocket integration tests (including drop/reconnect) pass in CI."
       ],
       "scopePaths": [
@@ -405,7 +412,10 @@
       "dependsOn": [
         "DC-Q06"
       ],
-      "wave": "W4"
+      "wave": "W4",
+      "tandunaTaskId": "tsk_583400e9bc2de9aee3a8056cd803b3aa",
+      "firstStep": "Reconnect a fourth socket after a peer takes its cargo and compare hashes.",
+      "excludes": "Lobby codes and bot takeover."
     },
     {
       "id": "DC-Q08",
@@ -415,9 +425,9 @@
       "difficulty": "standard",
       "goodFirstIssue": false,
       "acceptanceCriteria": [
-        "Renders ship rooms, doors, crew positions, portable cargo, and subsystem status clearly on an HTML5 Canvas.",
-        "Supports remappable keyboard controls persisted in local storage with visible in-HUD prompts.",
-        "Displays live subsystem failure diagnostics, reconnect banner, and end-of-expedition role debrief with replay download."
+        "A view-state projection unit test shows every ship room, door, crew position, portable cargo item and subsystem status from a given authoritative state is drawn on the HTML5 Canvas; the PR includes a screenshot of derelict-01 rendered.",
+        "Supports remappable keyboard controls persisted in local storage with visible in-HUD prompts, covered by input-mapping unit tests.",
+        "Displays live subsystem failure diagnostics, a reconnect banner, and an end-of-expedition role debrief with replay download, each covered by a view-state unit test and shown in a PR screenshot."
       ],
       "scopePaths": [
         "packages/web/**"
@@ -427,7 +437,10 @@
       "dependsOn": [
         "DC-Q07"
       ],
-      "wave": "W5"
+      "wave": "W5",
+      "tandunaTaskId": "tsk_d73b8e17edd72ae18b1bc4feb2d94934",
+      "firstStep": "Project a closed collar and stalled thrust into a recording canvas.",
+      "excludes": "Role panels and prediction."
     },
     {
       "id": "DC-Q09",
@@ -676,7 +689,9 @@
       "dependsOn": [
         "DC-Q05"
       ],
-      "tandunaTaskId": "tsk_cfe54c62c7b4d81ff22b637907450fd8"
+      "tandunaTaskId": "tsk_cfe54c62c7b4d81ff22b637907450fd8",
+      "firstStep": "Enumerate each docking edge in the JSON and compare with the text map.",
+      "excludes": "New flight rules."
     },
     {
       "id": "DC-Q19",
@@ -806,7 +821,9 @@
       "dependsOn": [
         "DC-Q05"
       ],
-      "tandunaTaskId": "tsk_d46761bce4f6c17adbe736c443775d04"
+      "tandunaTaskId": "tsk_d46761bce4f6c17adbe736c443775d04",
+      "firstStep": "Carry the recorder into vacuum on the last unit of suit air.",
+      "excludes": "Room atmosphere redesign."
     },
     {
       "id": "DC-Q24",
@@ -877,7 +894,9 @@
       "dependsOn": [
         "DC-Q06"
       ],
-      "tandunaTaskId": "tsk_8068d9a3fa825ccc36881b966f586537"
+      "tandunaTaskId": "tsk_8068d9a3fa825ccc36881b966f586537",
+      "firstStep": "Run the same gap twice with slow and fast burns, then cut thrust.",
+      "excludes": "Reactor priorities and HUD."
     },
     {
       "id": "DC-Q27",
@@ -902,7 +921,9 @@
       "dependsOn": [
         "DC-Q06"
       ],
-      "tandunaTaskId": "tsk_7170b59d2db51b9a20fa036af9d2ec40"
+      "tandunaTaskId": "tsk_7170b59d2db51b9a20fa036af9d2ec40",
+      "firstStep": "Reverse two load priorities at the same overload and compare lost power.",
+      "excludes": "Course generation and station screens."
     },
     {
       "id": "DC-Q28",
@@ -927,7 +948,9 @@
       "dependsOn": [
         "DC-Q05"
       ],
-      "tandunaTaskId": "tsk_05a43c44bf24985ce4c0d954978a575e"
+      "tandunaTaskId": "tsk_05a43c44bf24985ce4c0d954978a575e",
+      "firstStep": "Enter a seeded vacuum pocket with and without a prior scan.",
+      "excludes": "Suit refill rules."
     },
     {
       "id": "DC-Q29",
@@ -953,7 +976,9 @@
         "DC-Q05",
         "DC-Q26"
       ],
-      "tandunaTaskId": "tsk_394929708a4759aa33acf890276be42f"
+      "tandunaTaskId": "tsk_394929708a4759aa33acf890276be42f",
+      "firstStep": "Replay one hit with the same core secured and loose.",
+      "excludes": "Changing the route generator."
     },
     {
       "id": "DC-Q30",
@@ -1264,7 +1289,9 @@
       "dependsOn": [
         "DC-Q08"
       ],
-      "tandunaTaskId": "tsk_accb953f315f092783ec4f2cb4e93236"
+      "tandunaTaskId": "tsk_accb953f315f092783ec4f2cb4e93236",
+      "firstStep": "Delay a step acknowledgement by 150 ms and reject a pickup.",
+      "excludes": "Predicting cargo."
     },
     {
       "id": "DC-Q42",
@@ -1290,7 +1317,9 @@
         "DC-Q26",
         "DC-Q27"
       ],
-      "tandunaTaskId": "tsk_76014b7aa108ece192edc258508ae135"
+      "tandunaTaskId": "tsk_76014b7aa108ece192edc258508ae135",
+      "firstStep": "Show gap demand at helm and spare MW at the grid, then trace both commands.",
+      "excludes": "New simulation rules."
     },
     {
       "id": "DC-Q43",
@@ -1317,7 +1346,9 @@
         "DC-Q28",
         "DC-Q29"
       ],
-      "tandunaTaskId": "tsk_35022a3c31df505f5a70a4055974afda"
+      "tandunaTaskId": "tsk_35022a3c31df505f5a70a4055974afda",
+      "firstStep": "Compare a hidden hazard with its scanned view before confirming jettison.",
+      "excludes": "Changing scan or mass logic."
     },
     {
       "id": "DC-Q44",
@@ -1368,7 +1399,9 @@
         "DC-Q42",
         "DC-Q43"
       ],
-      "tandunaTaskId": "tsk_f8fc638e003869c4122cb19dd33aa475"
+      "tandunaTaskId": "tsk_f8fc638e003869c4122cb19dd33aa475",
+      "firstStep": "Fire the helm hint on first use, dismiss it and reload.",
+      "excludes": "Pausing the crew."
     },
     {
       "id": "DC-Q46",
@@ -1419,7 +1452,9 @@
         "DC-Q42",
         "DC-Q43"
       ],
-      "tandunaTaskId": "tsk_4e7ac564ad7428992aac1536050118a5"
+      "tandunaTaskId": "tsk_4e7ac564ad7428992aac1536050118a5",
+      "firstStep": "Remove one binding and follow keyboard focus from join to debrief.",
+      "excludes": "Rewriting station commands."
     },
     {
       "id": "DC-Q48",
@@ -1525,7 +1560,9 @@
         "DC-Q08",
         "DC-Q68"
       ],
-      "tandunaTaskId": "tsk_25598deab2658361565ae161314ebbde"
+      "tandunaTaskId": "tsk_25598deab2658361565ae161314ebbde",
+      "firstStep": "Set PORT and fetch the page and socket on that same port.",
+      "excludes": "Public deployment."
     },
     {
       "id": "DC-Q52",
@@ -1763,7 +1800,9 @@
         "DC-Q13",
         "DC-Q56"
       ],
-      "tandunaTaskId": "tsk_5f28f02e80f64ecf3463d1eb10e8d07d"
+      "tandunaTaskId": "tsk_5f28f02e80f64ecf3463d1eb10e8d07d",
+      "firstStep": "Repeat a station in a second room and assert its indexed path.",
+      "excludes": "Executing mission events."
     },
     {
       "id": "DC-Q61",
@@ -1795,7 +1834,9 @@
         "DC-Q17",
         "DC-Q16"
       ],
-      "tandunaTaskId": "tsk_accf6392df22e0bcdfcc2f9efd9ecd49"
+      "tandunaTaskId": "tsk_accf6392df22e0bcdfcc2f9efd9ecd49",
+      "firstStep": "Change one command in a fixed run and catch the hash change.",
+      "excludes": "Live network recovery."
     },
     {
       "id": "DC-Q62",
@@ -1824,7 +1865,9 @@
         "DC-Q19",
         "DC-Q20"
       ],
-      "tandunaTaskId": "tsk_d541846719f2a64232f855989cdf890a"
+      "tandunaTaskId": "tsk_d541846719f2a64232f855989cdf890a",
+      "firstStep": "Run a bad pack first and assert exit 2 before recording a successful trip.",
+      "excludes": "Browser playback."
     },
     {
       "id": "DC-Q63",
@@ -1860,7 +1903,9 @@
         "DC-Q22",
         "DC-Q10"
       ],
-      "tandunaTaskId": "tsk_ffafef4396eba6739288bfdd5e5b88eb"
+      "tandunaTaskId": "tsk_ffafef4396eba6739288bfdd5e5b88eb",
+      "firstStep": "Reject an unknown event before loading the ship.",
+      "excludes": "Executable scripts."
     },
     {
       "id": "DC-Q64",
@@ -1890,7 +1935,9 @@
         "DC-Q11",
         "DC-Q58"
       ],
-      "tandunaTaskId": "tsk_d8ef59d46efc549b56c7125abc610a82"
+      "tandunaTaskId": "tsk_d8ef59d46efc549b56c7125abc610a82",
+      "firstStep": "Submit a wrong-version join and compare pre/post hashes.",
+      "excludes": "Lobby UX."
     },
     {
       "id": "DC-Q65",
@@ -1921,7 +1968,9 @@
         "DC-Q24",
         "DC-Q31"
       ],
-      "tandunaTaskId": "tsk_ad75ee6abdf66b60073f0856109fc461"
+      "tandunaTaskId": "tsk_ad75ee6abdf66b60073f0856109fc461",
+      "firstStep": "Trace a pilot decision to its command and compare two seeded reports.",
+      "excludes": "Treating bot choices as human feedback."
     },
     {
       "id": "DC-Q66",
@@ -1953,7 +2002,9 @@
         "DC-Q30",
         "DC-Q32"
       ],
-      "tandunaTaskId": "tsk_629277aabdccc83ce483eed44b188961"
+      "tandunaTaskId": "tsk_629277aabdccc83ce483eed44b188961",
+      "firstStep": "Disconnect the carrier during crisis and count required items at port.",
+      "excludes": "Network seat leases."
     },
     {
       "id": "DC-Q67",
@@ -1984,7 +2035,9 @@
         "DC-Q33",
         "DC-Q37"
       ],
-      "tandunaTaskId": "tsk_354ae16820a89a42ecc8fa74055f38eb"
+      "tandunaTaskId": "tsk_354ae16820a89a42ecc8fa74055f38eb",
+      "firstStep": "Apply a door diff to the wrong base hash and require rejection.",
+      "excludes": "Client prediction."
     },
     {
       "id": "DC-Q68",
@@ -2016,7 +2069,9 @@
         "DC-Q34",
         "DC-Q40"
       ],
-      "tandunaTaskId": "tsk_70740ddf12e8ea7a7dbf8f10690a1445"
+      "tandunaTaskId": "tsk_70740ddf12e8ea7a7dbf8f10690a1445",
+      "firstStep": "Request a taken role with a second client and tab back to a free seat.",
+      "excludes": "Bot handoff."
     },
     {
       "id": "DC-Q69",
@@ -2049,7 +2104,9 @@
         "DC-Q36",
         "DC-Q50"
       ],
-      "tandunaTaskId": "tsk_744bfac03092fada49205bc7bc1324a2"
+      "tandunaTaskId": "tsk_744bfac03092fada49205bc7bc1324a2",
+      "firstStep": "Reconnect just inside the hold, then try the spent token.",
+      "excludes": "Long-term accounts."
     },
     {
       "id": "DC-Q70",
@@ -2078,7 +2135,9 @@
         "DC-Q38",
         "DC-Q54"
       ],
-      "tandunaTaskId": "tsk_c61b3902fdbc4170bc61054c6dd1c544"
+      "tandunaTaskId": "tsk_c61b3902fdbc4170bc61054c6dd1c544",
+      "firstStep": "Read both endpoints and compare the final hash with metrics disabled.",
+      "excludes": "Public capacity claims."
     },
     {
       "id": "DC-Q71",
@@ -2108,7 +2167,9 @@
         "DC-Q44",
         "DC-Q59"
       ],
-      "tandunaTaskId": "tsk_9485e537acdaf66ff64cbfceb3c870f8"
+      "tandunaTaskId": "tsk_9485e537acdaf66ff64cbfceb3c870f8",
+      "firstStep": "Omit a room from the canvas trace and catch the missing draw call.",
+      "excludes": "Changing review gates."
     },
     {
       "id": "DC-Q72",
@@ -2139,7 +2200,9 @@
         "DC-Q12",
         "DC-Q21"
       ],
-      "tandunaTaskId": "tsk_8ea183f32ab900b176c811c44c642a36"
+      "tandunaTaskId": "tsk_8ea183f32ab900b176c811c44c642a36",
+      "firstStep": "Scrub to the breaker trip and compare against direct replay.",
+      "excludes": "Sharing files online."
     },
     {
       "id": "DC-Q73",
@@ -2167,7 +2230,9 @@
         "DC-Q46",
         "DC-Q49"
       ],
-      "tandunaTaskId": "tsk_d3d83f69d32a4c63281c89c6c4a4420e"
+      "tandunaTaskId": "tsk_d3d83f69d32a4c63281c89c6c4a4420e",
+      "firstStep": "Mute a breaker trip and check the feed still names the fault.",
+      "excludes": "Recorded audio assets."
     },
     {
       "id": "DC-Q74",
@@ -2198,7 +2263,9 @@
         "DC-Q48",
         "DC-Q57"
       ],
-      "tandunaTaskId": "tsk_3f7153440fec8493436b7532960b52af"
+      "tandunaTaskId": "tsk_3f7153440fec8493436b7532960b52af",
+      "firstStep": "Compare the crisis timeline of the successful and oxygen failure logs.",
+      "excludes": "New simulation outcomes."
     },
     {
       "id": "DC-Q75",
@@ -2233,7 +2300,9 @@
         "DC-Q53",
         "DC-Q55"
       ],
-      "tandunaTaskId": "tsk_984afa88c57b7bf89ccf89d844e8ad02"
+      "tandunaTaskId": "tsk_984afa88c57b7bf89ccf89d844e8ad02",
+      "firstStep": "Record a run without opt-in and assert that no session file exists. Add a checklist row for the blind crew test with both readings, choice tick, cost, disconnect, takeover and rejoin, plus a second crew’s replay hash and explanation. Mark missing evidence explicitly.",
+      "excludes": "Tagging a release or fabricating survey results."
     },
     {
       "id": "DC-Q76",
@@ -2262,7 +2331,9 @@
         "DC-Q66"
       ],
       "replaces": [],
-      "tandunaTaskId": "tsk_d1083b31ea6ce522a1278d1776dfd38f"
+      "tandunaTaskId": "tsk_d1083b31ea6ce522a1278d1776dfd38f",
+      "firstStep": "Validate a different crisis trigger and effect in the new pack.",
+      "excludes": "Engine edits."
     },
     {
       "id": "DC-Q77",
@@ -2294,7 +2365,9 @@
         "DC-Q68"
       ],
       "replaces": [],
-      "tandunaTaskId": "tsk_50377e1a6c74290b868f8525401f710a"
+      "tandunaTaskId": "tsk_50377e1a6c74290b868f8525401f710a",
+      "firstStep": "Compare an agent seat with a player view for the same role.",
+      "excludes": "Privileged state access."
     },
     {
       "id": "DC-Q78",
@@ -2321,7 +2394,9 @@
         "DC-Q60"
       ],
       "replaces": [],
-      "tandunaTaskId": "tsk_d28d7d0df4be3577806edb70a8640b84"
+      "tandunaTaskId": "tsk_d28d7d0df4be3577806edb70a8640b84",
+      "firstStep": "Drop a broken pack offline and compare errors with the CLI.",
+      "excludes": "Uploads or editing."
     }
   ]
 }

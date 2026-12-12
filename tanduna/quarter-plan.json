@@ -7,9 +7,9 @@
   ],
   "waves": [
     {
-      "name": "Wave 1 · Dec 8–21: Walk the ship",
+      "name": "Wave 1 · Dec 8–21: What do I need to ask?",
       "dates": "Dec 8 – Dec 21, 2026",
-      "outcome": "The simulator knows where every crew member and crate is, and a broken ship layout is caught before anyone plays it.",
+      "outcome": "Race for one recorder. Drop it, let a peer recover it and replay the layout. Separately, try the crossing draft. Can each player name the reading they need and who has it in 30 seconds?",
       "quests": [
         "DC-Q05",
         "DC-Q18",
@@ -18,9 +18,9 @@
       ]
     },
     {
-      "name": "Wave 2 · Dec 22–Jan 4: One full salvage run",
+      "name": "Wave 2 · Dec 22–Jan 4: Who can see the gap?",
       "dates": "Dec 22, 2026 – Jan 4, 2027",
-      "outcome": "A complete expedition runs from departure to debrief on one command line and replays to exactly the same result.",
+      "outcome": "Replay success, oxygen loss and a three-person return from the CLI. Find the decisive tick. In the separate trial with conflicting readings, check what each seat could know before the call.",
       "quests": [
         "DC-Q06",
         "DC-Q23",
@@ -29,22 +29,22 @@
       ]
     },
     {
-      "name": "Wave 3 · Jan 5–18: Every seat has a job",
+      "name": "Wave 3 · Jan 5–18: Keep the core or save Wick?",
       "dates": "Jan 5 – Jan 18, 2027",
-      "outcome": "Pilot, Engineer, Field Explorer and Quartermaster each make decisions that change the run, and simple bots can fill any empty seat.",
+      "outcome": "Trace four roles and test each dropout with bots. In the crossing draft compare identical starts. Give up the core to tow Wick or keep the payout. Only a rescue opens the next crew’s route.",
       "quests": [
         "DC-Q26",
         "DC-Q27",
         "DC-Q28",
         "DC-Q29",
-        "DC-Q65",
-        "DC-Q66"
+        "DC-Q66",
+        "DC-Q65"
       ]
     },
     {
-      "name": "Wave 4 · Jan 19–Feb 1: Crew up online",
+      "name": "Wave 4 · Jan 19–Feb 1: Who has the recorder?",
       "dates": "Jan 19 – Feb 1, 2027",
-      "outcome": "Up to six people join one ship with a short code, drop out and come back without anything lost or duplicated.",
+      "outcome": "Drop a carrier among four to six clients. Let a peer collect the recorder. On rejoin compare ownership, air, damage and hashes under packet loss. Check that exactly one recorder remains.",
       "quests": [
         "DC-Q07",
         "DC-Q64",
@@ -53,9 +53,9 @@
       ]
     },
     {
-      "name": "Wave 5 · Feb 2–15: Play in the browser",
+      "name": "Wave 5 · Feb 2–15: Bring the recorder home",
       "dates": "Feb 2 – Feb 15, 2027",
-      "outcome": "A player opens a link, joins a crew by code, works their own station and can watch a finished run again.",
+      "outcome": "Join by code. Compare helm and grid, lose a seat to a disconnect and recover it from bot cover. Verify the full replay. Separately, scrub one station’s view and correct a bad post-run suggestion by hand.",
       "quests": [
         "DC-Q08",
         "DC-Q41",
@@ -68,9 +68,9 @@
       ]
     },
     {
-      "name": "Wave 6 · Feb 16–Mar 1: Ready for strangers",
+      "name": "Wave 6 · Feb 16–Mar 1: Another crew takes the tug",
       "dates": "Feb 16 – Mar 1, 2027",
-      "outcome": "A newcomer learns their role in two minutes and plays by keyboard alone; four to six friends play a full run on one hosted link, and v0.1 is ready to tag.",
+      "outcome": "Host with one command. Test keyboard play, hints and alerts. With consent, can a second crew explain the cost from a selected replay? Check the full hash separately. Record stalls and missing evidence.",
       "quests": [
         "DC-Q45",
         "DC-Q47",
