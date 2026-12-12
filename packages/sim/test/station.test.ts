@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { expect, it } from "vitest";
 import { operate, accept, undo } from "../../../examples/station/operations.mjs";
@@ -117,3 +117,44 @@ it("requires an authored gap if omitted orders could have included a mark", () =
   expect(reconstruct(log,[1,3]).drill.gap).toBeNull();
   expect(reconstruct(log,[3]).drill.gap).toBeNull();
 });
+
+it("never creates an unreadable revision by accepting, editing, or undoing", async () => {
+  const { revise, validate } = await import("../../../examples/station/operations.mjs");
+  const drill = {...reconstruct().drill, revision:999999999};
+  const proposal = {base:drill, change:{power:3,course:"Wide",clamp:"Clamp"}};
+  const edit = accept(drill,proposal);
+  const max = edit.current;
+  expect(max.revision).toBe(1e9);
+  validate(max);
+  expect(() => accept(max,{...proposal,base:max})).toThrow(/revision limit/i);
+  expect(() => undo(max,edit)).toThrow(/revision limit/i);
+  expect(() => revise(max,{beats:6})).toThrow(/revision limit/i);
+  expect(revise(drill,{beats:6})).toMatchObject({revision:1e9,beats:6});
+  expect(max.beats).toBe(5);
+});
+
+it("reviews the same selected observations that will be exported", async () => {
+  const { selection } = await import("../../../examples/station/operations.mjs");
+  const log = { ...source, seat:"Engineer", events:[
+    { step:1, actor:"Engineer", order:"3 MW", mw:6, relief:false },
+    { step:2, actor:"Engineer", order:"6 MW", mw:5, relief:false },
+  ]};
+  for (const consent of [false,true,false]) {
+    const {report, labels} = selection(log,[2],consent);
+    expect(labels[0]).not.toContain("instrument");
+    expect(labels[1].includes("instrument 5 MW")).toBe(consent);
+    expect(report.log.events).toHaveLength(1);
+    expect(report.log.events[0].mw).toBe(consent ? 5 : undefined);
+    expect(report.markdown).toContain("- " + labels[1]);
+  }
+  expect(selection(log,[],true).report).toBeNull();
+});
+
+// The crossing is a separate draft. Exercise both implementations whenever present together.
+if (existsSync("packages/sim/src/crossing.ts")) {
+  it("matches all 480 first burns against the installed crossing", () => {
+    const result = spawnSync(process.execPath, ["examples/station/compare.mjs"], {encoding:"utf8"});
+    expect(result.status,result.stderr).toBe(0);
+    expect(result.stdout).toContain("480 plans checked against the crossing");
+  });
+}

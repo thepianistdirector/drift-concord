@@ -12,9 +12,9 @@ Open http://127.0.0.1:3141 in a local browser. Once loaded, the desk works offli
 
 ## Exchange a drill without a connection
 
-1. Check only the events the next reader needs. Include private readings only with consent. Save Markdown and Selected log. The export excludes arbitrary outcome text and ignores readings before gaps when starting a drill. Calls and relief orders remain public to the selected audience.
+1. Check only the events the next reader needs. Check the instrument labels again after changing consent. Include private readings only with consent. Save Markdown and Selected log. The export excludes arbitrary outcome text and ignores readings before gaps when starting a drill. Calls and relief orders remain public to the selected audience.
 2. Fill in missing values explicitly. The drill starts with a core and no delay or escort. The limit assumes a powered clamp. A shared 6 MW reading while towing implies a 5 MW clamped limit. This is an editable hypothetical crossing, not an authoritative replay.
-3. Save Drill. Send just the approved files by your own channel. A collaborator can reopen the drill, plan for rescue and return the proposal JSON. Paste it, preview changes and accept or reject. Undo is one step in memory. Save a copy before reloading or changing event selection.
+3. Save Drill. Send just the approved files by your own channel. A collaborator can reopen the drill, plan for rescue and return the proposal JSON. Paste it, preview changes and accept or reject. Undo is one step in memory. Revision 1,000,000,000 is read-only, including undo. Save a copy before reloading or changing event selection.
 
 ## Read operations
 
@@ -39,9 +39,9 @@ Verify with `npm test -- packages/sim/test/station.test.ts`.
 Only a person can launch this optional trial. It needs both drafts. On the station branch save the edited drill outside the checkout, inspect the two branches, and run
 
 ```sh
-git fetch origin feat/first-crossing
+git fetch origin 534b026ec7053ea87595a3f574a5541458244c43
 trial=$(mktemp -d)
-git archive FETCH_HEAD | tar -x -C "$trial"
+git archive 534b026ec7053ea87595a3f574a5541458244c43 | tar -x -C "$trial"
 git archive HEAD examples/station | tar -x -C "$trial"
 cd "$trial"
 npm install --no-package-lock

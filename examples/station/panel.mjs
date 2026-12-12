@@ -1,4 +1,4 @@
-import { operate, accept, undo, validate } from "./operations.mjs";
+import { operate, accept, undo, validate, revise, selection } from "./operations.mjs";
 const el = id => document.getElementById(id);
 let log, report, drill, last, pending;
 function status(text) { el("status").textContent = text; }
@@ -20,32 +20,33 @@ function show() {
   status("Revision "+drill.revision+" · "+el("current").textContent);
 }
 function rebuild() {
-  const steps = [...el("events").querySelectorAll(":checked")].map(box => Number(box.value));
+  const boxes = [...el("events").querySelectorAll("input")];
+  const steps = boxes.filter(box => box.checked).map(box => Number(box.value));
   report = drill = last = null;
   el("proposal").value = "";
   el("undo").disabled = true;
   el("current").textContent = "";
   clear();
-  if (!steps.length) { status("Select at least one step."); return; }
-  report = operate("log.reconstruct",{ log, steps, instruments:el("own").checked });
+  const review = selection(log,steps,el("own").checked);
+  boxes.forEach((box,i) => { box.nextSibling.textContent = " " + review.labels[i]; });
+  report = review.report;
+  if (!report) { status("Select at least one step."); return; }
   drill = report.drill;
-  last = null;
-  el("proposal").value = "";
   show();
   status(log.seat+" · "+steps.length+" steps selected. Review before sharing.");
 }
 function load(data) {
   const steps = data.events.map(e=>e.step);
-  const all = operate("log.reconstruct",{log:data,steps});
+  operate("log.reconstruct",{log:data,steps});
   log = data;
   for (const key of ["markdown","selected","own"]) el(key).disabled = false;
   el("own").checked = false;
   el("seat").textContent = log.seat + " · station log";
   el("events").replaceChildren();
-  for (const [i,line] of all.markdown.trim().split("\n").slice(2).entries()) {
+  for (const step of steps) {
     const label = document.createElement("label"), box = document.createElement("input");
-    box.type = "checkbox"; box.checked = true; box.value = steps[i];
-    label.append(box, " "+line.slice(2));
+    box.type = "checkbox"; box.checked = true; box.value = step;
+    label.append(box, document.createTextNode(""));
     el("events").append(label);
   }
   rebuild();
@@ -63,7 +64,9 @@ for (const [key, values] of Object.entries({gap:[4,5,6,7],limit:[5,6],beats:[5,6
   for (const n of values) el(key).add(new Option(n, n));
   on(key, () => {
     if (!drill) throw Error("Select a step first.");
-    drill = {...drill, [key]:Number(el(key).value)||null, revision:drill.revision+1};
+    const value = Number(el(key).value) || null;
+    el(key).value = drill[key] ?? "";
+    drill = revise(drill, { [key]:value });
     last = null;
     show();
   }, "change");

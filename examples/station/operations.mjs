@@ -14,6 +14,12 @@ function fields(obj, allowed) {
     Object.keys(obj).every(key => allowed.includes(key)));
 }
 
+function describe(e) {
+  return `#${e.step} ${e.actor}${e.relief ? " (cover)" : ""} · ${e.order}` +
+      (e.call ? ` ${e.call} MW` : "") + (e.mw ? ` · instrument ${e.mw} MW` : "") +
+      (e.trip ? " · breaker tripped" : "");
+}
+
 function reconstruct({ log, steps, instruments = false }) {
   fields(log, ["format", "seat", "events", "outcome"]);
   check(log.format === "drift.station/1" && orders.has(log.seat));
@@ -38,9 +44,7 @@ function reconstruct({ log, steps, instruments = false }) {
     const event = { ...e };
     if (!instruments) delete event.mw;
     events.push(event);
-    lines.push(`- #${e.step} ${e.actor}${e.relief ? " (cover)" : ""} · ${e.order}` +
-      (e.call ? ` ${e.call} MW` : "") + (event.mw ? ` · instrument ${event.mw} MW` : "") +
-      (e.trip ? " · breaker tripped" : ""));
+    lines.push("- " + describe(event));
   }
   check(events.length === chosen.size);
   // Rebuild a fresh two-route exercise. Deliberately omit free text, including the original outcome.
@@ -151,15 +155,28 @@ export function operate(name, args) {
 }
 
 // These are local editor functions. They are intentionally absent from tool dispatch.
+export function selection(log, steps, instruments) {
+  const report = steps.length ? operate("log.reconstruct",{log,steps,instruments}) : null;
+  const visible = new Map(report?.log.events.map(e => [e.step,e]));
+  const labels = log.events.map(e => describe(visible.get(e.step) ?? {...e,mw:undefined}));
+  return {report,labels};
+}
+export function revise(drill, change) {
+  validate(drill, true);
+  check(drill.revision < 1e9, "Revision limit reached. This drill is read-only.");
+  const next = { ...drill, ...change, revision:drill.revision + 1 };
+  validate(next, true);
+  return next;
+}
 export function accept(drill, proposal) {
   const {after} = preview({drill, proposal});
   check(!after.failed, after.reason);
-  return { previous:{...drill}, current:{ ...drill, ...proposal.change, revision:drill.revision + 1 } };
+  return { previous:{...drill}, current:revise(drill,proposal.change) };
 }
 export function undo(drill, edit) {
   same(drill, edit.current);
   validate(edit.previous);
-  return { ...edit.previous, revision:drill.revision + 1 };
+  return revise(drill,edit.previous);
 }
 
 // Rehearsals never inherit orders, a rescue or seat data.
