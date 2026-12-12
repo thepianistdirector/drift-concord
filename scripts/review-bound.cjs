@@ -1,6 +1,7 @@
 // Trusted default-branch reader. Never load code or artifacts from a candidate.
 "use strict";
 const { createHash } = require("node:crypto");
+const { isDeepStrictEqual } = require("node:util");
 const hash = value => createHash("sha256").update(value).digest("hex");
 const marker = "<!-- review-bound v1 -->";
 const sha = x => typeof x === "string" && /^[0-9a-f]{40}$/.test(x);
@@ -50,9 +51,30 @@ function ownerRecords(comments, owner) {
   return records;
 }
 
-function bound(r, s) {
-  return r.head_sha === s.head && r.base_sha === s.base && r.pr_body_sha256 === s.author.body &&
+function sameRevision(r, s) {
+  return r.head_sha === s.head && r.base_sha === s.base && digest(r.pr_body_sha256) &&
     r.author_model === s.author.model && r.author_effort === s.author.effort;
+}
+
+function bound(r, s) {
+  return sameRevision(r,s) && r.pr_body_sha256 === s.author.body;
+}
+
+// Walk back only over consecutive copies of the same owner attestation.
+// The newest one must bind the live target. Every earlier target must be
+// an ancestor of its successor and preserve the pinned merge base.
+async function originalFinal(s, records, keys, index) {
+  while (index > 0) {
+    const current = records.get(keys[index]);
+    const prior = records.get(keys[index-1]);
+    if (prior.kind !== current.kind) break;
+    check(sha(prior.target_sha) && prior.target_sha !== current.target_sha &&
+      isDeepStrictEqual({...prior,target_sha:current.target_sha},current));
+    check((await s.compare(prior.target_sha,current.target_sha)).status === "ahead");
+    check((await s.compare(prior.target_sha,s.head)).merge_base_commit.sha === s.base);
+    index--;
+  }
+  return index;
 }
 
 // Preserve the order of every owner record, including objections between the
@@ -61,7 +83,9 @@ async function pairs(s, records, final, fixed, archived, unique) {
   const steps = fixed ? final.rounds : [final];
   check(Array.isArray(steps) && steps.length === (fixed ? 3 : 1));
   const keys = [...records.keys()];
-  let cursor = keys.indexOf(final.id) - 2 * steps.length;
+  const latest = keys.indexOf(final.id);
+  const first = archived ? await originalFinal(s,records,keys,latest) : latest;
+  let cursor = first - 2 * steps.length;
   check(cursor >= 0);
   const earlier = keys.slice(0,cursor);
   const required = new Map();
@@ -177,10 +201,11 @@ async function decide(subject, comments) {
     let repair;
     const approvals = new Map();
     for (const [id,r] of records) {
-      check(bound(r,s) && r.pr_number === s.number && r.author_evidence === author_evidence);
+      check(sameRevision(r,s) && r.pr_number === s.number && r.author_evidence === author_evidence);
+      const currentBody = r.pr_body_sha256 === author.body;
       unique(r.evidence);
       if (r.verdict === "BUILDER_FIXED") {
-        check(!repair && r.round === 3 && author.model === astra && !("reviewer_model" in r) && !r.mode);
+        check(currentBody && !repair && r.round === 3 && author.model === astra && !("reviewer_model" in r) && !r.mode);
         await pairs(s,all,{...r,id},true,false,unique);
         repair = r;
         continue;
@@ -188,8 +213,13 @@ async function decide(subject, comments) {
       const reviewer = family(models,r.reviewer_model);
       check(reviewer && reviewer !== family(models,author.model) && high(r.reviewer_effort));
       check(["CHANGES","NEEDS_EVIDENCE","APPROVE"].includes(r.verdict));
+      if (r.verdict === "APPROVE") {
+        check(r.findings === undefined || (Array.isArray(r.findings) && !r.findings.length));
+      }
+      // A description change starts a fresh pair. Never splice votes across
+      // descriptions, reuse evidence or reset the highest round on this head.
+      if (!currentBody) { approvals.clear(); continue; }
       if (r.verdict !== "APPROVE") { approvals.delete(reviewer); continue; }
-      check(r.findings === undefined || (Array.isArray(r.findings) && !r.findings.length));
       if (r.round === round) approvals.set(reviewer,r);
     }
     if (approvals.size < 2) return fail("waiting for independent approvals");

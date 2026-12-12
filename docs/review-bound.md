@@ -24,6 +24,8 @@ Every record binds `head_sha`, `base_sha` (the Git merge base), `round` (1–3),
 
 Include `pr_number`, a common `author_evidence` digest and distinct `evidence` digests. Reviews have `reviewer_model`, `reviewer_effort` and `verdict`. Two families independent of the author and each other must record `APPROVE` in the latest round. A later objection withdraws the family's vote. A correction at round 3 uses `BUILDER_FIXED` without a reviewer identity and the correction details below. Both independent approvals must reference its digest in `fix_evidence`.
 
+After a description edit on the same head, keep the original comments. A valid older description hash leaves the status waiting for two fresh votes on the exact new body. Use distinct evidence and preserve the author binding, merge base and round history. Votes separated by a different description cannot combine. A stale correction still blocks. Recheck the round budget before allocating any work.
+
 ## Historical batch
 
 This adapts the [Build Commons contract](https://github.com/thepianistdirector/build-commons/blob/83ac4e327a241276479d77bacda5b25272d54f85/.github/review-bound.md) to Drift Concord's flat model registry. The [separate archive](../.github/grouped-reviews.json) pins six candidates and their private evidence digests. No other PR, including the policy PR, qualifies. An empty archive enables no exception. No outage can be inferred from a missing reviewer.
@@ -34,6 +36,8 @@ The separate final owner record binds the current body and revision, `repo`, `pu
 
 - For an unchanged candidate, use `kind` of `grouped_review` and `verdict` of `RECORDED`. Reference numeric `technical` and `supplementary` comment IDs. Both reports need the same evidence digest, no findings and the exact candidate. Opus must approve. Astra must report CLEAR as supplemental evidence only.
 - For a corrected candidate, use `builder_correction` and `BUILDER_FIXED`. Include `reviewed_parent`, `checks` and `check_run_id` (the Actions workflow run ID). The sole parent must match the final reviewed commit with Opus APPROVE and Astra FINDINGS. CI must have succeeded for this repository, workflow, PR and exact corrected head.
+
+When the default branch advances, the old attestation stops authorizing the candidate. If the head, merge base and all evidence remain unchanged, the owner can append a copy of the final record changing only `target_sha` to the new tip. Keep the original comment IDs and every earlier record. The reader checks forward ancestry, the unchanged merge base and each consecutive attestation, then revalidates the original reviews and any correction and CI proof. An intervening objection or unverifiable comparison blocks renewal.
 
 ## Correction details
 
