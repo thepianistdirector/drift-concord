@@ -361,3 +361,65 @@ test("no status for closed PRs or unrelated events, metadata edits refresh the s
   assert.deepEqual(result.map(r=>[r.context,r.sha,r.state]),[["review-bound",head,pass]]);
   assert.equal((await simulate("issue_comment",[a,b],{cachedBase:true}))[0].state,pass);
 });
+
+// The owner retains the original comments and appends only a new target binding.
+function refresh(f) {
+  const final=f.records.at(-1);
+  f.records.push(structuredClone(final));
+  final.target_sha=base;
+}
+
+test("F1 refresh a grouped attestation after main advances", async()=>{
+  assert.equal(await archived(false,refresh),pass);
+  assert.equal(await archived(false,f=>{
+    refresh(f);
+    f.records.splice(-2,0,{...f.records.at(-1),target_sha:sha(0)});
+  }),pass);
+});
+
+test("F1 refresh a correction with the original six reviews and exact CI", async()=>{
+  assert.equal(await archived(true,refresh),pass);
+  for (const change of [
+    f=>f.ci.conclusion="failure", f=>f.commit.parents[0].sha=base,
+    f=>f.records.at(-2).fixes[0].test="different command",
+    f=>f.records.at(-1).rounds[2].technical=3,
+  ]) assert.equal(await archived(true,f=>{refresh(f);change(f)}),fail);
+});
+
+test("F1 refresh cannot skip objections or change evidence",async()=>{
+  for(const corrected of [false,true]) {
+    for(const change of [
+      f=>f.records.pop(), f=>f.records.at(-2).target_sha=target,
+      f=>f.records.at(-2).target_sha=sha(9), f=>f.records.at(-2).target_sha="unknown",
+      f=>f.records.at(-2).evidence_sha256=digest(450), f=>f.records.at(-2).verdict="CHANGES",
+      f=>f.records.at(-2).pr_body_sha256=digest(450), f=>f.edited=f.records.length-2,
+      f=>f.foreign=f.records.length-1, f=>f.unrelated=true, f=>f.revoked=true,
+      f=>f.records.splice(-1,0,{...f.records[0],verdict:"CHANGES"}),
+    ]) assert.equal(await archived(corrected,f=>{refresh(f);change(f)}),fail,String(change));
+  }
+});
+
+function oldVotes() {
+  return [a,b].map((r,i)=>({...r,pr_body_sha256:hash(pr.body+" "),evidence:digest(81+i)}));
+}
+
+test("F2 two fresh approvals supersede same-head votes on an older body",async()=>{
+  const old=oldVotes();
+  assert.equal(await outcome(...old,a,b),pass);
+  assert.equal(await outcome(...old,a),fail);
+  assert.equal(await outcome(...old,b),fail);
+  assert.equal(await outcome(...old,a,{...b,evidence:old[1].evidence}),fail);
+  assert.equal(await outcome(...old,{...a,round:2},{...b,round:2}),fail);
+  assert.equal(await outcome(a,...old,b),fail);
+  assert.equal(await outcome(...old,a,b,{...a,verdict:"CHANGES",evidence:digest(87)}),fail);
+  assert.equal(await outcome(a,b,{...old[0],verdict:"CHANGES"}),fail);
+  for(const patch of [{pr_body_sha256:"invalid"},{base_sha:target},{pr_number:8},
+    {reviewer_effort:"low"},{author_model:previous},{verdict:"UNVERIFIED"},{reviewer_model:current}])
+    assert.equal(await outcome({...old[0],...patch},a,b),fail,JSON.stringify(patch));
+});
+
+test("F2 stale votes produce the current waiting receipt for preflight",async()=>{
+  const [status]=await simulate("issue_comment",oldVotes());
+  assert.equal(status.state,fail);
+  assert.equal(status.description,"v3 #7 "+base+" "+hash(pr.body).slice(0,20)+" waiting for independent approvals");
+});
