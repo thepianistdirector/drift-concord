@@ -107,3 +107,22 @@ it("recovers an interrupted handoff across fresh CLI processes without importing
   expect(call(a, ["status"]).active).toBeNull();
   expect(call(b, ["status"]).active).toEqual(saved);
 });
+
+it("allows transfer at 511, then retains a terminal rescue without locking the sender", () => {
+  const dir = root();
+  const a = sector(join(dir,"a.db"));
+  const b = sector(join(dir,"b.db"));
+  let ship = a.launch();
+  for (let i = 0; i < 511; i++) ship = a.finish(ship.version, {...tow,rescued:false});
+  const offer = a.depart(b.status().id);
+  a.confirm(b.receive(offer));
+  expect(b.status().active.history).toHaveLength(511);
+  const final = b.finish(ship.version,tow);
+  expect(final.history).toHaveLength(512);
+  expect(final.escort).toBe(true);
+  expect(() => b.depart(a.status().id)).toThrow(/full/);
+  expect(b.status()).toMatchObject({active:final, ready:false});
+  expect(b.status().destination).toBeUndefined();
+  expect(a.status().active).toBeNull();
+  expect(() => b.finish(final.version,core)).toThrow(/full/);
+}, 30000);

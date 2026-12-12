@@ -3,6 +3,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { createRequire } from "node:module";
 const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite");
+export const historyLimit = 512;
 
 function requireThat(value, reason = "Invalid sector record") {
   if (!value) throw new Error(reason);
@@ -43,7 +44,7 @@ function validate(offer) {
   requireThat(format === "drift.relay/1" && uuid(from) !== uuid(to));
   uuid(transfer);
   exact(ship, ["id", "version", "escort", "cargo", "history"]);
-  requireThat(Array.isArray(ship.history) && ship.history.length > 0 && ship.history.length <= 512);
+  requireThat(Array.isArray(ship.history) && ship.history.length > 0 && ship.history.length <= historyLimit);
   const rebuilt = ship.history.reduce((state, event) => settle(state, event, ship.version),
     fresh(ship.id, ship.version));
   requireThat(ship.escort === rebuilt.escort && Array.isArray(ship.cargo) &&
@@ -81,9 +82,9 @@ export function sector(filename) {
     // Only the simulation host may settle a crossing. There is no CLI import of outcomes.
     finish: (version, event) => transact(s => {
       requireThat(s.active && s.active.version === version, "Stale crossing");
-      requireThat(s.active.history.length < 512, "Log full");
+      requireThat(s.active.history.length < historyLimit, "Log full");
       s.active = settle(s.active, event, randomUUID());
-      s.ready = true;
+      s.ready = s.active.history.length < historyLimit;
       return s.active;
     }),
     depart: to => transact(s => {
@@ -92,6 +93,7 @@ export function sector(filename) {
         requireThat(s.pending.to === to, "Another destination is pending");
         return s.pending;
       }
+      requireThat(!s.active || s.active.history.length < historyLimit, "Log full. The tug must stay here.");
       requireThat(s.active && s.ready, "No local crossing to send");
       const record = { format:"drift.relay/1", transfer:randomUUID(), from:s.id, to, ship:s.active };
       s.pending = { ...record, digest:digest(record) };
@@ -108,6 +110,7 @@ export function sector(filename) {
         requireThat(existing.digest === digest);
         return existing;
       }
+      requireThat(ship.history.length < historyLimit, "Log full. Cannot receive a retired tug.");
       requireThat(!s.active && !s.pending, "Sector occupied");
       s.active = ship;
       s.received[transfer] = { transfer, digest };
