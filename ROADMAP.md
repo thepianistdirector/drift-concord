@@ -1,6 +1,6 @@
 # Drift Concord roadmap
 
-Four to six friends open a link to the same salvage tug. The Pilot knows the burn needed to clear the wreck. The Engineer knows what the ship can spare. The first victory is agreeing on a course and living with its cost. The next is handing the expedition to another group who can change it and host it themselves.
+Four to six friends see different parts of a single navigation problem. The Pilot needs a clear line, the Engineer needs power and the Quartermaster can give up a valuable core to tow Wick home. Years later, another crew can call that same tug for help. Every surviving route should have a story that someone actually played.
 
 **Targets from December 2026.** See [merged evidence](PROGRESS.md) for results. Test each demo with a named fixture, a failure and a recovery. Keep simulation logs, browser captures, concept art and consented player observations separate.
 
@@ -10,18 +10,20 @@ The [six Q1 demo waves](tanduna/quarter-plan.json) group the [35 open quests](ta
 
 ### Q1 · Dec 2026–Feb 2027 · v0.1 · Bring the recorder home
 
-Aim for a 15–20 minute browser run. In the first ten minutes, observe two readings exchanged, a committed course and a visible cost. Ask each seat to explain its choice. Require a three-person finish after a drop and a matching replay. Target February, with the last review on March 1.
+By February 2027, aim for 15–20 minutes from one browser link to salvage and debrief. Observe an unaided cross-station decision within ten minutes. Finish with three after a drop, recover the seat and verify a replay. Review March 1.
 
-- W1 · Who has the recorder? — Race two crew for the recorder, disconnect the winner and recover one item in the same room. Reject a broken layout and replay the accepted one.
-- W2 · Can we get back? — Replay a return with three crew, a full run and an oxygen failure from the command line. Compare the final hashes and read the cause of each ending.
-- W3 · Can you give me six? — Pair a Pilot’s gap reading with the Engineer’s power budget. Change one reading, compare flight time and hits, then trace the scan and cargo choices in the log.
-- W4 · Who took over? — Connect four to six sockets. Drop a carrier, move the cargo and recover the current state on rejoin under simulated loss. Compare every client hash.
-- W5 · One link, two readings — Join by code in a browser. Call the gap across two station views, recover a seat and scrub back to the decision on the top-down map.
-- W6 · Another crew takes the tug — Host a keyboard-only run. Have a new crew explain the cost from the debrief and preview a second mission offline. Record consent, stalls and missing evidence.
+- W1 · What do I need to ask? — Within 30 seconds, identify a missing reading and who has it. Race for one recorder, recover it after a drop and replay the valid layout.
+- W2 · Who can see the gap? — Keep conflicting readings on separate instruments. Replay success, oxygen loss and a three-person return from the CLI. Identify the decisive tick without leaking a private reading.
+- W3 · Keep the core or save Wick? — Compare equal starts. Keep the cold core in one, power the tow in the other. Only the rescue opens a later route. Trace the four station choices and bot coverage.
+- W4 · Who took over? — Drop a carrier among four to six clients. Hand over the station and move the recorder. On return, compare owner, air, damage and hashes under loss.
+- W5 · Bring the recorder home — Join by code. Finish salvage after a reconnect. Scrub one station’s replay, reject a wrong post-run suggestion and retain the human correction.
+- W6 · Another crew takes the tug — Host a keyboard-only run. Within ten minutes, 4–6 first-time players without a walkthrough must reconcile conflicting helm and grid readings, choose a route and explain the cost. Disconnect one player, observe a takeover and verify one recorder on rejoin. Give a different crew only the replay. Require the same final hash and an independent account of the decision and cost. Preview a second mission offline. Record consent, stalls and missing evidence.
+
+The [crew trial and authoring guide](docs/crew-trial.md) maps demos to existing quests and separate experiments. For the March 1 disconnect and replay review, use DC-Q42 for separate instruments, DC-Q69 for handover, DC-Q72 for replay and DC-Q75 for consent and evidence. Ask each crew separately what the burn cost before showing the debrief. Keep the trial open if a facilitator gives the answer or the second crew cannot reproduce the outcome.
 
 ### Q2 · Mar–May 2027 · v0.2 · Give the next crew a different wreck
 
-An outside author changes a hazard in the browser, catches an invalid door, exports JSON and test-flies with friends. Restart mid-campaign and compare damage, cargo and logbook before and after migration.
+Refit the tug and meet a ship you saved. After a restart and save migration, check cargo, damage and the unlocked route. Have an outside author change one hazard in the Studio and preview both outcomes in two independent clients.
 
 - Persistent ships and an expedition logbook that survive server restarts, with versioned save migrations.
 - A drift-concord command-line tool that creates, checks and packages new expeditions.
@@ -31,7 +33,7 @@ An outside author changes a hazard in the browser, catches an invalid door, expo
 
 ### Q3 · Jun–Aug 2027 · v0.3 · Let another host run the night
 
-A second operator starts a sector from the guide alone, recovers a save and shares a replay link to the exact missed burn. Check the same tick and a readable moderation trail from a player account.
+Give another host only the guide. Recover a sector, inspect a moderation event and share a replay tick. Switch assistants midway through an edit, unplug the network and recover the manual version.
 
 - One-command hosting (Docker Compose or npx) with a recovery runbook, verified by a second independent operator.
 - Players can read all permissions, kicks and bans in a moderation log. Document every admin power.
@@ -41,7 +43,7 @@ A second operator starts a sector from the guide alone, recovers a save and shar
 
 ### Q4 · Sep–Nov 2027 · v1.0 · Take the tug across servers
 
-Interrupt each step of a transfer between independent operators. Count exactly one usable tug with its crew, damage and recorder. Run the same compatibility checks on an old pack and a non-space template.
+Interrupt departure, receipt and acknowledgement between two independent hosts. Require one usable ship, one history and one recorder. A stranger should be able to take Wick’s route only in the rescue timeline. Have an outside contributor extend the format and replay an older pack.
 
 - A frozen 1.0 engine, file format and network protocol, with a written compatibility promise for clients and mods.
 - Two-step ship handoff between independent servers that never loses or duplicates a ship, proven against a crash at every step.
@@ -64,7 +66,7 @@ By November 2027 take one expedition from a four-seat call to a second crew’s 
 
 ### 3 years
 
-By November 2029 let independent communities maintain compatible missions and take the same crew between sectors. Verify old packs on new releases.
+By November 2029, let players author distress calls, trade rescue stories and follow the same tug through a network of independent sectors. Verify old packs on new releases.
 
 - A stable 1.x engine, file format and network protocol, so mods, clients and every expedition file ever published keep working.
 - Ten or more community sectors (servers) running publicly, linked by crash-safe ship handoff.
@@ -74,13 +76,20 @@ By November 2029 let independent communities maintain compatible missions and ta
 
 ### 5 years
 
-By November 2031 test whether independent games can share the simulation while keeping their own worlds, rules and communities.
+By November 2031, two independent games should honor a ship’s history and chosen crew commitments after the original operator shuts down.
 
 - At least five independent games or forks ship on the Drift Concord engine without changing its core.
 - A network of 50+ community-hosted sectors (servers) where a crew can fly one ship from server to server without losing anything.
 - A public library of 1,000+ player-made ships and expeditions, each playable from one link and validated before it can run.
 - A published benchmark where bots and AI agents crew alongside humans, with replays anyone can re-run bit for bit.
 - A maintainer community with contributors from several organisations and a documented, stable 2.x format.
+
+### 10 years
+
+By 2036 thousands of crews can cross a galaxy of community expeditions and discover routes, promises and rescues left by friends and strangers years earlier.
+
+- Track a route back through host changes to its original rescue using a portable, consented history. Preserve the surprise until discovery.
+- Let thousands of contributors write distress calls, design stations and operate connected sectors. Test whether a new maintainer can recover a sector without the original studio.
 
 Keep [the machine-readable roadmap](tanduna/roadmap.json) in sync with this page.
 

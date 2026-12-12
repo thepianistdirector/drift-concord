@@ -1,10 +1,14 @@
 # Drift Concord
 
-> **Pilot** · “I can cut through the debris at 6 MW. Can you give me six?”
->
-> **Engineer** · “Five. Keep the clamp on and take the long way, or leave the core.”
+**Would you give up the cargo that pays for your voyage to save a stranger?**
 
-Four to six friends, one browser link, one salvage tug. That is the game we are building. Only the Pilot sees what the gap demands. Only the Engineer sees the spare MW. Someone has to ask before they burn. The crew can miss the window, lose the bonus cargo or bring everyone back with the flight recorder.
+> **Pilot** · “I need 6 MW to clear the wreck.”
+>
+> **Engineer** · “I have 5 MW. Wick is still out there. We can power a tow if we shut down the cold clamp.”
+
+Four to six friends share one salvage tug in a top-down browser game. Only the Pilot sees what the gap demands. Only the Engineer sees what the ship can spare. An extra pair of eyes can mark a shorter route. The Quartermaster has one clamp and a choice. Keep the core cold or bring the stranded **Wick** home.
+
+Our goal is for a different crew to meet Wick years later on another community’s server and discover a route home that exists because you gave up 260 credits.
 
 **Available on main · 11 Dec 2026** — Run the TypeScript simulation and break a ship in a test. There is no hosted game, network session or playable expedition on main yet. [First crossing design](docs/expeditions/derelict-01.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
@@ -43,6 +47,8 @@ The [test](packages/sim/test/ship-systems.test.ts) asks a 10 MW reactor for 12 M
 *AI-generated concept art for Ariadne’s Wake. [Art credits](docs/assets/tanduna/IMAGES.md).*
 
 ## What the first crew should be able to do
+
+**February 2027 test target.** Give 4–6 new players the link without a walkthrough or the example solution. Can they resolve conflicting readings, cover a disconnect and leave a replay another crew can explain? Automated clients test the software. The human trial is still open.
 
 1. Pick a station. A fifth and sixth friend can help relay the route and haul cargo. Compare the two readings and commit a course together.
 2. The Field Explorer chooses a safe path to the recorder. The Quartermaster weighs an optional core against the return burn. Lose a carrier and the recorder stays in the room for someone else to pick up.

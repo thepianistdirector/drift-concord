@@ -2,7 +2,7 @@
 
 ## Current Status (2026-12-11)
 
-- **Quarter / Milestone:** Q1 (Dec 2026 to Feb 2027), building toward v0.1. M0 is complete and `DC-Q04` (ship systems) is merged. Wave 1 ("Who has the recorder?", Dec 8 to 21) is open.
+- **Quarter / Milestone:** Q1 (Dec 2026 to Feb 2027), building toward v0.1. M0 is complete and `DC-Q04` (ship systems) is merged. Wave 1 ("What do I need to ask?", Dec 8 to 21) is open.
 - **License check:** `gh api repos/thepianistdirector/drift-concord/license --jq .license.spdx_id` returns `AGPL-3.0`.
 - **Quests:** 78 in `tanduna/quests.json`. Done: `DC-Q01` to `DC-Q04`. Open: 35, grouped into six two-week waves in `tanduna/quarter-plan.json`. Replaced: 39, each marked `"status": "replaced"` with its `replacedBy` quest.
 - **Tanduna:** three published plans together hold the 35 open quests:

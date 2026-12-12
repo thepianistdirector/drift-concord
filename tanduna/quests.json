@@ -160,9 +160,9 @@
   "waves": [
     {
       "id": "W1",
-      "name": "Wave 1 · Dec 8–21: Who has the recorder?",
+      "name": "Wave 1 · Dec 8–21: What do I need to ask?",
       "dates": "Dec 8 – Dec 21, 2026",
-      "outcome": "Race two crew for the recorder, disconnect the winner and recover one item in the same room. Reject a broken layout and replay the accepted one.",
+      "outcome": "Within 30 seconds, identify a missing reading and who has it. Race for one recorder, recover it after a drop and replay the valid layout.",
       "quests": [
         "DC-Q05",
         "DC-Q18",
@@ -172,9 +172,9 @@
     },
     {
       "id": "W2",
-      "name": "Wave 2 · Dec 22–Jan 4: Can we get back?",
+      "name": "Wave 2 · Dec 22–Jan 4: Who can see the gap?",
       "dates": "Dec 22, 2026 – Jan 4, 2027",
-      "outcome": "Replay a return with three crew, a full run and an oxygen failure from the command line. Compare the final hashes and read the cause of each ending.",
+      "outcome": "Keep conflicting readings on separate instruments. Replay success, oxygen loss and a three-person return from the CLI. Identify the decisive tick without leaking a private reading.",
       "quests": [
         "DC-Q06",
         "DC-Q23",
@@ -184,9 +184,9 @@
     },
     {
       "id": "W3",
-      "name": "Wave 3 · Jan 5–18: Can you give me six?",
+      "name": "Wave 3 · Jan 5–18: Keep the core or save Wick?",
       "dates": "Jan 5 – Jan 18, 2027",
-      "outcome": "Pair a Pilot’s gap reading with the Engineer’s power budget. Change one reading, compare flight time and hits, then trace the scan and cargo choices in the log.",
+      "outcome": "Compare equal starts. Keep the cold core in one, power the tow in the other. Only the rescue opens a later route. Trace the four station choices and bot coverage.",
       "quests": [
         "DC-Q26",
         "DC-Q27",
@@ -200,7 +200,7 @@
       "id": "W4",
       "name": "Wave 4 · Jan 19–Feb 1: Who took over?",
       "dates": "Jan 19 – Feb 1, 2027",
-      "outcome": "Connect four to six sockets. Drop a carrier, move the cargo and recover the current state on rejoin under simulated loss. Compare every client hash.",
+      "outcome": "Drop a carrier among four to six clients. Hand over the station and move the recorder. On return, compare owner, air, damage and hashes under loss.",
       "quests": [
         "DC-Q07",
         "DC-Q64",
@@ -210,9 +210,9 @@
     },
     {
       "id": "W5",
-      "name": "Wave 5 · Feb 2–15: One link, two readings",
+      "name": "Wave 5 · Feb 2–15: Bring the recorder home",
       "dates": "Feb 2 – Feb 15, 2027",
-      "outcome": "Join by code in a browser. Call the gap across two station views, recover a seat and scrub back to the decision on the top-down map.",
+      "outcome": "Join by code. Finish salvage after a reconnect. Scrub one station’s replay, reject a wrong post-run suggestion and retain the human correction.",
       "quests": [
         "DC-Q08",
         "DC-Q41",
@@ -228,7 +228,7 @@
       "id": "W6",
       "name": "Wave 6 · Feb 16–Mar 1: Another crew takes the tug",
       "dates": "Feb 16 – Mar 1, 2027",
-      "outcome": "Host a keyboard-only run. Have a new crew explain the cost from the debrief and preview a second mission offline. Record consent, stalls and missing evidence.",
+      "outcome": "Host a keyboard-only run. Within ten minutes, 4–6 first-time players without a walkthrough must reconcile conflicting helm and grid readings, choose a route and explain the cost. Disconnect one player, observe a takeover and verify one recorder on rejoin. Give a different crew only the replay. Require the same final hash and an independent account of the decision and cost. Preview a second mission offline. Record consent, stalls and missing evidence.",
       "quests": [
         "DC-Q45",
         "DC-Q47",
@@ -2301,7 +2301,7 @@
         "DC-Q55"
       ],
       "tandunaTaskId": "tsk_984afa88c57b7bf89ccf89d844e8ad02",
-      "firstStep": "Record a run without opt-in and assert that no session file exists.",
+      "firstStep": "Record a run without opt-in and assert that no session file exists. Add a checklist row for the blind crew test with both readings, choice tick, cost, disconnect, takeover and rejoin, plus a second crew’s replay hash and explanation. Mark missing evidence explicitly.",
       "excludes": "Tagging a release or fabricating survey results."
     },
     {
