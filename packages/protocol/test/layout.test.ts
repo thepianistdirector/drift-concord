@@ -60,3 +60,19 @@ it("keeps terminal control characters out of layout diagnostics", async () => {
   expect(result.stderr).toContain("lost");
   expect(result.stderr).not.toMatch(/[\u001b\u0007\u009b\u202e\u2066]/);
 });
+
+it("reports the disconnected wreck even when the first ship room has no ID", () => {
+  const pack = load();
+  const rooms = pack.ship.rooms;
+  rooms[5].neighbors.pop();
+  rooms[6].neighbors.shift();
+  rooms.unshift({ ...rooms[0], id:"", stations:[], neighbors:[] });
+  const result = validateExpeditionManifest(pack);
+  expect(result.ok).toBe(false);
+  if (!result.ok) {
+    expect(result.errors.map(e => e.path)).toContain("ship.rooms[0].id");
+    expect(result.errors).toContainEqual({
+      path:"ship.rooms[7]", message:'Room "derelict-airlock" is unreachable from "bridge"',
+    });
+  }
+});

@@ -210,7 +210,9 @@ export function validateExpeditionManifest(input: unknown): ManifestValidationRe
         }
       }
 
-      const startId = roomsList.find(({ room }) => room.zone === "ship")?.room.id;
+      const startId = roomsList.find(({ room }) =>
+        room.zone === "ship" && isNonEmptyString(room.id) && neighborSets.has(room.id),
+      )?.room.id;
       if (isNonEmptyString(startId)) {
         const visited = new Set<string>([startId]);
         const queue = [startId];
