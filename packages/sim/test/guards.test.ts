@@ -125,7 +125,11 @@ function violations(path: string, source: string) {
     const module = ts.isStringLiteral(node) && /^(?:node:)?(?:net|tls|http2?|https|dgram|dns|timers|perf_hooks|process|crypto)(?:\/|$)/.test(node.text);
     const dynamic = ts.isElementAccessExpression(node) && ts.isStringLiteral(node.argumentExpression)
       && (node.argumentExpression.text === "random" || forbidden.has(node.argumentExpression.text));
-    if (forbidden.has(name) || name === "random" || dynamic || module) {
+    // DateTimeFormat also reads the clock when the time argument is omitted.
+    const implicitTime = ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)
+      && ["format", "formatToParts"].includes(node.expression.name.text)
+      && (!node.arguments.length || node.arguments[0]!.getText(file) === "undefined");
+    if (implicitTime || forbidden.has(name) || name === "random" || dynamic || module) {
       const { line } = file.getLineAndCharacterOfPosition(node.getStart(file));
       if (!/\/\/ purity-ignore: \S/.test(lines[line]!)) {
         errors.push(`${path}:${line + 1} ${node.getText(file)}`);
@@ -153,4 +157,11 @@ it.each(["Math.random()", "Date.now()", "performance.now()", "setTimeout(fn)", "
   "document.title", 'import http from "node:http"', 'Math["random"]()'])("reports file and line for %s", code => {
   expect(violations("test.ts", "\n" + code)[0]).toMatch(/^test.ts:2 /);
   expect(violations("test.ts", code + " // purity-ignore: fixture")).toEqual([]);
+});
+
+it.each(["format", "formatToParts"])("requires an explicit time for %s", method => {
+  const call = 'new Intl.DateTimeFormat("en").' + method;
+  expect(violations("test.ts", call + "()")).toHaveLength(1);
+  expect(violations("test.ts", call + "(undefined)")).toHaveLength(1);
+  expect(violations("test.ts", call + "(0)")).toEqual([]);
 });
