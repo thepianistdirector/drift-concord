@@ -15,15 +15,21 @@ interface Crossing {
   result: string;
   recorder: number;
   core: number;
+  windowBeats: number;
+  cargo?: "empty" | "recorder" | "core";
   escort: boolean;
   rescued: boolean;
 }
 
-export function crossing(pack: ExpeditionManifest, seed: number, escort = false): Crossing {
+export function crossing(pack: ExpeditionManifest, seed: number, escort = false,
+  drill?: { gap: number; limit: number; beats: number }): Crossing {
+  if (drill !== undefined && (!drill || ![4,5,6,7].includes(drill.gap)
+    || ![5,6].includes(drill.limit) || ![5,6].includes(drill.beats))) throw new Error("Invalid drill");
   const rng = createRng(seed);
   const value = (id: string) => pack.salvageItems.find(item => item.id === id)!.value;
   return {
-    ship: createShipSystemsState(pack), escort, rescued: false, gap: rng.nextInt(5, 7), spare: rng.nextInt(5, 6),
+    ship: createShipSystemsState(pack), escort, rescued: false, windowBeats: drill?.beats ?? 5,
+    gap: drill?.gap ?? rng.nextInt(5, 7), spare: drill?.limit ?? rng.nextInt(5, 6),
     trips: 0, calls: {}, orders: {}, result: "", recorder: value("black-box"), core: value("nav-core"),
   };
 }
@@ -32,7 +38,7 @@ function readings(s: Crossing) {
   return {
     gap: s.gap - Number(s.orders.Spotter === "Mark"),
     limit: s.spare + Number(["Release", "Tow Wick"].includes(s.orders.Quartermaster ?? "")),
-    coreBeats: 5 + Number(s.orders.Rigger === "Tether"),
+    coreBeats: s.windowBeats + Number(s.orders.Rigger === "Tether"),
   };
 }
 
@@ -105,5 +111,5 @@ export function act(s: Crossing, seat: Seat, choice: string): Crossing {
   const result = burn < need
     ? `Missed the gap. Tug diverted to Haven empty. ${trace}`
     : `${leave || "Recorder and core aboard"} · ${s.recorder + (leave ? 0 : s.core)} cr. ${trace} ${cost} beats used.`;
-  return { ...s, orders, ship, result, rescued };
+  return { ...s, orders, ship, result, rescued, cargo: burn < need ? "empty" : leave ? "recorder" : "core" };
 }

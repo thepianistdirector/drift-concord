@@ -11,6 +11,10 @@ async function table(t) {
   t.after(() => server.kill());
   const [line] = await once(server.stdout, "data");
   const port = Number(String(line).trim().split(" ").pop());
+  return client(port);
+}
+
+function client(port) {
   const keys = Array.from({ length: 8 }, () => randomBytes(24).toString("hex"));
   let revision = 0;
   async function send(i, order = "", join = "", status = 200, version = revision) {
@@ -71,4 +75,43 @@ test("a fresh crew inherits a route but no seat history or private numbers", asy
   await send(7, "Clamp");
   await send(5, "3 MW");
   assert.match((await send(4, "Follow Wick")).result, /460 cr/);
+});
+
+test("a host can reject a stale finish, commit once and pass only the public outcome", async t => {
+  const { createTable } = await import("./server.mjs");
+  const results = [];
+  let locked = true;
+  const server = createTable({ escort:true, settle(event) {
+    if (locked) throw new Error("Stale");
+    results.push(event);
+  } });
+  server.listen(0, "127.0.0.1");
+  t.after(() => server.close());
+  await once(server, "listening");
+  const send = client(server.address().port);
+  for (const [i, name] of ["Pilot","Engineer","Explorer","Quartermaster"].entries()) await send(i,"",name);
+  await send(2, "Core");
+  await send(3, "Clamp");
+  await send(1, "3 MW");
+  await send(0, "Follow Wick", "", 409);
+  assert.equal((await send(2)).log, undefined);
+  locked = false;
+  assert.deepEqual((await send(0, "Follow Wick")).actions, []);
+  await send(0, "Next run", "", 409);
+  assert.deepEqual(results, [{course:"Follow Wick", cargo:"core", rescued:false}]);
+});
+
+test("authored instruments stay separate and do not commit the author's choice", async t => {
+  const {createTable} = await import("./server.mjs");
+  assert.throws(() => createTable({readings:{gap:1,limit:6,beats:5}}));
+  const server = createTable({readings:{gap:7,limit:6,beats:6}});
+  t.after(()=>server.close());
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const send = client(server.address().port);
+  const pilot = await send(0,"","Pilot");
+  assert.match(pilot.reading, /7 MW/);
+  assert.equal(pilot.coreBeats, 6);
+  assert.deepEqual(pilot.orders, {});
+  assert.match((await send(1,"","Engineer")).reading, /6 MW/);
 });
