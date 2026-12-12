@@ -90,3 +90,9 @@ export async function fingerprint(tape, own = false) {
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,"0")).join("");
 }
+
+// The cursor counts events already played. The event at count is still pending.
+export function nextBurn(tape, count, repeat = false) {
+  const start = count + Number(repeat);
+  return tape.events.findIndex((e,i) => i >= start && e.actor === "Pilot" && !e.call);
+}

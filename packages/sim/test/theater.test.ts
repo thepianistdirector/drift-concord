@@ -78,3 +78,14 @@ it("signals missing evidence before the next order and keeps a truncated prefix 
   const tail = Array.from({length:512},(_,i)=>order(i+2,"Explorer","Core"));
   expect(frame(readStation({...run,events:tail,outcome:undefined}),512).missing).toBe(true);
 });
+
+it("finds the immediately pending burn once, including at the start of a selection", async () => {
+  const { nextBurn } = await import("../../../examples/theater/frame.mjs");
+  const cut = readStation({...run,events:run.events.slice(4),outcome:undefined});
+  expect(nextBurn(cut,0)).toBe(0);
+  expect(nextBurn(cut,0,true)).toBe(4);
+  expect(nextBurn(cut,4,true)).toBe(-1);
+  const last = readStation({...run,events:run.events.slice(8),outcome:undefined});
+  expect(nextBurn(last,0)).toBe(0);
+  expect(nextBurn(last,0,true)).toBe(-1);
+});

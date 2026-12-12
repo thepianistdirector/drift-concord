@@ -68,7 +68,7 @@ footer{margin-top:24px}summary{cursor:pointer}
 <script type="module">
 /* frame module */
 const el = id => document.getElementById(id);
-let tape, count, timer, generation = 0;
+let tape, count, timer, generation = 0, previewing = false;
 function pause() {
   clearInterval(timer);
   timer = null;
@@ -83,7 +83,8 @@ function meter(field, bar, value) {
     el(bar).append(mark);
   }
 }
-function seek(n) {
+function seek(n, atBurn = false) {
+  previewing = atBurn;
   count = Math.max(0, Math.min(tape.events.length,n));
   const state = frame(tape,count,el("own").checked), e = state.current;
   el("cursor").value = count;
@@ -114,7 +115,7 @@ function seek(n) {
 }
 async function project() {
   const token = ++generation;
-  seek(count);
+  seek(count,previewing);
   el("hash").textContent = "";
   const code = await fingerprint(tape,el("own").checked);
   if (generation === token) el("hash").textContent = code;
@@ -145,6 +146,7 @@ el("file").onchange = async () => {
     el("session").hidden = false;
     el("intro").textContent = "Pause before a burn. What could each person know? What are you missing?";
     count = 0;
+    previewing = false;
     await project();
   } catch {
     if (token !== generation) return;
@@ -157,10 +159,10 @@ el("back").onclick = () => { pause(); seek(count-1); };
 el("forward").onclick = () => { pause(); seek(count+1); };
 el("decision").onclick = () => {
   pause();
-  const next = tape.events.findIndex((e,i) => i > count && e.actor === "Pilot" && !e.call);
-  if (next >= 0) seek(next);
+  const next = nextBurn(tape,count,previewing);
+  if (next >= 0) seek(next,true);
   else {
-    seek(count);
+    seek(count,previewing);
     el("note").textContent += " No further burn in this selection.";
   }
 };
