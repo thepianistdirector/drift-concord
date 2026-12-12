@@ -1,6 +1,6 @@
 # Drift Concord — Progress Log
 
-## Current Status (2026-12-11)
+## Current Status (2026-12-12)
 
 - **Quarter / Milestone:** Q1 (Dec 2026 to Feb 2027), building toward v0.1. M0 is complete and `DC-Q04` (ship systems) is merged. Wave 1 ("What do I need to ask?", Dec 8 to 21) is open.
 - **License check:** `gh api repos/thepianistdirector/drift-concord/license --jq .license.spdx_id` returns `AGPL-3.0`.
@@ -15,9 +15,13 @@
 - **Director update (Dec 11).** The earlier planning pause ended. Main at `f2a4a4b8` has 17 passing tests in Node 24.22.3 on Linux. No server or web package is merged. DC-Q01–04 are outside the current public count. All 35 active tasks were unclaimed at audit time. Only DC-Q05, DC-Q60 and DC-Q61 have their implementation prerequisites merged.
 - **Publication drift.** The live graph omits cross-plan edges. DC-Q45, DC-Q47 and DC-Q51 still reference cancelled tasks in structured fields. Check written prerequisites alongside the local index. The revised demo names and roadmap here are proposals until confirmed on Tanduna.
 
-## Drafts for review · Dec 11
+## Drafts for review · Dec 12
 
-[Navigation rehearsal](https://github.com/thepianistdirector/drift-concord/pull/27) runs a single browser decision. Six automated Chromium contexts saw the same 200-credit return after an Engineer disconnect and peer takeover. A second run brought home both items for 460 credits. These are scripted outcomes. No human sessions were measured.
+Scripted Cloud checks, separate from player evidence and merged results.
+
+- [Crossing](https://github.com/thepianistdirector/drift-concord/pull/27) and [sector relay](https://github.com/thepianistdirector/drift-concord/pull/30) together. Four isolated Chromium clients covered an offline Engineer, rejoined and towed Wick for 200 credits. After stopping the first host, a wrong destination failed and a lost receipt was recovered. Four fresh clients followed Wick for 460 credits. The store held two entries and one active tug. This carries a rescue between completed crossings, without live resources or crew identity.
+- [Station desk](https://github.com/thepianistdirector/drift-concord/pull/29). An offline edit survived a stale suggestion. A corrected drill opened on a fresh table. All 480 combinations matched the crossing on credits, rescue and breaker state for the first burn with a core.
+- [Replay Theater](https://github.com/thepianistdirector/drift-concord/pull/31). Node and Chromium produced matching visible checksums on four station logs and one selection. No full simulation hash or player response was measured in that comparison.
 
 [DC-Q05](https://github.com/thepianistdirector/drift-concord/pull/25), [DC-Q60](https://github.com/thepianistdirector/drift-concord/pull/26) and [DC-Q61](https://github.com/thepianistdirector/drift-concord/pull/28) have separate GitHub drafts. No Tanduna claims or completions. The base model list excludes the author ID. Independent review and green head checks remain required.
 

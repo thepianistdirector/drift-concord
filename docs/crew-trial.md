@@ -21,7 +21,20 @@ Keep the published paths, prerequisites, tests and acceptance criteria in the [q
 | W5 | DC-Q42, Q43, Q68 and Q72 provide station views, joining and playback | Give the assistant a redacted log. Reject an invented confirmation. |
 | W6 | DC-Q74 and Q75 cover debrief and consent | Ask another crew to explain a replay and encounter the consequence. |
 
-## Authoring experiments · proposed tasks
+## Try a draft before the blind trial
+
+Use the branch in the linked draft from a clean checkout. Use Node 24. Each guide includes setup and failure checks. The samples give away the choices. Keep them away from blind trial participants.
+
+| Draft | Start from its root | Check |
+|---|---|---|
+| [Crossing #27](https://github.com/thepianistdirector/drift-concord/pull/27) | `npm install --no-package-lock && npm run build && node examples/crossing/server.mjs` | Open port 3000 in four contexts. Drop the Engineer, cover after 12 seconds, reconnect and save a station log. |
+| [Theater #31](https://github.com/thepianistdirector/drift-concord/pull/31) | `node examples/theater/build.mjs --serve` | Open port 3142. Load a station log or the included sample. Step back before a call and check the unknown reading. |
+| [Desk #29](https://github.com/thepianistdirector/drift-concord/pull/29) | `node examples/station/tool.mjs --serve` | Open port 3141. Deselect a step and export only the checked orders. Save a corrected drill. The optional flight needs #27. |
+| [Relay #30](https://github.com/thepianistdirector/drift-concord/pull/30) | `npm install --no-package-lock && npm test -- packages/sim/test/sector.test.ts` | Repeat a lost receipt. For the optional two-host trial with #27, follow the sector guide. |
+
+Use loopback addresses. Review unmerged branches before running them. Never share an unfiltered recording to demonstrate a hidden reading.
+
+## Authoring experiments · independent acceptance checks
 
 Use a failing fixture first. Run `npm run validate && npm run typecheck && npm test` plus the experiment’s integration check. Review each outcome independently. Keep live orders, private station data and publishing outside assistant authority.
 

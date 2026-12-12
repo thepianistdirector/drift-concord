@@ -10,7 +10,7 @@ Four to six friends share one salvage tug in a top-down browser game. Only the P
 
 Our goal is for a different crew to meet Wick years later on another community’s server and discover a route home that exists because you gave up 260 credits.
 
-**Available on main · 11 Dec 2026** — Run the TypeScript simulation and break a ship in a test. There is no hosted game, network session or playable expedition on main yet. [First crossing design](docs/expeditions/derelict-01.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+**Available on main · 12 Dec 2026** — Run the TypeScript simulation and break a ship in a test. There is no hosted game, network session or playable expedition on main yet. [First crossing design](docs/expeditions/derelict-01.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
 ## Try the crossing on the draft branch
 
@@ -25,6 +25,19 @@ node examples/crossing/server.mjs
 ```
 
 Open `http://127.0.0.1:3000` in four fresh tabs. Pick one lead per tab. Try Core, Clamp, 6 MW and Gap. When the breaker trips, set 3 MW and take Wide. Expect 200 credits for the recorder. [Trusted LAN setup and rejoin instructions](https://github.com/thepianistdirector/drift-concord/tree/feat/first-crossing/examples/crossing). Stop the server and use `git switch -` to return.
+
+### What would you give up?
+
+Start a fresh server for each choice. Have the Pilot and Engineer compare the gap and the safe limit before committing.
+
+| Explorer | Quartermaster | Engineer | Pilot | What the next crew inherits |
+|---|---|---|---|---|
+| Core | Clamp | 3 MW | Wide | 460 credits earned. No shortcut. |
+| Core | Tow Wick | 6 MW | Gap | 200 credits earned. **Follow Wick** opens for one crossing. |
+
+Save your station replay. The Pilot can **Pass the helm** to clear the seats. Let another group open the same link. With Wick they can keep the core at 3 MW in three beats. Restarting this table loses the route.
+
+Three separate drafts extend that decision. [Replay Theater](https://github.com/thepianistdirector/drift-concord/pull/31) pauses before the burn. The [station desk](https://github.com/thepianistdirector/drift-concord/pull/29) lets a person correct a local suggestion and send a different drill. A [sector relay](https://github.com/thepianistdirector/drift-concord/pull/30) carries Wick to another trusted host. [How to try them independently](docs/crew-trial.md).
 
 ## Try a blackout on main
 
