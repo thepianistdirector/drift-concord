@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drift Concord · The crossing</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+  <header><strong>◈ &nbsp; DRIFT CONCORD</strong><span id="status" role="status">Connecting…</span></header>
+  <div class="layout">
+    <section class="chart">
+      <small>DRIFT SECTOR 04 &nbsp; / &nbsp; RETURN LEG</small>
+      <h1>Ariadne’s Wake</h1>
+      <canvas width="980" height="640" aria-label="Two routes from the wreck to Haven. The gap takes one beat. Wide orbit takes three."></canvas>
+      <p id="rule"></p>
+    </section>
+    <section class="console">
+      <small id="run">CREW TABLE</small>
+      <h2 id="name">Choose a seat</h2>
+      <p id="instruction"></p>
+      <div id="actions"></div>
+      <div aria-live="polite"><p id="notice"></p><p id="calls"></p></div>
+      <div id="crew"></div>
+      <div id="cover"></div>
+      <div id="log"></div>
+    </section>
+  </div>
+  <footer><span>RV CONCORD-01 &nbsp; / &nbsp; Navigation rehearsal</span><button id="invite">Share this link</button></footer>
+  <input aria-label="Crew link" readonly hidden>
+</main>
+<script type="module" src="/deck.js"></script>
+</html>
