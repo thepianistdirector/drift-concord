@@ -45,3 +45,47 @@ it("changes the outcome with either reading and counts salvage exactly once", ()
   const more = { ...loaded, spare: 6 };
   expect(act(act(more, "Engineer", "6 MW"), "Pilot", "Gap").result).toContain("460 cr");
 });
+
+it("trades one cold core for Wick and gives the next crew a new course", () => {
+  const start = { ...loaded, spare: 6 };
+  const fly = (choice: string) => act(act(act(start, "Quartermaster", choice), "Engineer", "6 MW"), "Pilot", "Gap");
+  const keep = fly("Clamp");
+  const rescue = fly("Tow Wick");
+  expect(keep.result).toContain("460 cr");
+  expect(keep.rescued).toBe(false);
+  expect(rescue.result).toContain("200 cr");
+  expect(rescue.ship.powerAllocationMw["cargo-clamp"]).toBe(0);
+  expect(rescue.rescued).toBe(true);
+  const next = (saved: boolean) => {
+    const other = crossing(pack.manifest, 8, saved);
+    return act(act(act(other, "Explorer", "Core"), "Quartermaster", "Clamp"), "Engineer", "3 MW");
+  };
+  const crew = next(true);
+  expect(act(next(false), "Pilot", "Follow Wick").result).toBe("");
+  expect(act(crew, "Pilot", "Follow Wick").result).toContain("460 cr");
+  expect(act(crew, "Pilot", "Follow Wick").rescued).toBe(false);
+});
+
+it("does not award a rescue for an empty clamp, a missed tide or failed course", () => {
+  const tow = act(loaded, "Quartermaster", "Tow Wick");
+  const ready = act(tow, "Engineer", "3 MW");
+  for (const s of [act(ready, "Pilot", "Gap"), act(ready, "Pilot", "Wide"),
+    act(act(ready, "Explorer", "Recorder"), "Pilot", "Wide")]) {
+    expect(s.rescued).toBe(false);
+    expect(s.result).not.toContain("460 cr");
+  }
+});
+
+it("never publishes an uncalled private reading in the debrief", () => {
+  const end = act(act(loaded, "Engineer", "3 MW"), "Pilot", "Wide");
+  expect(JSON.stringify(view(end, "Explorer"))).not.toMatch(/safe to 5|6 MW/i);
+});
+
+it("gives four people two viable endings from the actual opening seed", () => {
+  const first = act(crossing(pack.manifest, 7), "Explorer", "Core");
+  const run = (choice: string, power: string, course: string) =>
+    act(act(act(first, "Quartermaster", choice), "Engineer", power), "Pilot", course);
+  expect(run("Clamp", "3 MW", "Wide").result).toContain("460 cr");
+  expect(run("Tow Wick", "6 MW", "Gap").rescued).toBe(true);
+  expect(run("Tow Wick", "3 MW", "Wide").rescued).toBe(false);
+});

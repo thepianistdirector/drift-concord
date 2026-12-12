@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { validateExpeditionManifest } from "@drift-concord/protocol";
-import { act, crossing, seats, view } from "@drift-concord/sim";
+import { act, crossing, instrument, seats, view } from "@drift-concord/sim";
 
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
 const pack = validateExpeditionManifest(JSON.parse(read("../../content/expeditions/derelict-01.json")));
@@ -16,6 +16,7 @@ const files = new Map([
 const crew = new Map();
 let run = 1;
 let revision = 0;
+let log = [];
 let game = crossing(pack.manifest, 7);
 const server = createServer((req, res) => {
   res.setHeader("Cache-Control", "no-store");
@@ -49,8 +50,26 @@ const server = createServer((req, res) => {
     if (requested && requested !== seat) return fail(409);
     if (!seat || req.headers["x-revision"] !== String(revision)) return fail(409);
     if (!view(game, seat).actions.includes(action)) return fail(400);
-    if (action === "Next run") game = crossing(pack.manifest, 6 + ++run);
-    else game = act(game, seat, action);
+    if (action === "Next run" || action === "Pass the helm") {
+      game = crossing(pack.manifest, 6 + ++run, game.rescued);
+      log = [];
+      if (action === "Pass the helm") {
+        crew.clear();
+        revision++;
+        res.setHeader("Content-Type", "application/json");
+        return res.end(JSON.stringify({ revision, run, cover: [],
+          seats: seats.map(name => ({ name, status: "Open" })) }));
+      }
+    } else {
+      const before = game;
+      game = act(game, seat, action);
+      const event = { step: revision + 1, actor: seat, order: action, relief: seat !== mine };
+      if (action.startsWith("Call ")) event.call = instrument(before, seat);
+      if (seat === "Pilot" && game.trips > before.trips) event.trip = true;
+      log.push({ event, mw: instrument(before, seat) });
+      // Retain a bounded history and signal any missing prefix through the step numbers.
+      if (log.length > 512) log.shift();
+    }
     revision++;
   }
   res.setHeader("Content-Type", "application/json");
@@ -58,6 +77,12 @@ const server = createServer((req, res) => {
     mine, seat, revision, run, cover: mine ? cover : [],
     seats: seats.map(name => ({ name, status: !crew.has(name) ? "Open" : away(name) ? "Away" : "Aboard" })),
     ...(seat ? view(game, seat) : {}),
+    // Never export a covered station's private instrument or a live run.
+    log: game.result && mine ? {
+      format: "drift.station/1", seat: mine, outcome: game.result,
+      events: log.map(({ event, mw }) =>
+        event.actor === mine && mw !== null ? { ...event, mw } : event),
+    } : undefined,
   }));
 });
 server.listen(Number(process.env.PORT || 3000), process.env.HOST || "127.0.0.1",

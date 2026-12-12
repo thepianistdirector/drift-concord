@@ -20,3 +20,14 @@ Open http://127.0.0.1:3000 in four separate browser contexts. For friends on a t
 5. Pilot starts the next run. Compare the new readings before repeating the same maneuver.
 
 The server accepts orders against the current revision and returns each seat’s own reading plus shared calls. It polls for presence using wall time outside the simulation. The time budget counts choices, not seconds. The rehearsal uses fixed seed 7 then increments each run. Test results measure software behavior only.
+
+## Would you trade the core for Wick?
+
+Try both paths from a fresh table. Compare what each station knows before using the call buttons. Ask a friend to cover if a connection drops.
+
+- **Keep it.** Choose Core, Clamp, 3 MW and Wide. The trip takes five beats and pays 460 credits. No tug returns to help.
+- **Tow it.** Choose Core and Tow Wick to free 1 MW at the cost of refrigeration. A 6 MW burn through the gap gets the recorder and Wick home in four beats for 200 credits. Taking Wide instead misses the tide unless a Rigger helps. Check the updated reading after changing the clamp.
+
+After the run, review the station timeline and save your own JSON before changing crews. Only shared orders, explicit calls, trips, the outcome and your station’s readings at its actions are included. A covered order is marked as relief. The table retains up to 512 orders. This is a station transcript, insufficient to reproduce the complete simulation. Share only with consent.
+
+The Pilot can choose **Pass the helm** to vacate all seats. Have another group open the same link. Only after a successful rescue can they select **Follow Wick**. Even at 3 MW it takes one beat. Try Core and Clamp on the return. The route expires after this crossing. This rehearsal keeps history in one server process. A restarted host starts fresh.

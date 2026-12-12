@@ -51,9 +51,11 @@ function render(s) {
   put("run", "RUN " + String(s.run).padStart(2, "0") + (cover ? " / COVERING" : " / CREW TABLE"));
   put("instruction", pick ? "Share this page with three friends. Fill the first four seats to bring the recorder home. Spotter and Rigger are optional."
     : s.result || s.reading);
-  put("rule", "Gap · 1 beat at the Pilot’s reading or higher. Wide · 3 beats at 3 MW or higher. " +
-    "Bring back the recorder for 200 cr. Add the clamped core for 260 cr within " + (s.coreBeats || 4) + " beats.");
-  for (const id of ["actions", "crew", "cover"]) el(id).replaceChildren();
+  put("rule", (s.escort ? "Wick remembers your last crew. Follow Wick at 3 MW in 1 beat. "
+    : "Tow Wick instead of chilling the core. Choose Core, free 1 MW and allow 1 extra beat for the tow. ") +
+    "Gap · 1 beat at the Pilot’s reading or higher. Wide · 3 beats at 3 MW or higher. " +
+    "Bring back the recorder for 200 cr. Add the clamped core for 260 cr within " + (s.coreBeats || 5) + " beats.");
+  for (const id of ["actions", "crew", "cover", "log"]) el(id).replaceChildren();
   for (const member of s.seats) {
     const { name, status } = member;
     const row = document.createElement("div");
@@ -68,6 +70,27 @@ function render(s) {
   }
   for (const action of s.actions || []) {
     button("actions", action, () => sync({ "x-order": action }), action === s.orders[s.seat]);
+  }
+  if (s.log) {
+    const label = document.createElement("p");
+    label.textContent = "Replay your station before handing over. This file includes your own readings. Passing the helm opens all seats to a new crew.";
+    el("log").append(label);
+    const lines = document.createElement("ol");
+    for (const e of s.log.events) {
+      const item = document.createElement("li");
+      item.textContent = e.actor + (e.relief ? " (cover)" : "") + " · " + e.order +
+        (e.call ? " " + e.call + " MW" : "") + (e.mw ? " · instrument " + e.mw + " MW" : "") +
+        (e.trip ? " · breaker tripped" : "");
+      lines.append(item);
+    }
+    el("log").append(lines);
+    button("log", "Save " + s.log.seat + " replay", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(s.log, null, 2)], { type: "application/json" }));
+      a.download = s.log.seat + ".json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
   }
   if (cover) button("cover", "Back to my seat", () => { cover = ""; sync(); });
   for (const name of s.cover) {
